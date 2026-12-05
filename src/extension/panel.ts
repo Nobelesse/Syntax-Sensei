@@ -131,7 +131,20 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
         } catch (error) {
           if (timer) clearTimeout(timer);
           flush();
-          throw error;
+          const reason = error instanceof Error ? error.message : String(error);
+          // A malformed/truncated local SSE connection should not prevent an answer.
+          // Retry at most once using the original stable JSON endpoint. The webview
+          // clears any partial stream before the final response is posted.
+          const recoverable = /Parse Error|HPE_|Malformed local AI event|invalid streaming response|AI stream ended without|stream ended before|socket hang up|ECONNRESET|premature close/i.test(reason);
+          if (!recoverable) throw error;
+          await webview.postMessage({ type: 'aiStreamRetry', requestId });
+          try {
+            const data = await this.backend.aiChat(message.payload);
+            await webview.postMessage({ type: 'aiResponse', data, requestId });
+          } catch (retryError) {
+            const retryReason = retryError instanceof Error ? retryError.message : String(retryError);
+            throw new Error(`Live streaming was interrupted and the reliable retry failed: ${retryReason}`);
+          }
         }
       } else if (message.type === 'aiChat') {
         if (!message.payload || typeof message.payload !== 'object' || Array.isArray(message.payload)) {

@@ -9,6 +9,7 @@ import './answer-styles.css';
 type Page = 'dashboard' | 'ai' | 'learn' | 'progress' | 'roadmap';
 type AiMode = 'chat' | 'explain' | 'debug' | 'hint';
 type AiDepth = 'quick' | 'balanced' | 'detailed';
+type AiDelivery = 'live' | 'reliable';
 type AiStatus = { online: boolean; models: string[]; preferred_model: string | null; message: string };
 type AiTurn = { role: 'user' | 'assistant'; content: string; mode: AiMode; model?: string };
 const aiModes: {value: AiMode; label: string; description: string}[] = [
@@ -48,6 +49,9 @@ function App() {
   const [aiLanguage, setAiLanguage] = useState('');
   const [aiBusy, setAiBusy] = useState(false);
   const [aiDepth, setAiDepth] = useState<AiDepth>('balanced');
+  const [aiDelivery, setAiDelivery] = useState<AiDelivery>('live');
+  const [deliveryNotice, setDeliveryNotice] = useState('');
+  const fallbackUsed = useRef(false);
   const [streamPreview, setStreamPreview] = useState('');
   const streamTextRef = useRef('');
   const [warmupNotice, setWarmupNotice] = useState('');
@@ -98,8 +102,10 @@ function App() {
     streamTextRef.current = '';
     setStreamPreview('');
     setAiError('');
+    setDeliveryNotice('');
+    fallbackUsed.current = false;
     const history = aiMode === 'chat' ? aiTurns.slice(-8).map(t => ({role: t.role, content: t.content.slice(0, 3000)})) : [];
-    vsCode?.postMessage({ type: 'aiChatStream', requestId: id,
+    vsCode?.postMessage({ type: aiDelivery === 'live' ? 'aiChatStream' : 'aiChat', requestId: id,
       payload: { model: aiModel, mode: aiMode, prompt, code, language: aiLanguage.trim(), history, depth: aiDepth } });
   }
 
@@ -140,6 +146,12 @@ function App() {
         if (typeof message.text !== 'string') return;
         streamTextRef.current += message.text;
         setStreamPreview(streamTextRef.current);
+      } else if (message.type === 'aiStreamRetry') {
+        if (!pendingAi.current || pendingAi.current.id !== message.requestId) return;
+        fallbackUsed.current = true;
+        streamTextRef.current = '';
+        setStreamPreview('');
+        setDeliveryNotice('Live stream interrupted. Recovering with reliable response mode…');
       } else if (message.type === 'aiResponse') {
         const request = pendingAi.current;
         if (!request || request.id !== message.requestId) return;
@@ -150,6 +162,7 @@ function App() {
         setAiTurns(previous => [...previous, request.turn,
           { role: 'assistant', content: data.reply, model: data.model, mode: data.mode }]);
         setAiBusy(false);
+        if (fallbackUsed.current) setDeliveryNotice('Answer delivered using the reliable fallback. Choose Reliable mode for future questions if this repeats.');
         setAiPrompt('');
       } else if (message.type === 'aiError') {
         if (message.requestId && message.requestId !== pendingAi.current?.id) return;
@@ -163,6 +176,7 @@ function App() {
         streamTextRef.current = '';
         setStreamPreview('');
         setAiBusy(false);
+        setDeliveryNotice('');
         setAiError(String(message.message || 'The local AI request failed.'));
       } else if (message.type === 'editorSelection') {
         const selection = message.data as { code?: string; language?: string };
@@ -220,7 +234,7 @@ function App() {
             <p className="lead">A focused place to understand code, learn languages and build confidence. Your workspace now includes a local AI coding mentor while keeping all Phase 1 lessons and progress.</p>
             <div className="hero-panel">
               <div><span className="kicker">YOUR FIRST MILESTONE</span><h2>Learn with an offline AI mentor.</h2><p>Ask about programming, explain code, or practice the Python preview lessons. Ollama inference stays on your computer.</p><button className="primary" onClick={() => setPage('learn')}>Open learning preview <span>→</span></button></div>
-              <div className="big-code" aria-hidden="true"><span className="line-no">01</span> <span className="violet">def</span> learn():<br/><span className="line-no">02</span> &nbsp; <span className="green">return</span> <span className="yellow">"You got this!"</span><br/><span className="line-no">03</span> <span className="violet">print</span>(learn())</div>
+              <div className="hero-visual"><div className="sensei-orb" aria-hidden="true"><span className="orb-core"/><span className="orb-ring orb-ring-one"/><span className="orb-ring orb-ring-two"/></div><div className="big-code" aria-hidden="true"><span className="line-no">01</span> <span className="violet">def</span> learn():<br/><span className="line-no">02</span> &nbsp; <span className="green">return</span> <span className="yellow">"You got this!"</span><br/><span className="line-no">03</span> <span className="violet">print</span>(learn())</div></div>
             </div>
             <div className="stat-grid">
               <div className="stat"><span>LESSONS COMPLETED</span><strong>{progress?.completed_count ?? 0}<em> / {progress?.total_lessons ?? 0}</em></strong><small>Learning preview</small></div>
@@ -253,7 +267,14 @@ function App() {
                     <option value="detailed">Detailed — comprehensive, slower</option>
                   </select>
                 </label>
+                <label className="ai-label ai-delivery-label">Response delivery
+                  <select aria-label="AI response delivery" value={aiDelivery} disabled={aiBusy} onChange={e => setAiDelivery(e.target.value as AiDelivery)}>
+                    <option value="live">Live — streaming with automatic recovery</option>
+                    <option value="reliable">Reliable — complete answer, no streaming</option>
+                  </select>
+                </label>
                 <p className="ai-mode-help">{aiModes.find(m => m.value === aiMode)?.description}</p>
+                {deliveryNotice && <div className="ai-delivery-notice" role="status">{deliveryNotice}</div>}
                 <label className="ai-label" htmlFor="ai-question">Your question</label>
                 <textarea id="ai-question" className="ai-textarea" maxLength={5000} rows={3} value={aiPrompt} onChange={e => setAiPrompt(e.target.value)} disabled={aiBusy} placeholder={aiMode === 'chat' ? 'How do Python functions work?' : aiMode === 'hint' ? 'I am stuck writing a sorting algorithm...' : 'Explain what I should understand about this code...'} />
                 <div className="ai-code-title"><label className="ai-label" htmlFor="ai-code">Code (optional for Chat/Hints)</label><small>Or select code in the editor and run “Syntax-Sensei: Explain Selected Code”</small></div>
@@ -270,11 +291,11 @@ function App() {
                 </div>}
                 <div className="ai-message-split">
                   <div className="ai-message-list" ref={conversationListRef} aria-label="AI conversation" aria-live="polite">
-                    {!aiTurns.length && <div className="ai-empty"><div>✦</div><h3>Your coding mentor is ready.</h3><p>Select a local model, choose a mode and ask your first question. No cloud account or API key is needed.</p></div>}
+                    {!aiTurns.length && <div className="ai-empty"><div className="sensei-orb sensei-orb-small" aria-hidden="true"><span className="orb-core"/><span className="orb-ring orb-ring-one"/><span className="orb-ring orb-ring-two"/></div><h3>Your coding mentor is ready.</h3><p>Select a local model, choose a mode and ask your first question. No cloud account or API key is needed.</p></div>}
                     {aiTurns.map((turn, index) => <article className={`ai-turn ${turn.role}`} data-ai-question-index={turn.role === 'user' ? index : undefined} key={index}><div className="ai-turn-top"><strong>{turn.role === 'user' ? 'You' : 'Syntax-Sensei'}</strong><small>{turn.role === 'user' ? aiModes.find(m => m.value === turn.mode)?.label : turn.model}</small></div>{turn.role === 'assistant' ? <MarkdownAnswer content={turn.content} /> : <div className="ai-user-text">{turn.content}</div>}</article>)}
                     {aiBusy && <article className="ai-turn assistant ai-streaming" aria-label="AI response in progress">
-                      <div className="ai-turn-top"><strong>Syntax-Sensei</strong><small>Responding live · {aiDepth}</small></div>
-                      {streamPreview ? <MarkdownAnswer content={streamPreview} /> : <div className="ai-pending"><div className="spinner"></div> Preparing the first words locally…</div>}
+                      <div className="ai-turn-top"><strong>Syntax-Sensei</strong><small>{aiDelivery === 'live' ? 'Responding live' : 'Preparing complete answer'} · {aiDepth}</small></div>
+                      {streamPreview ? <MarkdownAnswer content={streamPreview} /> : <div className="ai-pending"><div className="spinner"></div> {aiDelivery === 'live' ? 'Preparing the first words locally…' : 'Preparing the complete answer locally…'}</div>}
                       <div className="ai-streaming-footer"><span className="ai-streaming-dot" /> Generating locally — response is not complete</div>
                     </article>}
                   </div>
@@ -312,7 +333,7 @@ function App() {
           </>}
           {page === 'roadmap' && <><div className="eyebrow">OUR DEVELOPMENT JOURNEY</div><h1>Built carefully, phase by phase<span className="dot">.</span></h1><p className="lead">Features are clearly labeled by delivery status so you always know what actually works.</p><div className="roadmap-list"><div className="roadmap-item ready"><span>01</span><div><strong>Extension + API + SQLite</strong><p>Development foundation, learning preview, progress persistence</p></div><b>PHASE 1 · DONE</b></div><div className="roadmap-item ready"><span>02</span><div><strong>Offline Ollama AI Integration</strong><p>Local AI chat, model switching, code explanations, debugging hints</p></div><b>THIS PHASE</b></div>{planned.map((f,i)=><div className="roadmap-item" key={f.title}><span>{String(i+3).padStart(2,'0')}</span><div><strong>{f.title}</strong><p>{f.desc}</p></div><b>PLANNED</b></div>)}</div></>}
         </>}
-        <footer className="footer"><span>SYNTAX-SENSEI / v0.2.0</span><span>Ollama local-only · AI chat not saved to SQLite</span></footer>
+        <footer className="footer"><span>SYNTAX-SENSEI / v0.2.1</span><span>Ollama local-only · AI chat not saved to SQLite</span></footer>
       </main>
     </div>
   </div>;

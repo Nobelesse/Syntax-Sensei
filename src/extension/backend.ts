@@ -226,7 +226,10 @@ export class BackendManager implements vscode.Disposable {
             return;
           }
           if (badStatus) { errorBody += chunk; return; }
-          buffer += chunk.replace(/\r\n/g, '\n');
+          // Normalize CRLF only after concatenating chunks, so split CRLF
+          // boundaries cannot corrupt the SSE parser.
+          buffer += chunk;
+          buffer = buffer.replace(/\r\n/g, '\n');
           let split = buffer.indexOf('\n\n');
           while (split >= 0) {
             const frame = buffer.slice(0, split);
