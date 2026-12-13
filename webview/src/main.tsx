@@ -50,6 +50,7 @@ function App() {
   const [aiBusy, setAiBusy] = useState(false);
   const [aiDepth, setAiDepth] = useState<AiDepth>('balanced');
   const [aiDelivery, setAiDelivery] = useState<AiDelivery>('live');
+  const startedAt = useRef<number | null>(null);
   const [deliveryNotice, setDeliveryNotice] = useState('');
   const fallbackUsed = useRef(false);
   const [streamPreview, setStreamPreview] = useState('');
@@ -58,7 +59,7 @@ function App() {
   const warmupSent = useRef(new Set<string>());
   const currentModel = useRef('');
   const [aiTurns, setAiTurns] = useState<AiTurn[]>([]);
-  const pendingAi = useRef<{ id: string; turn: AiTurn } | null>(null);
+  const pendingAi = useRef<{ id: string; turn: AiTurn; delivery: AiDelivery } | null>(null);
   const requestCounter = useRef(0);
   const conversationListRef = useRef<HTMLDivElement>(null);
   const [previewQuestion, setPreviewQuestion] = useState('');
@@ -97,8 +98,9 @@ function App() {
     }
     const id = `ai-${++requestCounter.current}`;
     const turn: AiTurn = { role: 'user', content: code ? `${prompt || aiMode}\n\n${code}` : prompt, mode: aiMode };
-    pendingAi.current = { id, turn };
+    pendingAi.current = { id, turn, delivery: aiDelivery };
     setAiBusy(true);
+    startedAt.current = Date.now();
     streamTextRef.current = '';
     setStreamPreview('');
     setAiError('');
@@ -162,7 +164,11 @@ function App() {
         setAiTurns(previous => [...previous, request.turn,
           { role: 'assistant', content: data.reply, model: data.model, mode: data.mode }]);
         setAiBusy(false);
-        if (fallbackUsed.current) setDeliveryNotice('Answer delivered using the reliable fallback. Choose Reliable mode for future questions if this repeats.');
+        const duration = startedAt.current === null ? null : Math.max(0, (Date.now() - startedAt.current) / 1000);
+        startedAt.current = null;
+        const timing = duration === null ? '' : ` (${duration.toFixed(1)}s on this device)`;
+        if (fallbackUsed.current) setDeliveryNotice(`Answer delivered using reliable fallback${timing}.`);
+        else if (data.reply && request.delivery === 'reliable') setDeliveryNotice(`Reliable answer complete${timing}. Non-streaming shows text only after generation.`);
         setAiPrompt('');
       } else if (message.type === 'aiError') {
         if (message.requestId && message.requestId !== pendingAi.current?.id) return;
@@ -176,6 +182,7 @@ function App() {
         streamTextRef.current = '';
         setStreamPreview('');
         setAiBusy(false);
+        startedAt.current = null;
         setDeliveryNotice('');
         setAiError(String(message.message || 'The local AI request failed.'));
       } else if (message.type === 'editorSelection') {
@@ -273,6 +280,14 @@ function App() {
                     <option value="reliable">Reliable — complete answer, no streaming</option>
                   </select>
                 </label>
+                <div className="speed-preset-row">
+                  <button type="button" className="speed-preset" disabled={aiBusy}
+                    onClick={() => { setAiDelivery('reliable'); setAiDepth('quick'); setDeliveryNotice('Fast Reliable preset enabled: shorter reply and smaller context. You can change Answer depth any time.'); }}>
+                    Fast Reliable preset
+                  </button>
+                  <span className="speed-preset-note">Uses Quick depth to reduce generation work. For earlier visible text, use Live mode.</span>
+                </div>
+                {aiDelivery === 'reliable' && <p className="ai-reliable-tip">Reliable waits until the complete answer is ready. Detailed answers take longer on 8 GB RAM; switch to Quick or the fast preset for short questions.</p>}
                 <p className="ai-mode-help">{aiModes.find(m => m.value === aiMode)?.description}</p>
                 {deliveryNotice && <div className="ai-delivery-notice" role="status">{deliveryNotice}</div>}
                 <label className="ai-label" htmlFor="ai-question">Your question</label>

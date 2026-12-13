@@ -134,3 +134,78 @@ button:focus-visible,.primary:focus-visible,.secondary:focus-visible {outline:2p
 @media(max-width:850px){.hero-visual{flex:none;width:100%;}.hero-panel .big-code{max-width:100%;}.sidebar button:hover{transform:none;}}
 @media(max-width:600px){.hero-visual{min-height:175px;}.hero-visual .big-code{min-width:0;transform:none;}.sensei-orb{width:138px;height:138px;}.stat:hover,.feature:hover{transform:none;}}
 @media(prefers-reduced-motion:reduce){.sensei-orb .orb-core,.ai-streaming-dot{animation:none!important;}.stat,.feature,.primary,.secondary,.sidebar button{transition:none!important;}.stat:hover,.feature:hover,.primary:hover,.secondary:hover{transform:none!important;}}
+
+/* Phase 2 Fix 08 — understated studio theme. Lightweight, no continuously moving decoration. */
+:root {
+  --sensei-border: #303d52;
+  --sensei-glow: transparent;
+  --sensei-surface: #141d2b;
+  --sensei-surface-raised: #192436;
+  --sensei-accent: #9eacff;
+}
+html, body { background: #0c1420; color: #e9edf7; }
+.shell, .shell::before { background: #0c1420; }
+.shell::before { display: none; }
+.topbar { background: #101927; border-bottom: 1px solid #2a3547; box-shadow: none; backdrop-filter: none; }
+.brand .mark { background: #344c78; transform:none; box-shadow:none; border:1px solid #526890; }
+.phase-chip { background: #1c2940; color:#cdd8f6; border:1px solid #34445d; box-shadow:none; letter-spacing:.35px; }
+.sidebar { background: #101927; border-right:1px solid #28374b; }
+.sidebar button { transition: background .15s ease, color .15s ease; }
+.sidebar button:hover { transform:none; background:#1e2a3c; }
+.sidebar button.active { background:#253249; box-shadow:inset 3px 0 #93a7ff; border:1px solid #344861; color:#f1f4ff; }
+.main { max-width:1520px; }
+h1 { text-shadow:none; letter-spacing:-1.3px; }
+.eyebrow,.kicker { color:#a7b9e8; letter-spacing:1.3px; }
+.dot { color:#a7b5f7; }
+.lead { color:#aab5c9; }
+.hero-panel { background:linear-gradient(110deg,#1b2a40,#141f30); border:1px solid #33445e; border-radius:14px; box-shadow:0 12px 25px rgba(0,0,0,.11); }
+.hero-visual .big-code { transform:none; box-shadow:0 8px 18px rgba(0,0,0,.20); background:#111d30; backdrop-filter:none; }
+/* The former animated orb is deliberately replaced by calm, geometric negative space. */
+.sensei-orb, .sensei-orb .orb-core, .sensei-orb .orb-ring { animation:none!important; filter:none!important; }
+.hero-visual .sensei-orb { display:none; }
+.ai-empty .sensei-orb-small { width:58px; height:58px; margin:0 auto 16px; border:1px solid #435776; border-radius:16px; background:linear-gradient(145deg,#2b4161,#1c2a42); }
+.ai-empty .sensei-orb-small .orb-core { inset:24%; background:#98a9f0; box-shadow:none; border-radius:10px; }
+.ai-empty .sensei-orb-small .orb-ring { display:none; }
+.stat,.feature,.lesson-picker,.lesson-card,.progress-card,.roadmap-list,.ai-statusbar,.ai-form,.ai-conversation,.loading {
+  background:var(--sensei-surface); border:1px solid var(--sensei-border);
+  border-radius:12px; box-shadow:0 7px 18px rgba(0,0,0,.12);
+}
+.stat:hover,.feature:hover { transform:none; border-color:#495b78; box-shadow:0 7px 18px rgba(0,0,0,.14); }
+.feature,.stat { transition:border-color .16s ease; }
+.primary { background:#7186e6; color:#101727; font-weight:800; box-shadow:none; transition:background .16s ease; }
+.primary:hover:not(:disabled) { background:#93a8ff; transform:none; box-shadow:none; }
+.secondary { background:#26344a; border:1px solid #435574; color:#e4ebff; transition:background .16s ease; }
+.secondary:hover:not(:disabled) { background:#354561; transform:none; border-color:#63769a; }
+.ai-statusbar::after { display:none; }
+.ai-statusbar { background:#172435; }
+.ai-form,.ai-conversation { border-radius:12px; }
+.ai-label input,.ai-label select,.ai-textarea { background:#0e1725; border:1px solid #3b4b63; box-shadow:none; transition:border-color .16s ease; }
+.ai-label input:focus,.ai-label select:focus,.ai-textarea:focus { border-color:#91a5ee; box-shadow:0 0 0 2px #91a5ee33; }
+.ai-turn { background:#1c2a3d; border:1px solid #364962; border-radius:11px; box-shadow:none; }
+.ai-turn.user { background:#24314a; border-color:#4a5d86; }
+.ai-question-map { border-left:1px solid #35475f; }
+.ai-map-tick.active .ai-map-line { background:#93a7f2; box-shadow:none; }
+.ai-warmup-note { background:#17302f; border-color:#315c57; color:#b2e5da; }
+.ai-streaming-dot { animation:none!important; }
+.ai-convo-head { border-color:#33455d; }
+.ai-note,.ai-mode-help { color:#9aaac4; }
+.ai-delivery-notice { background:#1b3041; border-color:#446c7e; color:#c2e9f5; }
+.speed-preset-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:4px 0 12px; }
+.speed-preset { border:1px solid #4b6080; border-radius:8px; background:#263b57; color:#e4edff; padding:8px 12px; font-size:11px; font-weight:750; margin:0; }
+.speed-preset:hover:not(:disabled) { background:#324b6a; }
+.speed-preset:disabled { opacity:.55; cursor:not-allowed; }
+.speed-preset-note { font-size:10.5px; color:#a4b4ce; line-height:1.5; flex:1; min-width:175px; }
+.ai-reliable-tip { margin:4px 0 0; font-size:11px; line-height:1.5; color:#b7c8e1; }
+button:focus-visible,.speed-preset:focus-visible { outline:2px solid #a9bbff; outline-offset:2px; }
+/* Accessibility and performance: honor both OS and VS Code reduce-motion settings. */
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+}
+body.vscode-reduce-motion *, body.vscode-reduce-motion *::before, body.vscode-reduce-motion *::after {
+  scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important;
+}
+@media (max-width:780px) {
+  .hero-panel { gap:12px; }
+  .main { padding:24px 18px; }
+  .speed-preset-row { align-items:flex-start; }
+}

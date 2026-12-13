@@ -168,15 +168,22 @@ def prepare_chat(
         )
     messages: list[dict[str, str]] = [{"role": "system", "content": system}]
     if mode == "chat":
-        messages.extend(history[-8:])
+        # A Quick answer needs less conversation context to process. Full-depth
+        # answers retain the existing eight-turn history for richer continuity.
+        messages.extend(history[-4:] if depth == "quick" else history[-8:])
     text = (f"Language: {language}\n\n" if language else "")
     if code.strip():
         text += f"CODE:\n```\n{code.strip()}\n```\n\n"
     text += f"QUESTION:\n{prompt.strip()}" if prompt.strip() else "Explain the code clearly."
     messages.append({"role": "user", "content": text})
     budget = 400 if mode == "hint" else DEPTH_TOKENS[depth]
+    # When answering short Quick questions, a smaller context can reduce
+    # prompt processing on limited hardware. Large pasted code and full topics
+    # retain 4K context; answer token limits and code-example policy stay intact.
+    small_quick = depth == "quick" and len(text) < 1800 and not wants_python_operator_overview(prompt, language, mode)
+    context = 2048 if small_quick else 4096
     return {"model": model, "messages": messages, "stream": False,
-            "options": {"temperature": 0.2, "num_ctx": 4096, "num_predict": budget},
+            "options": {"temperature": 0.2, "num_ctx": context, "num_predict": budget},
             "keep_alive": KEEP_ALIVE}
 
 
