@@ -10,6 +10,7 @@ interface WebviewRequest {
   requestId?: string;
   payload?: unknown;
   model?: string;
+  theme?: string;
 }
 
 interface EditorSelection {
@@ -20,6 +21,7 @@ interface EditorSelection {
 export class SenseiPanel implements vscode.WebviewViewProvider {
   static readonly viewId = 'syntaxSensei.sidebar';
   private panel: vscode.WebviewPanel | undefined;
+  private sidebarView: vscode.WebviewView | undefined;
   private selectedCode: EditorSelection | undefined;
 
   constructor(
@@ -28,7 +30,9 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
   ) {}
 
   resolveWebviewView(view: vscode.WebviewView): void {
+    this.sidebarView = view;
     this.configure(view.webview);
+    view.onDidDispose(() => { if (this.sidebarView === view) this.sidebarView = undefined; });
   }
 
   openDashboard(): void {
@@ -84,7 +88,21 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
     const requestId = typeof message.requestId === 'string' && /^[a-zA-Z0-9_-]{1,40}$/.test(message.requestId)
       ? message.requestId : undefined;
     try {
-      if (message.type === 'bootstrap') {
+      if (message.type === 'getThemePreference') {
+        const saved = this.context.globalState.get<string>('syntaxSensei.themePreference', 'system');
+        const theme = saved === 'dark' || saved === 'light' ? saved : 'system';
+        await webview.postMessage({ type: 'themePreference', theme });
+      } else if (message.type === 'setThemePreference') {
+        if (message.theme !== 'dark' && message.theme !== 'light' && message.theme !== 'system') {
+          throw new Error('Invalid appearance mode.');
+        }
+        await this.context.globalState.update('syntaxSensei.themePreference', message.theme);
+        // Keep the dashboard panel and sidebar view in sync immediately.
+        const targets = [this.panel?.webview, this.sidebarView?.webview].filter(
+          (item): item is vscode.Webview => item !== undefined
+        );
+        await Promise.all(targets.map(target => target.postMessage({ type: 'themePreference', theme: message.theme, broadcast: true })));
+      } else if (message.type === 'bootstrap') {
         const data = await this.backend.getBootstrap();
         await webview.postMessage({ type: 'bootstrap', data });
         if (this.panel?.webview === webview && this.selectedCode) {

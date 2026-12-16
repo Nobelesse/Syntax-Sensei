@@ -3,8 +3,10 @@ import { createRoot } from 'react-dom/client';
 import MarkdownAnswer from './MarkdownAnswer';
 import { buildQuestionIndex } from './questionNavigator';
 import { completionPercentage, isLessonComplete, type Bootstrap, type Progress, type Lesson } from './progress';
+import { normalizeTheme, type ThemePreference } from './themePreference';
 import './style.css';
 import './answer-styles.css';
+import './brand-theme.css';
 
 type Page = 'dashboard' | 'ai' | 'learn' | 'progress' | 'roadmap';
 type AiMode = 'chat' | 'explain' | 'debug' | 'hint';
@@ -18,12 +20,25 @@ const aiModes: {value: AiMode; label: string; description: string}[] = [
   { value: 'debug', label: 'Find Possible Bugs', description: 'Identify likely problems and suggest corrections' },
   { value: 'hint', label: 'Progressive Hints', description: 'Get a nudge before the complete solution' },
 ];
-type VsCodeApi = { postMessage(message: object): void };
+type VsCodeApi = { postMessage(message: object): void; getState?(): Record<string, unknown> | undefined; setState?(state: Record<string, unknown>): void };
 
 declare global {
   interface Window { acquireVsCodeApi?: () => VsCodeApi }
 }
 const vsCode = window.acquireVsCodeApi?.();
+const initialTheme = normalizeTheme(vsCode?.getState?.()?.themePreference);
+
+const navIcons: Record<Page, string> = {
+  dashboard: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  ai: 'm12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z',
+  learn: 'M4 4.5C7.2 3 10 4 12 5.5c2-1.5 4.8-2.5 8-1v14c-3.2-1.4-6-0.5-8 1-2-1.5-4.8-2.4-8-1v-14z M12 5.5v14',
+  progress: 'M4 18v-5 M10 18V6 M16 18V10 M22 18V3 M2 21h21',
+  roadmap: 'M6 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4z M18 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4z M7.5 8v4c0 2 2 3 4 3h3c2 0 3 1 3 2',
+};
+function NavIcon({ name }: {name: Page}) {
+  return <svg className="nav-glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={navIcons[name]}/></svg>;
+}
+
 
 const planned = [
   { icon: '{ }', title: 'Advanced Code Analysis', desc: 'Deeper project-wide diagnostics, refactoring and testing tools.', phase: 'Phase 3' },
@@ -35,6 +50,8 @@ const planned = [
 
 function App() {
   const [page, setPage] = useState<Page>('dashboard');
+  const [themePreference, setThemePreference] = useState<ThemePreference>(initialTheme);
+  const themeSetByUser = useRef(false);
   const [data, setData] = useState<Bootstrap | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
   const [selected, setSelected] = useState('python-hello');
@@ -66,6 +83,19 @@ function App() {
   const [activeQuestionIndex, setActiveQuestionIndex] = useState<number | null>(null);
   const questionIndex = buildQuestionIndex(aiTurns);
   currentModel.current = aiModel;
+
+  function selectTheme(preference: ThemePreference) {
+    themeSetByUser.current = true;
+    setThemePreference(preference);
+    vsCode?.postMessage({ type: 'setThemePreference', theme: preference });
+  }
+
+  useEffect(() => {
+    document.documentElement.dataset.senseiTheme = themePreference;
+    // Webview state makes reloads look consistent while extension.globalState
+    // provides reliable persistence across restarts and open dashboard views.
+    vsCode?.setState?.({ ...(vsCode.getState?.() ?? {}), themePreference });
+  }, [themePreference]);
 
   useEffect(() => {
     if (page !== 'ai' || !aiStatus?.online || !aiModel || warmupSent.current.has(aiModel)) return;
@@ -120,7 +150,9 @@ function App() {
     function handler(event: MessageEvent) {
       const message = event.data;
       if (!message || typeof message !== 'object') return;
-      if (message.type === 'bootstrap') {
+      if (message.type === 'themePreference') {
+        if (message.broadcast === true || !themeSetByUser.current) setThemePreference(normalizeTheme(message.theme));
+      } else if (message.type === 'bootstrap') {
         const bootstrap = message.data as Bootstrap;
         setData(bootstrap);
         setProgress(bootstrap.progress);
@@ -200,6 +232,7 @@ function App() {
       }
     }
     window.addEventListener('message', handler);
+    vsCode?.postMessage({ type: 'getThemePreference' });
     vsCode?.postMessage({ type: 'bootstrap' });
     vsCode?.postMessage({ type: 'aiStatus' });
     return () => window.removeEventListener('message', handler);
@@ -217,39 +250,50 @@ function App() {
 
   return <div className="shell">
     <header className="topbar">
-      <div className="brand"><span className="mark">&lt;/&gt;</span><div><strong>Syntax-Sensei</strong><small>Learn. Build. Level up.</small></div></div>
-      <span className="phase-chip">OFFLINE AI · PHASE 02</span>
+      <div className="brand"><span className="mark"><span className="ss-logo-art" aria-hidden="true" /></span><div><strong>Syntax<span className="brand-dash">-</span>Sensei</strong><small>YOUR OFFLINE CODING STUDIO</small></div></div>
+      <div className="topbar-actions">
+        <div className="theme-picker" role="group" aria-label="Appearance mode">
+          {(['dark', 'light', 'system'] as const).map(value => <button key={value} type="button" className={themePreference === value ? 'selected' : ''} aria-pressed={themePreference === value} title={`${value[0].toUpperCase() + value.slice(1)} appearance`} onClick={() => selectTheme(value)}>{value === 'dark' ? '☾' : value === 'light' ? '☀' : '◐'}<span>{value === 'dark' ? 'Dark' : value === 'light' ? 'Light' : 'System'}</span></button>)}
+        </div>
+        <span className="phase-chip">PHASE 02 · LOCAL AI</span>
+      </div>
     </header>
     <div className="workspace">
       <aside className="sidebar">
         <p className="section-label">WORKSPACE</p>
         <nav aria-label="Syntax-Sensei navigation">
-          <button className={page === 'dashboard' ? 'active' : ''} onClick={() => setPage('dashboard')}><span>▦</span> Overview</button>
-          <button className={page === 'ai' ? 'active' : ''} onClick={() => setPage('ai')}><span>✦</span> AI Sensei</button>
-          <button className={page === 'learn' ? 'active' : ''} onClick={() => setPage('learn')}><span>▤</span> Learn Python</button>
-          <button className={page === 'progress' ? 'active' : ''} onClick={() => setPage('progress')}><span>◷</span> My Progress</button>
-          <button className={page === 'roadmap' ? 'active' : ''} onClick={() => setPage('roadmap')}><span>♢</span> Roadmap</button>
+          <button className={page === 'dashboard' ? 'active' : ''} aria-current={page === 'dashboard' ? 'page' : undefined} onClick={() => setPage('dashboard')}><span className="nav-icon"><NavIcon name="dashboard" /></span> Overview</button>
+          <button className={page === 'ai' ? 'active' : ''} aria-current={page === 'ai' ? 'page' : undefined} onClick={() => setPage('ai')}><span className="nav-icon"><NavIcon name="ai" /></span> AI Sensei</button>
+          <button className={page === 'learn' ? 'active' : ''} aria-current={page === 'learn' ? 'page' : undefined} onClick={() => setPage('learn')}><span className="nav-icon"><NavIcon name="learn" /></span> Learn Python</button>
+          <button className={page === 'progress' ? 'active' : ''} aria-current={page === 'progress' ? 'page' : undefined} onClick={() => setPage('progress')}><span className="nav-icon"><NavIcon name="progress" /></span> My Progress</button>
+          <button className={page === 'roadmap' ? 'active' : ''} aria-current={page === 'roadmap' ? 'page' : undefined} onClick={() => setPage('roadmap')}><span className="nav-icon"><NavIcon name="roadmap" /></span> Roadmap</button>
         </nav>
-        <div className="sidebar-footer"><span className="signal"></span> Local Ollama + SQLite <small>No cloud AI service required</small></div>
+        <div className="sidebar-footer"><div className="sidebar-status"><span className="signal"/> Local Engine <b>READY</b></div><small>FastAPI · Ollama · SQLite</small><div className="sidebar-signature">&lt; build · learn · repeat /&gt;</div></div>
       </aside>
       <main className="main">
         {error && <section className="error" role="alert"><strong>Connection or save error</strong><p>{error}</p><p>Check VS Code → View → Output → Syntax-Sensei.</p><button onClick={reload}>Retry connection</button></section>}
         {!data ? <section className="loading"><div className="spinner"></div><h2>Starting your workspace</h2><p>{vsCode ? 'Connecting to the local Python service...' : 'Open this page inside the VS Code extension.'}</p><button onClick={reload}>Retry</button></section> : <>
           {page === 'dashboard' && <>
-            <div className="eyebrow">WELCOME TO YOUR WORKSPACE</div>
-            <h1>Meet your coding mentor<span className="dot">.</span></h1>
-            <p className="lead">A focused place to understand code, learn languages and build confidence. Your workspace now includes a local AI coding mentor while keeping all Phase 1 lessons and progress.</p>
-            <div className="hero-panel">
-              <div><span className="kicker">YOUR FIRST MILESTONE</span><h2>Learn with an offline AI mentor.</h2><p>Ask about programming, explain code, or practice the Python preview lessons. Ollama inference stays on your computer.</p><button className="primary" onClick={() => setPage('learn')}>Open learning preview <span>→</span></button></div>
-              <div className="hero-visual"><div className="sensei-orb" aria-hidden="true"><span className="orb-core"/><span className="orb-ring orb-ring-one"/><span className="orb-ring orb-ring-two"/></div><div className="big-code" aria-hidden="true"><span className="line-no">01</span> <span className="violet">def</span> learn():<br/><span className="line-no">02</span> &nbsp; <span className="green">return</span> <span className="yellow">"You got this!"</span><br/><span className="line-no">03</span> <span className="violet">print</span>(learn())</div></div>
+            <div className="dashboard-intro"><div className="eyebrow">// YOUR DEVELOPER HEADQUARTERS</div><div className="dash-version">STATUS: LOCAL · OFFLINE-FIRST</div></div>
+            <h1 className="dashboard-title">Code your next <span>breakthrough.</span></h1>
+            <p className="lead">A focused studio for curious developers. Explore lessons, investigate code, and learn with your private, local AI mentor.</p>
+            <div className="hero-panel studio-hero">
+              <div className="hero-copy"><div className="hero-badge"><span className="signal" /> SYSTEM READY <span className="hero-badge-right">// v0.2.1</span></div>
+                <span className="kicker">MEET YOUR AI COPILOT</span><h2>Turn curiosity<br/><span>into clean code.</span></h2>
+                <p>Ask a question, trace an algorithm, or troubleshoot bugs with an AI tutor running right on your machine.</p>
+                <div className="hero-actions"><button className="primary" onClick={() => setPage('ai')}>Launch AI Sensei <span>↗</span></button><button className="secondary" onClick={() => setPage('learn')}>Explore Python lessons</button></div>
+                <div className="hero-tags"><span>01 // LEARN</span><span>02 // EXPLAIN</span><span>03 // DEBUG</span></div>
+              </div>
+              <div className="hero-visual" aria-hidden="true"><div className="hero-glow"/><span className="ss-hero-mark ss-logo-art"/><div className="big-code"><div className="code-window-top"><i/><i/><i/><span>mentor.py</span></div><span className="line-no">01</span> <span className="violet">def</span> learn():<br/><span className="line-no">02</span> &nbsp; <span className="green">return</span> <span className="yellow">"level_up()"</span><br/><span className="line-no">03</span> <span className="violet">print</span>(learn())</div></div>
             </div>
             <div className="stat-grid">
-              <div className="stat"><span>LESSONS COMPLETED</span><strong>{progress?.completed_count ?? 0}<em> / {progress?.total_lessons ?? 0}</em></strong><small>Learning preview</small></div>
-              <div className="stat"><span>PREVIEW PROGRESS</span><strong>{percent}<em>%</em></strong><div className="meter"><div style={{ width: `${percent}%` }}/></div></div>
-              <div className="stat"><span>BACKEND STATUS</span><strong className="online">● Connected</strong><small>FastAPI + SQLite · Local</small></div>
+              <div className="stat"><span><b className="stat-symbol">{ }</b> LESSONS COMPLETED</span><strong>{progress?.completed_count ?? 0}<em> / {progress?.total_lessons ?? 0}</em></strong><small>Python learning preview</small></div>
+              <div className="stat"><span><b className="stat-symbol">↗</b> LEARNING PROGRESS</span><strong>{percent}<em>%</em></strong><div className="meter"><div style={{ width: `${percent}%` }}/></div></div>
+              <div className="stat"><span><b className="stat-symbol">●</b> BACKEND STATUS</span><strong className="online">● Connected</strong><small>FastAPI + SQLite · Local</small></div>
             </div>
-            <div className="section-heading"><h2>Get started</h2><span>Local AI + learning preview</span></div>
-            <button className="primary" onClick={() => setPage('ai')}>Open AI Sensei →</button>
+            <div className="section-heading"><h2>Build your momentum</h2><span>Choose what to explore next</span></div>
+            <div className="quick-actions"><button onClick={() => setPage('ai')}><span>⌘</span><strong>Ask the mentor</strong><small>Explain, debug or get a hint</small><b>↗</b></button><button onClick={() => setPage('learn')}><span>&lt;/&gt;</span><strong>Open learning lab</strong><small>Practice Python fundamentals</small><b>↗</b></button></div>
+            <div className="section-heading upcoming-heading"><h2>On the roadmap</h2><span>Planned features — not available yet</span></div>
             <div className="features">{planned.slice(0,4).map(f => <div className="feature" key={f.title}><div className="feature-icon">{f.icon}</div><strong>{f.title}</strong><p>{f.desc}</p><small>{f.phase} · Planned</small></div>)}</div>
           </>}
           {page === 'ai' && <>
@@ -306,7 +350,7 @@ function App() {
                 </div>}
                 <div className="ai-message-split">
                   <div className="ai-message-list" ref={conversationListRef} aria-label="AI conversation" aria-live="polite">
-                    {!aiTurns.length && <div className="ai-empty"><div className="sensei-orb sensei-orb-small" aria-hidden="true"><span className="orb-core"/><span className="orb-ring orb-ring-one"/><span className="orb-ring orb-ring-two"/></div><h3>Your coding mentor is ready.</h3><p>Select a local model, choose a mode and ask your first question. No cloud account or API key is needed.</p></div>}
+                    {!aiTurns.length && <div className="ai-empty"><span className="ss-empty-icon ss-logo-art" aria-hidden="true"/><h3>Your coding mentor is ready.</h3><p>Select a local model, choose a mode and ask your first question. No cloud account or API key is needed.</p></div>}
                     {aiTurns.map((turn, index) => <article className={`ai-turn ${turn.role}`} data-ai-question-index={turn.role === 'user' ? index : undefined} key={index}><div className="ai-turn-top"><strong>{turn.role === 'user' ? 'You' : 'Syntax-Sensei'}</strong><small>{turn.role === 'user' ? aiModes.find(m => m.value === turn.mode)?.label : turn.model}</small></div>{turn.role === 'assistant' ? <MarkdownAnswer content={turn.content} /> : <div className="ai-user-text">{turn.content}</div>}</article>)}
                     {aiBusy && <article className="ai-turn assistant ai-streaming" aria-label="AI response in progress">
                       <div className="ai-turn-top"><strong>Syntax-Sensei</strong><small>{aiDelivery === 'live' ? 'Responding live' : 'Preparing complete answer'} · {aiDepth}</small></div>
