@@ -4,18 +4,20 @@ from contextlib import asynccontextmanager
 import json
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from . import ollama_client
 from .content import LESSONS, LESSON_IDS
 from .database import completed_lesson_ids, initialize, set_completed
+from . import course_engine, course_progress
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     initialize()
+    course_progress.ensure_schema()
     yield
 
 
@@ -70,8 +72,9 @@ def bootstrap() -> dict:
             "code_explanation": "available_local_ai_preview",
             "bug_assistance": "available_local_ai_preview",
             "guided_hints": "available_local_ai_preview",
-            "full_courses": "planned_phase_4",
-            "quizzes": "planned_phase_5",
+            "full_courses": "chapter_outlines_phase_3_1_full_courses_planned",
+            "course_catalog": "available_phase_3_1_preview",
+            "quizzes": "planned_phase_3_3",
         },
     }
 
@@ -141,3 +144,48 @@ def ai_stream(data: AIChatRequest):
 
     return StreamingResponse(body(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+# Phase 3.1 universal course engine. Do not confuse it with the legacy
+# Python preview endpoints; they remain unchanged for backward compatibility.
+@app.get("/api/courses")
+def list_courses() -> dict:
+    return {"courses": course_engine.courses(), "shared_logic": "planned_phase_3_2",
+            "release": "phase3.1", "curriculum_status": "preview_only"}
+
+
+@app.get("/api/courses/{course_id}")
+def get_course(course_id: str) -> dict:
+    course = course_engine.course_by_id(course_id)
+    if not course:
+        raise HTTPException(status_code=404, detail="Unknown course")
+    return {"course": course, "completed_ids": course_progress.completed_ids(course_id)}
+
+
+@app.get("/api/course-lessons/{lesson_id}")
+def get_course_lesson(lesson_id: str) -> dict:
+    lesson = course_engine.lesson_by_id(lesson_id)
+    if not lesson:
+        raise HTTPException(status_code=404, detail="Unknown course lesson")
+    return {"lesson": lesson, "concepts": course_engine.concepts_for_lesson(lesson),
+            "completed": lesson_id in course_progress.completed_ids(lesson['course_id'])}
+
+
+@app.post("/api/course-lessons/{lesson_id}/progress")
+def save_course_lesson_progress(lesson_id: str, data: ProgressUpdate) -> dict:
+    lesson = course_engine.lesson_by_id(lesson_id)
+    if not lesson:
+        raise HTTPException(status_code=404, detail="Unknown course lesson")
+    course_progress.mark_lesson(lesson_id, lesson['course_id'], data.completed)
+    return {"course_id": lesson['course_id'],
+            "completed_ids": course_progress.completed_ids(lesson['course_id'])}
+
+
+@app.get("/api/concept-lookup")
+def get_reviewed_concept(course_id: str, term: str = Query(min_length=1, max_length=80)) -> dict:
+    if not course_engine.course_by_id(course_id):
+        raise HTTPException(status_code=404, detail="Unknown course")
+    concept = course_engine.concept_by_term(course_id, term)
+    if not concept:
+        raise HTTPException(status_code=404, detail="No reviewed explanation for this term yet")
+    return {"concept": concept, "source": "reviewed_offline_preview"}

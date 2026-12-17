@@ -11,6 +11,9 @@ interface WebviewRequest {
   payload?: unknown;
   model?: string;
   theme?: string;
+  courseId?: string;
+  courseLessonId?: string;
+  term?: string;
 }
 
 interface EditorSelection {
@@ -115,6 +118,29 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
         }
         const data = await this.backend.updateProgress(message.lessonId, message.completed);
         await webview.postMessage({ type: 'progress', data });
+      } else if (message.type === 'getCourses') {
+        const data = await this.backend.getCourses();
+        await webview.postMessage({ type: 'courseCatalog', data });
+      } else if (message.type === 'getCourse') {
+        if (typeof message.courseId !== 'string') throw new Error('Missing course ID.');
+        const data = await this.backend.getCourse(message.courseId);
+        await webview.postMessage({ type: 'courseDetail', data });
+      } else if (message.type === 'getCourseLesson') {
+        if (typeof message.courseLessonId !== 'string') throw new Error('Missing lesson ID.');
+        const data = await this.backend.getCourseLesson(message.courseLessonId);
+        await webview.postMessage({ type: 'courseLesson', data });
+      } else if (message.type === 'setCourseLessonProgress') {
+        if (typeof message.courseLessonId !== 'string' || typeof message.completed !== 'boolean') {
+          throw new Error('Invalid course lesson progress.');
+        }
+        const data = await this.backend.setCourseLessonProgress(message.courseLessonId, message.completed);
+        await webview.postMessage({ type: 'courseProgress', data });
+      } else if (message.type === 'getReviewedConcept') {
+        if (typeof message.courseId !== 'string' || typeof message.term !== 'string') {
+          throw new Error('Missing concept lookup values.');
+        }
+        const data = await this.backend.getReviewedConcept(message.courseId, message.term);
+        await webview.postMessage({ type: 'courseConcept', data });
       } else if (message.type === 'aiStatus') {
         const data = await this.backend.ollamaStatus();
         await webview.postMessage({ type: 'aiStatus', data });
@@ -175,8 +201,10 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
       }
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
-      const type = ['aiChat', 'aiChatStream', 'aiStatus', 'aiWarmup'].includes(message.type ?? '') ? (message.type === 'aiWarmup' ? 'aiWarmupError' : 'aiError') : 'error';
-      await webview.postMessage({ type, message: reason, requestId });
+      const type = ['getCourses', 'getCourse', 'getCourseLesson', 'setCourseLessonProgress', 'getReviewedConcept'].includes(message.type ?? '')
+        ? 'courseError' : ['aiChat', 'aiChatStream', 'aiStatus', 'aiWarmup'].includes(message.type ?? '')
+        ? (message.type === 'aiWarmup' ? 'aiWarmupError' : 'aiError') : 'error';
+      await webview.postMessage({ type, message: reason, requestId, operation: message.type });
     }
   }
 

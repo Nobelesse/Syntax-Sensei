@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import MarkdownAnswer from './MarkdownAnswer';
+import CourseAcademy from './CourseAcademy';
 import { buildQuestionIndex } from './questionNavigator';
 import { completionPercentage, isLessonComplete, type Bootstrap, type Progress, type Lesson } from './progress';
 import { normalizeTheme, type ThemePreference } from './themePreference';
@@ -8,7 +9,7 @@ import './style.css';
 import './answer-styles.css';
 import './brand-theme.css';
 
-type Page = 'dashboard' | 'ai' | 'learn' | 'progress' | 'roadmap';
+type Page = 'dashboard' | 'ai' | 'courses' | 'learn' | 'progress' | 'roadmap';
 type AiMode = 'chat' | 'explain' | 'debug' | 'hint';
 type AiDepth = 'quick' | 'balanced' | 'detailed';
 type AiDelivery = 'live' | 'reliable';
@@ -30,6 +31,7 @@ const initialTheme = normalizeTheme(vsCode?.getState?.()?.themePreference);
 
 const navIcons: Record<Page, string> = {
   dashboard: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  courses: 'M4 5h7v15H4z M13 5h7v15h-7z',
   ai: 'm12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z',
   learn: 'M4 4.5C7.2 3 10 4 12 5.5c2-1.5 4.8-2.5 8-1v14c-3.2-1.4-6-0.5-8 1-2-1.5-4.8-2.4-8-1v-14z M12 5.5v14',
   progress: 'M4 18v-5 M10 18V6 M16 18V10 M22 18V3 M2 21h21',
@@ -42,9 +44,9 @@ function NavIcon({ name }: {name: Page}) {
 
 const planned = [
   { icon: '{ }', title: 'Advanced Code Analysis', desc: 'Deeper project-wide diagnostics, refactoring and testing tools.', phase: 'Phase 3' },
-  { icon: '⌘', title: 'Complete Language Courses', desc: 'Python, Java, C, C++, R and more — structured from beginner level.', phase: 'Phase 4' },
-  { icon: '✓', title: 'Smart Quizzes', desc: 'Topic questions, explanations, scores and review.', phase: 'Phase 5' },
-  { icon: '◈', title: 'Assessments', desc: 'Chapter exams and coding challenges.', phase: 'Phase 6' },
+  { icon: '⌘', title: 'Complete Language Courses', desc: 'Twelve foundation-to-advanced learning tracks — content rollout after 3.1.', phase: 'Phases 3.4–3.15' },
+  { icon: '✓', title: 'Smart Quizzes', desc: 'Topic questions, explanations, scores and review.', phase: 'Milestone 3.3' },
+  { icon: '◈', title: 'Assessments', desc: 'Chapter exams and coding challenges.', phase: 'Milestone 3.3' },
   { icon: '↗', title: 'Advanced Mentoring', desc: 'Personalized revision and code optimization.', phase: 'Phase 9' }
 ];
 
@@ -255,7 +257,7 @@ function App() {
         <div className="theme-picker" role="group" aria-label="Appearance mode">
           {(['dark', 'light', 'system'] as const).map(value => <button key={value} type="button" className={themePreference === value ? 'selected' : ''} aria-pressed={themePreference === value} title={`${value[0].toUpperCase() + value.slice(1)} appearance`} onClick={() => selectTheme(value)}>{value === 'dark' ? '☾' : value === 'light' ? '☀' : '◐'}<span>{value === 'dark' ? 'Dark' : value === 'light' ? 'Light' : 'System'}</span></button>)}
         </div>
-        <span className="phase-chip">PHASE 02 · LOCAL AI</span>
+        <span className="phase-chip">PHASE 03.1 · ACADEMY PREVIEW</span>
       </div>
     </header>
     <div className="workspace">
@@ -264,6 +266,7 @@ function App() {
         <nav aria-label="Syntax-Sensei navigation">
           <button className={page === 'dashboard' ? 'active' : ''} aria-current={page === 'dashboard' ? 'page' : undefined} onClick={() => setPage('dashboard')}><span className="nav-icon"><NavIcon name="dashboard" /></span> Overview</button>
           <button className={page === 'ai' ? 'active' : ''} aria-current={page === 'ai' ? 'page' : undefined} onClick={() => setPage('ai')}><span className="nav-icon"><NavIcon name="ai" /></span> AI Sensei</button>
+          <button className={page === 'courses' ? 'active' : ''} aria-current={page === 'courses' ? 'page' : undefined} onClick={() => setPage('courses')}><span className="nav-icon"><NavIcon name="courses" /></span> Course Academy</button>
           <button className={page === 'learn' ? 'active' : ''} aria-current={page === 'learn' ? 'page' : undefined} onClick={() => setPage('learn')}><span className="nav-icon"><NavIcon name="learn" /></span> Learn Python</button>
           <button className={page === 'progress' ? 'active' : ''} aria-current={page === 'progress' ? 'page' : undefined} onClick={() => setPage('progress')}><span className="nav-icon"><NavIcon name="progress" /></span> My Progress</button>
           <button className={page === 'roadmap' ? 'active' : ''} aria-current={page === 'roadmap' ? 'page' : undefined} onClick={() => setPage('roadmap')}><span className="nav-icon"><NavIcon name="roadmap" /></span> Roadmap</button>
@@ -293,6 +296,8 @@ function App() {
             </div>
             <div className="section-heading"><h2>Build your momentum</h2><span>Choose what to explore next</span></div>
             <div className="quick-actions"><button onClick={() => setPage('ai')}><span>⌘</span><strong>Ask the mentor</strong><small>Explain, debug or get a hint</small><b>↗</b></button><button onClick={() => setPage('learn')}><span>&lt;/&gt;</span><strong>Open learning lab</strong><small>Practice Python fundamentals</small><b>↗</b></button></div>
+            <div className="section-heading"><h2>Learning Academy</h2><span>Milestone 3.1 · twelve-track chapter catalog</span></div>
+            <div className="quick-actions"><button onClick={() => setPage('courses')}><span>⌘</span><strong>Browse all 12 tracks</strong><small>Chapter roadmaps and reviewed introduction previews</small><b>↗</b></button></div>
             <div className="section-heading upcoming-heading"><h2>On the roadmap</h2><span>Planned features — not available yet</span></div>
             <div className="features">{planned.slice(0,4).map(f => <div className="feature" key={f.title}><div className="feature-icon">{f.icon}</div><strong>{f.title}</strong><p>{f.desc}</p><small>{f.phase} · Planned</small></div>)}</div>
           </>}
@@ -377,6 +382,7 @@ function App() {
               </div>
             </div>
           </>}
+          {page === 'courses' && <CourseAcademy bridge={vsCode} />}
           {page === 'learn' && <>
             <div className="eyebrow">PYTHON LEARNING PREVIEW</div><h1>Small steps. Real progress<span className="dot">.</span></h1>
             <p className="lead">These three introductory lessons demonstrate the lesson viewer and persistent completion tracking. Full courses and quizzes arrive later.</p>
@@ -392,7 +398,7 @@ function App() {
           </>}
           {page === 'roadmap' && <><div className="eyebrow">OUR DEVELOPMENT JOURNEY</div><h1>Built carefully, phase by phase<span className="dot">.</span></h1><p className="lead">Features are clearly labeled by delivery status so you always know what actually works.</p><div className="roadmap-list"><div className="roadmap-item ready"><span>01</span><div><strong>Extension + API + SQLite</strong><p>Development foundation, learning preview, progress persistence</p></div><b>PHASE 1 · DONE</b></div><div className="roadmap-item ready"><span>02</span><div><strong>Offline Ollama AI Integration</strong><p>Local AI chat, model switching, code explanations, debugging hints</p></div><b>THIS PHASE</b></div>{planned.map((f,i)=><div className="roadmap-item" key={f.title}><span>{String(i+3).padStart(2,'0')}</span><div><strong>{f.title}</strong><p>{f.desc}</p></div><b>PLANNED</b></div>)}</div></>}
         </>}
-        <footer className="footer"><span>SYNTAX-SENSEI / v0.2.1</span><span>Ollama local-only · AI chat not saved to SQLite</span></footer>
+        <footer className="footer"><span>SYNTAX-SENSEI / PHASE 3.1 PREVIEW</span><span>Ollama local-only · AI chat not saved to SQLite</span></footer>
       </main>
     </div>
   </div>;

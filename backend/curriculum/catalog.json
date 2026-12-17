@@ -1,0 +1,2284 @@
+{
+  "schema_version": 1,
+  "release": "phase3.1",
+  "disclaimer": "Milestone 3.1 only: 12 chapter outlines plus one introductory preview lesson per track. Full courses and assessments are NOT implemented.",
+  "courses": [
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "Programming",
+      "badge": "PY",
+      "description": "Learn Python from fundamentals through advanced core skills. Curriculum rollout is planned; one introductory lesson is available in Milestone 3.1.",
+      "chapters": [
+        {
+          "id": "python-01",
+          "title": "Getting Started",
+          "sequence": 1,
+          "status": "preview",
+          "lesson_ids": [
+            "python-intro"
+          ]
+        },
+        {
+          "id": "python-02",
+          "title": "Variables and Data Types",
+          "sequence": 2,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "python-03",
+          "title": "Operators and Expressions",
+          "sequence": 3,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "python-04",
+          "title": "Decisions and Loops",
+          "sequence": 4,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "python-05",
+          "title": "Strings",
+          "sequence": 5,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "python-06",
+          "title": "Collections",
+          "sequence": 6,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "python-07",
+          "title": "Functions",
+          "sequence": 7,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "python-08",
+          "title": "Recursion and Algorithms",
+          "sequence": 8,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "python-09",
+          "title": "Modules and Packages",
+          "sequence": 9,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "python-10",
+          "title": "Files and Serialization",
+          "sequence": 10,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "python-11",
+          "title": "Exceptions and Debugging",
+          "sequence": 11,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "python-12",
+          "title": "Object-Oriented Python",
+          "sequence": 12,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "python-13",
+          "title": "Python Data Model",
+          "sequence": 13,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "python-14",
+          "title": "Advanced Language Features",
+          "sequence": 14,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "python-15",
+          "title": "Testing and Code Quality",
+          "sequence": 15,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "python-16",
+          "title": "Data and Standard Library Applications",
+          "sequence": 16,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "python-17",
+          "title": "Concurrency and Optimization",
+          "sequence": 17,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "python-18",
+          "title": "Capstone Engineering",
+          "sequence": 18,
+          "status": "planned",
+          "lesson_ids": []
+        }
+      ],
+      "lesson_count_available": 1,
+      "total_chapters": 18,
+      "status": "preview",
+      "curriculum_version": "3.0-approved"
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "category": "Programming",
+      "badge": "JAVA",
+      "description": "Learn Java from fundamentals through advanced core skills. Curriculum rollout is planned; one introductory lesson is available in Milestone 3.1.",
+      "chapters": [
+        {
+          "id": "java-01",
+          "title": "Environment and Execution",
+          "sequence": 1,
+          "status": "preview",
+          "lesson_ids": [
+            "java-intro"
+          ]
+        },
+        {
+          "id": "java-02",
+          "title": "Language Basics",
+          "sequence": 2,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "java-03",
+          "title": "Control Flow",
+          "sequence": 3,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "java-04",
+          "title": "Arrays and Strings",
+          "sequence": 4,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "java-05",
+          "title": "Methods and Recursion",
+          "sequence": 5,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "java-06",
+          "title": "Classes and Objects",
+          "sequence": 6,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "java-07",
+          "title": "Object-Oriented Principles",
+          "sequence": 7,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "java-08",
+          "title": "Advanced Object Design",
+          "sequence": 8,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "java-09",
+          "title": "Exceptions",
+          "sequence": 9,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "java-10",
+          "title": "Generics",
+          "sequence": 10,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "java-11",
+          "title": "Collections",
+          "sequence": 11,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "java-12",
+          "title": "Functional Java",
+          "sequence": 12,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "java-13",
+          "title": "Files and Data",
+          "sequence": 13,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "java-14",
+          "title": "Multithreading",
+          "sequence": 14,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "java-15",
+          "title": "Persistence",
+          "sequence": 15,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "java-16",
+          "title": "Build and Testing",
+          "sequence": 16,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "java-17",
+          "title": "Advanced Core and Performance",
+          "sequence": 17,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "java-18",
+          "title": "Capstone Engineering",
+          "sequence": 18,
+          "status": "planned",
+          "lesson_ids": []
+        }
+      ],
+      "lesson_count_available": 1,
+      "total_chapters": 18,
+      "status": "preview",
+      "curriculum_version": "3.0-approved"
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "category": "Programming",
+      "badge": "C",
+      "description": "Learn C from fundamentals through advanced core skills. Curriculum rollout is planned; one introductory lesson is available in Milestone 3.1.",
+      "chapters": [
+        {
+          "id": "c-01",
+          "title": "Introduction",
+          "sequence": 1,
+          "status": "preview",
+          "lesson_ids": [
+            "c-intro"
+          ]
+        },
+        {
+          "id": "c-02",
+          "title": "Variables and Types",
+          "sequence": 2,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "c-03",
+          "title": "Operators",
+          "sequence": 3,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "c-04",
+          "title": "Control Flow",
+          "sequence": 4,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "c-05",
+          "title": "Functions",
+          "sequence": 5,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "c-06",
+          "title": "Arrays",
+          "sequence": 6,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "c-07",
+          "title": "Strings",
+          "sequence": 7,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "c-08",
+          "title": "Pointers",
+          "sequence": 8,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "c-09",
+          "title": "Dynamic Memory",
+          "sequence": 9,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "c-10",
+          "title": "Structures and Unions",
+          "sequence": 10,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "c-11",
+          "title": "File Handling",
+          "sequence": 11,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "c-12",
+          "title": "Preprocessor and Compilation",
+          "sequence": 12,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "c-13",
+          "title": "Memory and Correctness",
+          "sequence": 13,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "c-14",
+          "title": "Data Structures",
+          "sequence": 14,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "c-15",
+          "title": "Advanced C Techniques",
+          "sequence": 15,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "c-16",
+          "title": "Testing and Tools",
+          "sequence": 16,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "c-17",
+          "title": "Capstone",
+          "sequence": 17,
+          "status": "planned",
+          "lesson_ids": []
+        }
+      ],
+      "lesson_count_available": 1,
+      "total_chapters": 17,
+      "status": "preview",
+      "curriculum_version": "3.0-approved"
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "category": "Programming",
+      "badge": "CPP",
+      "description": "Learn C++ from fundamentals through advanced core skills. Curriculum rollout is planned; one introductory lesson is available in Milestone 3.1.",
+      "chapters": [
+        {
+          "id": "cpp-01",
+          "title": "Getting Started",
+          "sequence": 1,
+          "status": "preview",
+          "lesson_ids": [
+            "cpp-intro"
+          ]
+        },
+        {
+          "id": "cpp-02",
+          "title": "Types and Expressions",
+          "sequence": 2,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "cpp-03",
+          "title": "Control Flow",
+          "sequence": 3,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "cpp-04",
+          "title": "Functions",
+          "sequence": 4,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "cpp-05",
+          "title": "Collections and Strings",
+          "sequence": 5,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "cpp-06",
+          "title": "Classes and Objects",
+          "sequence": 6,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "cpp-07",
+          "title": "Object-Oriented Programming",
+          "sequence": 7,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "cpp-08",
+          "title": "Memory Management",
+          "sequence": 8,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "cpp-09",
+          "title": "Copying and Moving",
+          "sequence": 9,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "cpp-10",
+          "title": "Templates",
+          "sequence": 10,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "cpp-11",
+          "title": "STL Containers",
+          "sequence": 11,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "cpp-12",
+          "title": "STL Algorithms",
+          "sequence": 12,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "cpp-13",
+          "title": "Exceptions and Files",
+          "sequence": 13,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "cpp-14",
+          "title": "Modern C++",
+          "sequence": 14,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "cpp-15",
+          "title": "Data Structures and Algorithms",
+          "sequence": 15,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "cpp-16",
+          "title": "Concurrency",
+          "sequence": 16,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "cpp-17",
+          "title": "Quality and Build Tools",
+          "sequence": 17,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "cpp-18",
+          "title": "Capstone",
+          "sequence": 18,
+          "status": "planned",
+          "lesson_ids": []
+        }
+      ],
+      "lesson_count_available": 1,
+      "total_chapters": 18,
+      "status": "preview",
+      "curriculum_version": "3.0-approved"
+    },
+    {
+      "id": "r",
+      "name": "R",
+      "category": "Data Science",
+      "badge": "R",
+      "description": "Learn R from fundamentals through advanced core skills. Curriculum rollout is planned; one introductory lesson is available in Milestone 3.1.",
+      "chapters": [
+        {
+          "id": "r-01",
+          "title": "Getting Started",
+          "sequence": 1,
+          "status": "preview",
+          "lesson_ids": [
+            "r-intro"
+          ]
+        },
+        {
+          "id": "r-02",
+          "title": "Data Types and Vectors",
+          "sequence": 2,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "r-03",
+          "title": "Data Structures",
+          "sequence": 3,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "r-04",
+          "title": "Conditions and Loops",
+          "sequence": 4,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "r-05",
+          "title": "Functions",
+          "sequence": 5,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "r-06",
+          "title": "Vectorized Programming",
+          "sequence": 6,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "r-07",
+          "title": "Data Import and Export",
+          "sequence": 7,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "r-08",
+          "title": "Data Cleaning and Preparation",
+          "sequence": 8,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "r-09",
+          "title": "Data Manipulation",
+          "sequence": 9,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "r-10",
+          "title": "Visualization",
+          "sequence": 10,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "r-11",
+          "title": "Descriptive Statistics",
+          "sequence": 11,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "r-12",
+          "title": "Probability and Inference",
+          "sequence": 12,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "r-13",
+          "title": "Correlation and Regression",
+          "sequence": 13,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "r-14",
+          "title": "Statistical Modeling",
+          "sequence": 14,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "r-15",
+          "title": "Time Series and Machine Learning Basics",
+          "sequence": 15,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "r-16",
+          "title": "Advanced R Workflow",
+          "sequence": 16,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "r-17",
+          "title": "Capstone",
+          "sequence": 17,
+          "status": "planned",
+          "lesson_ids": []
+        }
+      ],
+      "lesson_count_available": 1,
+      "total_chapters": 17,
+      "status": "preview",
+      "curriculum_version": "3.0-approved"
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "Web Development",
+      "badge": "JS",
+      "description": "Learn JavaScript from fundamentals through advanced core skills. Curriculum rollout is planned; one introductory lesson is available in Milestone 3.1.",
+      "chapters": [
+        {
+          "id": "javascript-01",
+          "title": "JavaScript Ecosystem",
+          "sequence": 1,
+          "status": "preview",
+          "lesson_ids": [
+            "javascript-intro"
+          ]
+        },
+        {
+          "id": "javascript-02",
+          "title": "Variables and Values",
+          "sequence": 2,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "javascript-03",
+          "title": "Operators and Logic",
+          "sequence": 3,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "javascript-04",
+          "title": "Control Flow",
+          "sequence": 4,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "javascript-05",
+          "title": "Functions",
+          "sequence": 5,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "javascript-06",
+          "title": "Arrays and Objects",
+          "sequence": 6,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "javascript-07",
+          "title": "Scope and Closures",
+          "sequence": 7,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "javascript-08",
+          "title": "Prototypes and Classes",
+          "sequence": 8,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "javascript-09",
+          "title": "Functional Patterns",
+          "sequence": 9,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "javascript-10",
+          "title": "Modules and Tooling",
+          "sequence": 10,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "javascript-11",
+          "title": "DOM Programming",
+          "sequence": 11,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "javascript-12",
+          "title": "Forms and Browser APIs",
+          "sequence": 12,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "javascript-13",
+          "title": "Asynchronous JavaScript",
+          "sequence": 13,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "javascript-14",
+          "title": "Networking",
+          "sequence": 14,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "javascript-15",
+          "title": "Debugging and Testing",
+          "sequence": 15,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "javascript-16",
+          "title": "Security and Performance",
+          "sequence": 16,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "javascript-17",
+          "title": "Advanced Core",
+          "sequence": 17,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "javascript-18",
+          "title": "Capstone",
+          "sequence": 18,
+          "status": "planned",
+          "lesson_ids": []
+        }
+      ],
+      "lesson_count_available": 1,
+      "total_chapters": 18,
+      "status": "preview",
+      "curriculum_version": "3.0-approved"
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "category": "Web Development",
+      "badge": "HTML",
+      "description": "Learn HTML from fundamentals through advanced core skills. Curriculum rollout is planned; one introductory lesson is available in Milestone 3.1.",
+      "chapters": [
+        {
+          "id": "html-01",
+          "title": "Web Fundamentals",
+          "sequence": 1,
+          "status": "preview",
+          "lesson_ids": [
+            "html-intro"
+          ]
+        },
+        {
+          "id": "html-02",
+          "title": "Document Anatomy",
+          "sequence": 2,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "html-03",
+          "title": "Text Content",
+          "sequence": 3,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "html-04",
+          "title": "Links and Navigation",
+          "sequence": 4,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "html-05",
+          "title": "Images and Media",
+          "sequence": 5,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "html-06",
+          "title": "Semantic Structure",
+          "sequence": 6,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "html-07",
+          "title": "Tables",
+          "sequence": 7,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "html-08",
+          "title": "Forms Basics",
+          "sequence": 8,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "html-09",
+          "title": "Advanced Forms",
+          "sequence": 9,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "html-10",
+          "title": "Embedded Content",
+          "sequence": 10,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "html-11",
+          "title": "Responsive Content",
+          "sequence": 11,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "html-12",
+          "title": "Metadata and Discovery",
+          "sequence": 12,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "html-13",
+          "title": "Accessibility",
+          "sequence": 13,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "html-14",
+          "title": "Interactive HTML",
+          "sequence": 14,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "html-15",
+          "title": "Validation and Quality",
+          "sequence": 15,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "html-16",
+          "title": "Capstone",
+          "sequence": 16,
+          "status": "planned",
+          "lesson_ids": []
+        }
+      ],
+      "lesson_count_available": 1,
+      "total_chapters": 16,
+      "status": "preview",
+      "curriculum_version": "3.0-approved"
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "category": "Web Development",
+      "badge": "CSS",
+      "description": "Learn CSS from fundamentals through advanced core skills. Curriculum rollout is planned; one introductory lesson is available in Milestone 3.1.",
+      "chapters": [
+        {
+          "id": "css-01",
+          "title": "Styling Foundations",
+          "sequence": 1,
+          "status": "preview",
+          "lesson_ids": [
+            "css-intro"
+          ]
+        },
+        {
+          "id": "css-02",
+          "title": "Values and Units",
+          "sequence": 2,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "css-03",
+          "title": "Cascade and Inheritance",
+          "sequence": 3,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "css-04",
+          "title": "Box Model",
+          "sequence": 4,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "css-05",
+          "title": "Typography",
+          "sequence": 5,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "css-06",
+          "title": "Backgrounds and Borders",
+          "sequence": 6,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "css-07",
+          "title": "Layout Fundamentals",
+          "sequence": 7,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "css-08",
+          "title": "Flexbox",
+          "sequence": 8,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "css-09",
+          "title": "Grid",
+          "sequence": 9,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "css-10",
+          "title": "Responsive Design",
+          "sequence": 10,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "css-11",
+          "title": "Container Queries",
+          "sequence": 11,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "css-12",
+          "title": "Advanced Selectors",
+          "sequence": 12,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "css-13",
+          "title": "Custom Properties",
+          "sequence": 13,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "css-14",
+          "title": "Transforms and Transitions",
+          "sequence": 14,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "css-15",
+          "title": "Animations",
+          "sequence": 15,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "css-16",
+          "title": "Modern Architecture",
+          "sequence": 16,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "css-17",
+          "title": "Accessible and Performant CSS",
+          "sequence": 17,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "css-18",
+          "title": "Capstone",
+          "sequence": 18,
+          "status": "planned",
+          "lesson_ids": []
+        }
+      ],
+      "lesson_count_available": 1,
+      "total_chapters": 18,
+      "status": "preview",
+      "curriculum_version": "3.0-approved"
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "category": "Data & Analytics",
+      "badge": "SQL",
+      "description": "Learn SQL from fundamentals through advanced core skills. Curriculum rollout is planned; one introductory lesson is available in Milestone 3.1.",
+      "chapters": [
+        {
+          "id": "sql-01",
+          "title": "Introduction to Databases",
+          "sequence": 1,
+          "status": "preview",
+          "lesson_ids": [
+            "sql-intro"
+          ]
+        },
+        {
+          "id": "sql-02",
+          "title": "Tables and Relational Concepts",
+          "sequence": 2,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "sql-03",
+          "title": "Selecting Data",
+          "sequence": 3,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "sql-04",
+          "title": "Filtering Data",
+          "sequence": 4,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "sql-05",
+          "title": "Sorting and Limiting Results",
+          "sequence": 5,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "sql-06",
+          "title": "Aggregate Functions and Grouping",
+          "sequence": 6,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "sql-07",
+          "title": "Joins",
+          "sequence": 7,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "sql-08",
+          "title": "Subqueries",
+          "sequence": 8,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "sql-09",
+          "title": "Common Table Expressions",
+          "sequence": 9,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "sql-10",
+          "title": "Window Functions",
+          "sequence": 10,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "sql-11",
+          "title": "Database Design",
+          "sequence": 11,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "sql-12",
+          "title": "Data Modification",
+          "sequence": 12,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "sql-13",
+          "title": "Transactions",
+          "sequence": 13,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "sql-14",
+          "title": "Views Indexes and Query Plans",
+          "sequence": 14,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "sql-15",
+          "title": "SQL Functions and Expressions",
+          "sequence": 15,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "sql-16",
+          "title": "Database Programming and Dialects",
+          "sequence": 16,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "sql-17",
+          "title": "Security and Maintenance",
+          "sequence": 17,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "sql-18",
+          "title": "Capstone",
+          "sequence": 18,
+          "status": "planned",
+          "lesson_ids": []
+        }
+      ],
+      "lesson_count_available": 1,
+      "total_chapters": 18,
+      "status": "preview",
+      "curriculum_version": "3.0-approved"
+    },
+    {
+      "id": "excel",
+      "name": "Excel",
+      "category": "Data & Analytics",
+      "badge": "EXCEL",
+      "description": "Learn Excel from fundamentals through advanced core skills. Curriculum rollout is planned; one introductory lesson is available in Milestone 3.1.",
+      "chapters": [
+        {
+          "id": "excel-01",
+          "title": "Excel Interface and Files",
+          "sequence": 1,
+          "status": "preview",
+          "lesson_ids": [
+            "excel-intro"
+          ]
+        },
+        {
+          "id": "excel-02",
+          "title": "Data Entry and Formatting",
+          "sequence": 2,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "excel-03",
+          "title": "Formula Fundamentals",
+          "sequence": 3,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "excel-04",
+          "title": "Basic Functions",
+          "sequence": 4,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "excel-05",
+          "title": "Conditional Functions",
+          "sequence": 5,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "excel-06",
+          "title": "Text and Date Functions",
+          "sequence": 6,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "excel-07",
+          "title": "Lookup Functions",
+          "sequence": 7,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "excel-08",
+          "title": "Sorting Filtering and Tables",
+          "sequence": 8,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "excel-09",
+          "title": "Conditional Formatting and Validation",
+          "sequence": 9,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "excel-10",
+          "title": "Dynamic Arrays",
+          "sequence": 10,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "excel-11",
+          "title": "Charts and Visualization",
+          "sequence": 11,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "excel-12",
+          "title": "PivotTables and PivotCharts",
+          "sequence": 12,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "excel-13",
+          "title": "What-if Analysis and Forecasting",
+          "sequence": 13,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "excel-14",
+          "title": "Power Query",
+          "sequence": 14,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "excel-15",
+          "title": "Power Pivot and Data Model",
+          "sequence": 15,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "excel-16",
+          "title": "Advanced Formulas",
+          "sequence": 16,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "excel-17",
+          "title": "Automation and Performance",
+          "sequence": 17,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "excel-18",
+          "title": "Capstone Dashboard",
+          "sequence": 18,
+          "status": "planned",
+          "lesson_ids": []
+        }
+      ],
+      "lesson_count_available": 1,
+      "total_chapters": 18,
+      "status": "preview",
+      "curriculum_version": "3.0-approved"
+    },
+    {
+      "id": "powerbi",
+      "name": "Power BI",
+      "category": "Data & Analytics",
+      "badge": "POWERBI",
+      "description": "Learn Power BI from fundamentals through advanced core skills. Curriculum rollout is planned; one introductory lesson is available in Milestone 3.1.",
+      "chapters": [
+        {
+          "id": "powerbi-01",
+          "title": "Business Intelligence Foundations",
+          "sequence": 1,
+          "status": "preview",
+          "lesson_ids": [
+            "powerbi-intro"
+          ]
+        },
+        {
+          "id": "powerbi-02",
+          "title": "Power BI Desktop Interface",
+          "sequence": 2,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "powerbi-03",
+          "title": "Connecting to Data",
+          "sequence": 3,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "powerbi-04",
+          "title": "Power Query Fundamentals",
+          "sequence": 4,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "powerbi-05",
+          "title": "Advanced Power Query",
+          "sequence": 5,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "powerbi-06",
+          "title": "Data Modeling Principles",
+          "sequence": 6,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "powerbi-07",
+          "title": "Relationships",
+          "sequence": 7,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "powerbi-08",
+          "title": "DAX Foundations",
+          "sequence": 8,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "powerbi-09",
+          "title": "DAX Aggregation and Context",
+          "sequence": 9,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "powerbi-10",
+          "title": "Advanced DAX",
+          "sequence": 10,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "powerbi-11",
+          "title": "Building Visuals",
+          "sequence": 11,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "powerbi-12",
+          "title": "Interactive Reports",
+          "sequence": 12,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "powerbi-13",
+          "title": "Accessible Report Design",
+          "sequence": 13,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "powerbi-14",
+          "title": "Data Refresh and Storage Modes",
+          "sequence": 14,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "powerbi-15",
+          "title": "Security and Governance",
+          "sequence": 15,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "powerbi-16",
+          "title": "Performance Optimization",
+          "sequence": 16,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "powerbi-17",
+          "title": "Power BI Service Concepts",
+          "sequence": 17,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "powerbi-18",
+          "title": "Capstone BI Report",
+          "sequence": 18,
+          "status": "planned",
+          "lesson_ids": []
+        }
+      ],
+      "lesson_count_available": 1,
+      "total_chapters": 18,
+      "status": "preview",
+      "curriculum_version": "3.0-approved"
+    },
+    {
+      "id": "statistics",
+      "name": "Statistics",
+      "category": "Data Science",
+      "badge": "STAT",
+      "description": "Learn Statistics from fundamentals through advanced core skills. Curriculum rollout is planned; one introductory lesson is available in Milestone 3.1.",
+      "chapters": [
+        {
+          "id": "statistics-01",
+          "title": "Introduction to Statistics",
+          "sequence": 1,
+          "status": "preview",
+          "lesson_ids": [
+            "statistics-intro"
+          ]
+        },
+        {
+          "id": "statistics-02",
+          "title": "Mathematical Foundations",
+          "sequence": 2,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-03",
+          "title": "Types of Data and Collection",
+          "sequence": 3,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-04",
+          "title": "Descriptive Statistics",
+          "sequence": 4,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-05",
+          "title": "Exploratory Data Analysis",
+          "sequence": 5,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-06",
+          "title": "Probability Fundamentals",
+          "sequence": 6,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-07",
+          "title": "Conditional Probability and Bayes",
+          "sequence": 7,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-08",
+          "title": "Random Variables",
+          "sequence": 8,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-09",
+          "title": "Discrete Distributions",
+          "sequence": 9,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-10",
+          "title": "Continuous Distributions",
+          "sequence": 10,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-11",
+          "title": "Joint Distributions",
+          "sequence": 11,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-12",
+          "title": "Sampling Theory",
+          "sequence": 12,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-13",
+          "title": "Statistical Estimation",
+          "sequence": 13,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-14",
+          "title": "Hypothesis Testing",
+          "sequence": 14,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-15",
+          "title": "Categorical Data Analysis",
+          "sequence": 15,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-16",
+          "title": "Comparing Groups",
+          "sequence": 16,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-17",
+          "title": "Correlation and Simple Regression",
+          "sequence": 17,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-18",
+          "title": "Multiple Regression",
+          "sequence": 18,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-19",
+          "title": "Generalized Linear Models",
+          "sequence": 19,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-20",
+          "title": "Nonparametric and Resampling Methods",
+          "sequence": 20,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-21",
+          "title": "Experimental Design and A/B Testing",
+          "sequence": 21,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-22",
+          "title": "Causal Inference",
+          "sequence": 22,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-23",
+          "title": "Time Series Statistics",
+          "sequence": 23,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-24",
+          "title": "Bayesian Statistics",
+          "sequence": 24,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-25",
+          "title": "Multivariate and Specialized Methods",
+          "sequence": 25,
+          "status": "planned",
+          "lesson_ids": []
+        },
+        {
+          "id": "statistics-26",
+          "title": "Statistical Research Capstone",
+          "sequence": 26,
+          "status": "planned",
+          "lesson_ids": []
+        }
+      ],
+      "lesson_count_available": 1,
+      "total_chapters": 26,
+      "status": "preview",
+      "curriculum_version": "3.0-approved"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "python-intro",
+      "course_id": "python",
+      "chapter_id": "python-01",
+      "title": "Your first Python statement",
+      "summary": "The print function displays a value in the terminal. Parentheses contain the function argument. Strings are text written inside quotation marks.",
+      "code": "print(\"Hello, Syntax-Sensei!\")",
+      "expected_output": "Hello, Syntax-Sensei!",
+      "explanation": [
+        "print is a built-in function that sends readable output to the console.",
+        "Parentheses ( ) enclose the argument passed to the function.",
+        "The quotation marks mark a string, which is text rather than a variable name."
+      ],
+      "concept_ids": [
+        "print",
+        "()",
+        "\"\""
+      ],
+      "status": "preview",
+      "version": 1,
+      "reading_level": "beginner",
+      "exercise": "Change the preview example in a small way and explain what changed. Use your installed Python tools if available."
+    },
+    {
+      "id": "java-intro",
+      "course_id": "java",
+      "chapter_id": "java-01",
+      "title": "Your first Java program",
+      "summary": "Java source is compiled into bytecode and executed by the JVM. A class contains the main method that starts this simple program.",
+      "code": "class Hello {\n  public static void main(String[] args) {\n    System.out.println(\"Hello, Syntax-Sensei!\");\n  }\n}",
+      "expected_output": "Hello, Syntax-Sensei!",
+      "explanation": [
+        "class defines a new Java type named Hello.",
+        "public static void main(String[] args) is the program entry point in this example.",
+        "System.out.println prints a line; the semicolon ends the Java statement."
+      ],
+      "concept_ids": [
+        "class",
+        "{}",
+        ";"
+      ],
+      "status": "preview",
+      "version": 1,
+      "reading_level": "beginner",
+      "exercise": "Change the preview example in a small way and explain what changed. Use your installed Java tools if available."
+    },
+    {
+      "id": "c-intro",
+      "course_id": "c",
+      "chapter_id": "c-01",
+      "title": "Your first C program",
+      "summary": "A C program usually begins execution in main. The printf function writes formatted output, while a header declaration supplies its prototype.",
+      "code": "#include <stdio.h>\nint main(void) {\n  printf(\"Hello, Syntax-Sensei!\\n\");\n  return 0;\n}",
+      "expected_output": "Hello, Syntax-Sensei!",
+      "explanation": [
+        "#include <stdio.h> makes declarations for standard input/output available.",
+        "int main(void) declares the entry point returning an integer status.",
+        "printf prints characters; \\n inserts a newline; return 0 indicates successful completion."
+      ],
+      "concept_ids": [
+        "#include",
+        "\\n",
+        ";"
+      ],
+      "status": "preview",
+      "version": 1,
+      "reading_level": "beginner",
+      "exercise": "Change the preview example in a small way and explain what changed. Use your installed C tools if available."
+    },
+    {
+      "id": "cpp-intro",
+      "course_id": "cpp",
+      "chapter_id": "cpp-01",
+      "title": "Your first modern C++ program",
+      "summary": "C++ supports object-oriented and generic programming. The iostream standard library provides console output.",
+      "code": "#include <iostream>\nint main() {\n  std::cout << \"Hello, Syntax-Sensei!\\n\";\n  return 0;\n}",
+      "expected_output": "Hello, Syntax-Sensei!",
+      "explanation": [
+        "#include <iostream> makes stream declarations available.",
+        "std::cout is the standard output stream; << inserts data into the stream.",
+        "main returns an integer exit status."
+      ],
+      "concept_ids": [
+        "std::",
+        "<<",
+        "{}"
+      ],
+      "status": "preview",
+      "version": 1,
+      "reading_level": "beginner",
+      "exercise": "Change the preview example in a small way and explain what changed. Use your installed C++ tools if available."
+    },
+    {
+      "id": "r-intro",
+      "course_id": "r",
+      "chapter_id": "r-01",
+      "title": "Your first R calculation",
+      "summary": "R is designed for statistics and data analysis. Assignment stores a value, and a function can transform it.",
+      "code": "scores <- c(70, 80, 90)\nmean(scores)",
+      "expected_output": "80",
+      "explanation": [
+        "c combines multiple values into a vector.",
+        "<- assigns the resulting vector to scores.",
+        "mean(scores) calculates its arithmetic mean."
+      ],
+      "concept_ids": [
+        "<-",
+        "c",
+        "mean"
+      ],
+      "status": "preview",
+      "version": 1,
+      "reading_level": "beginner",
+      "exercise": "Change the preview example in a small way and explain what changed. Use your installed R tools if available."
+    },
+    {
+      "id": "javascript-intro",
+      "course_id": "javascript",
+      "chapter_id": "javascript-01",
+      "title": "Your first JavaScript expression",
+      "summary": "JavaScript runs in browsers and other runtimes. const declares a binding that cannot be reassigned, and console.log writes diagnostic output.",
+      "code": "const name = \"Sensei\";\nconsole.log(`Hello, ${name}!`);",
+      "expected_output": "Hello, Sensei!",
+      "explanation": [
+        "const creates a binding that cannot be reassigned.",
+        "The equals sign initializes that binding with a string value.",
+        "Backticks create a template literal; ${name} inserts the value of the expression name."
+      ],
+      "concept_ids": [
+        "const",
+        "=",
+        "${}"
+      ],
+      "status": "preview",
+      "version": 1,
+      "reading_level": "beginner",
+      "exercise": "Change the preview example in a small way and explain what changed. Use your installed JavaScript tools if available."
+    },
+    {
+      "id": "html-intro",
+      "course_id": "html",
+      "chapter_id": "html-01",
+      "title": "Your first HTML document",
+      "summary": "HTML uses elements to structure a document. The h1 element represents its main heading.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n  <head><title>Sensei</title></head>\n  <body><h1>Hello, Syntax-Sensei!</h1></body>\n</html>",
+      "expected_output": "Browser shows a heading: Hello, Syntax-Sensei!",
+      "explanation": [
+        "The doctype signals modern HTML document mode.",
+        "html is the root element, while head holds metadata such as title.",
+        "h1 contains a heading; most elements have opening and closing tags."
+      ],
+      "concept_ids": [
+        "<h1>",
+        "</h1>",
+        "lang"
+      ],
+      "status": "preview",
+      "version": 1,
+      "reading_level": "beginner",
+      "exercise": "Change the preview example in a small way and explain what changed. Use your installed HTML tools if available."
+    },
+    {
+      "id": "css-intro",
+      "course_id": "css",
+      "chapter_id": "css-01",
+      "title": "Your first CSS rule",
+      "summary": "CSS selectors choose elements; declarations inside braces specify visual properties.",
+      "code": "h1 {\n  color: rebeccapurple;\n  font-size: 2rem;\n}",
+      "expected_output": "The h1 heading appears purple and larger.",
+      "explanation": [
+        "h1 is a type selector matching heading-one elements.",
+        "Curly braces contain one or more property declarations.",
+        "color sets text color; rem is relative to the root element font size."
+      ],
+      "concept_ids": [
+        "h1",
+        ":",
+        "rem"
+      ],
+      "status": "preview",
+      "version": 1,
+      "reading_level": "beginner",
+      "exercise": "Change the preview example in a small way and explain what changed. Use your installed CSS tools if available."
+    },
+    {
+      "id": "sql-intro",
+      "course_id": "sql",
+      "chapter_id": "sql-01",
+      "title": "Your first SQL query",
+      "summary": "A SELECT statement asks a database for columns from a table. FROM identifies the source table.",
+      "code": "SELECT name, age\nFROM students\nWHERE age >= 18;",
+      "expected_output": "Returns name and age for students aged 18 or older.",
+      "explanation": [
+        "SELECT lists the columns requested in the result set.",
+        "FROM students identifies the table to read.",
+        "WHERE restricts rows; >= means greater than or equal to."
+      ],
+      "concept_ids": [
+        "SELECT",
+        "FROM",
+        ">="
+      ],
+      "status": "preview",
+      "version": 1,
+      "reading_level": "beginner",
+      "exercise": "Change the preview example in a small way and explain what changed. Use your installed SQL tools if available."
+    },
+    {
+      "id": "excel-intro",
+      "course_id": "excel",
+      "chapter_id": "excel-01",
+      "title": "Your first Excel formula",
+      "summary": "Excel formulas begin with an equals sign. Cell references refer to worksheet locations, while SUM adds numeric values.",
+      "code": "=SUM(A1:A3)",
+      "expected_output": "Sum of the numeric values in A1 through A3.",
+      "explanation": [
+        "= tells Excel to interpret the cell entry as a formula.",
+        "SUM is a function that adds numeric values.",
+        "A1:A3 designates the range from cell A1 through A3, inclusive."
+      ],
+      "concept_ids": [
+        "=",
+        ":",
+        "SUM"
+      ],
+      "status": "preview",
+      "version": 1,
+      "reading_level": "beginner",
+      "exercise": "Change the preview example in a small way and explain what changed. Use your installed Excel tools if available."
+    },
+    {
+      "id": "powerbi-intro",
+      "course_id": "powerbi",
+      "chapter_id": "powerbi-01",
+      "title": "Your first Power BI measure",
+      "summary": "Power BI measures use DAX expressions and react to filter context. SUM aggregates values from a specified column.",
+      "code": "Total Sales = SUM(Sales[Amount])",
+      "expected_output": "Returns the total Sales[Amount] in the current filter context.",
+      "explanation": [
+        "Total Sales is the name of the measure.",
+        "The equals sign separates a measure definition from its DAX expression.",
+        "SUM(Sales[Amount]) adds the numbers from that model column within the active filter context."
+      ],
+      "concept_ids": [
+        "SUM",
+        "[]",
+        "="
+      ],
+      "status": "preview",
+      "version": 1,
+      "reading_level": "beginner",
+      "exercise": "Change the preview example in a small way and explain what changed. Use your installed Power BI tools if available."
+    },
+    {
+      "id": "statistics-intro",
+      "course_id": "statistics",
+      "chapter_id": "statistics-01",
+      "title": "Understanding the mean",
+      "summary": "The arithmetic mean summarizes the center of a collection of numerical values. The sigma symbol indicates summation.",
+      "code": "x̄ = (Σ xᵢ) / n\nFor 2, 4, 6: (2 + 4 + 6) / 3 = 4",
+      "expected_output": "Sample mean = 4",
+      "explanation": [
+        "x̄ (x-bar) denotes the sample arithmetic mean.",
+        "Σ (capital sigma) means add the indexed observations.",
+        "n denotes the count of observations; divide the sum by n."
+      ],
+      "concept_ids": [
+        "Σ",
+        "x̄",
+        "n"
+      ],
+      "status": "preview",
+      "version": 1,
+      "reading_level": "beginner",
+      "exercise": "Change the preview example in a small way and explain what changed. Use your installed Statistics tools if available."
+    }
+  ],
+  "concepts": {
+    "python": {
+      "print": {
+        "term": "print",
+        "name": "Built-in print function",
+        "meaning": "Displays text or values using the standard output stream.",
+        "example": "Use print(\"Hi\") to display a greeting.",
+        "course_id": "python"
+      },
+      "()": {
+        "term": "()",
+        "name": "Parentheses",
+        "meaning": "In this context, parentheses delimit the function argument list.",
+        "example": "print(42) passes the value 42 to print.",
+        "course_id": "python"
+      },
+      "\"\"": {
+        "term": "\"\"",
+        "name": "Quotation marks",
+        "meaning": "Double quotes delimit the start and end of a string literal.",
+        "example": "\"Hello\" represents text, not the name of a variable.",
+        "course_id": "python"
+      }
+    },
+    "java": {
+      "class": {
+        "term": "class",
+        "name": "Class declaration keyword",
+        "meaning": "Introduces a Java class, a blueprint for objects and behavior.",
+        "example": "class Hello { ... } defines the class Hello.",
+        "course_id": "java"
+      },
+      "{}": {
+        "term": "{}",
+        "name": "Curly braces",
+        "meaning": "Delimit the body of a class or method.",
+        "example": "The method body contains executable statements.",
+        "course_id": "java"
+      },
+      ";": {
+        "term": ";",
+        "name": "Semicolon",
+        "meaning": "Terminates a Java statement.",
+        "example": "System.out.println(\"Hi\"); ends with a semicolon.",
+        "course_id": "java"
+      }
+    },
+    "c": {
+      "#include": {
+        "term": "#include",
+        "name": "Preprocessor include directive",
+        "meaning": "Requests that the preprocessor include the declarations of a header.",
+        "example": "#include <stdio.h> supplies the printf declaration.",
+        "course_id": "c"
+      },
+      "\\n": {
+        "term": "\\n",
+        "name": "Newline escape sequence",
+        "meaning": "Represents a line break within a string literal.",
+        "example": "printf(\"Hi\\n\") prints Hi and moves to a new line.",
+        "course_id": "c"
+      },
+      ";": {
+        "term": ";",
+        "name": "Semicolon",
+        "meaning": "Ends most C statements.",
+        "example": "return 0; ends with a semicolon.",
+        "course_id": "c"
+      }
+    },
+    "cpp": {
+      "std::": {
+        "term": "std::",
+        "name": "Scope resolution",
+        "meaning": "The double colon selects a name in a namespace or class scope.",
+        "example": "std::cout refers to cout in the standard namespace.",
+        "course_id": "cpp"
+      },
+      "<<": {
+        "term": "<<",
+        "name": "Stream insertion operator",
+        "meaning": "For std::cout, sends a value to the output stream.",
+        "example": "std::cout << 5 outputs the number five.",
+        "course_id": "cpp"
+      },
+      "{}": {
+        "term": "{}",
+        "name": "Curly braces",
+        "meaning": "Enclose the body of main in this example.",
+        "example": "The statements inside braces execute when main runs.",
+        "course_id": "cpp"
+      }
+    },
+    "r": {
+      "<-": {
+        "term": "<-",
+        "name": "Left-assignment operator",
+        "meaning": "Assigns the value on the right to the name on the left.",
+        "example": "x <- 3 stores the number three under the name x.",
+        "course_id": "r"
+      },
+      "c": {
+        "term": "c",
+        "name": "Combine function",
+        "meaning": "Constructs a vector from supplied values.",
+        "example": "c(1, 2, 3) creates a three-element vector.",
+        "course_id": "r"
+      },
+      "mean": {
+        "term": "mean",
+        "name": "Arithmetic mean function",
+        "meaning": "Returns the arithmetic average, when values are suitable and missing data is handled appropriately.",
+        "example": "mean(c(2,4,6)) returns 4.",
+        "course_id": "r"
+      }
+    },
+    "javascript": {
+      "const": {
+        "term": "const",
+        "name": "Constant binding declaration",
+        "meaning": "Declares a block-scoped binding that cannot later be assigned a different value.",
+        "example": "const count = 1; makes count non-reassignable.",
+        "course_id": "javascript"
+      },
+      "=": {
+        "term": "=",
+        "name": "Assignment operator",
+        "meaning": "Assigns the evaluated value on its right to a binding or target on the left.",
+        "example": "const x = 3 initializes x with 3.",
+        "course_id": "javascript"
+      },
+      "${}": {
+        "term": "${}",
+        "name": "Template interpolation",
+        "meaning": "Inside backticks, evaluates an expression and converts the result into text.",
+        "example": "`Hi ${name}` inserts the name value.",
+        "course_id": "javascript"
+      }
+    },
+    "html": {
+      "<h1>": {
+        "term": "<h1>",
+        "name": "Heading level one opening tag",
+        "meaning": "Starts a top-level section heading in a document.",
+        "example": "<h1>Welcome</h1> creates a main heading.",
+        "course_id": "html"
+      },
+      "</h1>": {
+        "term": "</h1>",
+        "name": "Closing tag",
+        "meaning": "Ends an HTML element that has an explicit closing tag.",
+        "example": "</h1> marks where the heading content ends.",
+        "course_id": "html"
+      },
+      "lang": {
+        "term": "lang",
+        "name": "Language attribute",
+        "meaning": "Declares the human language of an element or document.",
+        "example": "<html lang=\"en\"> marks an English document.",
+        "course_id": "html"
+      }
+    },
+    "css": {
+      "h1": {
+        "term": "h1",
+        "name": "Type selector",
+        "meaning": "Selects every h1 HTML element in the targeted document.",
+        "example": "h1 { color: blue; } colors all h1 elements blue.",
+        "course_id": "css"
+      },
+      ":": {
+        "term": ":",
+        "name": "Property-value separator",
+        "meaning": "Separates a CSS property name from its declared value.",
+        "example": "color: red identifies property color and value red.",
+        "course_id": "css"
+      },
+      "rem": {
+        "term": "rem",
+        "name": "Root-em length unit",
+        "meaning": "Relative to the root element font size, not the current element.",
+        "example": "2rem is twice the computed root font size.",
+        "course_id": "css"
+      }
+    },
+    "sql": {
+      "SELECT": {
+        "term": "SELECT",
+        "name": "SELECT keyword",
+        "meaning": "Specifies result expressions or columns for a query.",
+        "example": "SELECT name FROM students returns student names.",
+        "course_id": "sql"
+      },
+      "FROM": {
+        "term": "FROM",
+        "name": "FROM clause",
+        "meaning": "Names the table or relation supplying query rows.",
+        "example": "FROM students uses the students table.",
+        "course_id": "sql"
+      },
+      ">=": {
+        "term": ">=",
+        "name": "Greater-than-or-equal comparison",
+        "meaning": "True when the left value is at least as large as the right value, when comparable.",
+        "example": "age >= 18 filters for ages at least 18.",
+        "course_id": "sql"
+      }
+    },
+    "excel": {
+      "=": {
+        "term": "=",
+        "name": "Formula prefix",
+        "meaning": "At the beginning of an Excel cell entry, indicates a formula.",
+        "example": "=A1+B1 computes the sum of two referenced cells.",
+        "course_id": "excel"
+      },
+      ":": {
+        "term": ":",
+        "name": "Range operator",
+        "meaning": "Combines two cell references into an inclusive rectangular range.",
+        "example": "A1:A3 includes A1, A2 and A3.",
+        "course_id": "excel"
+      },
+      "SUM": {
+        "term": "SUM",
+        "name": "SUM function",
+        "meaning": "Returns the sum of numeric arguments or cells in a range.",
+        "example": "=SUM(A1:A3) adds the numeric values there.",
+        "course_id": "excel"
+      }
+    },
+    "powerbi": {
+      "SUM": {
+        "term": "SUM",
+        "name": "DAX SUM function",
+        "meaning": "Aggregates the numeric values in a column.",
+        "example": "SUM(Sales[Amount]) adds values in the Amount column.",
+        "course_id": "powerbi"
+      },
+      "[]": {
+        "term": "[]",
+        "name": "Column reference brackets",
+        "meaning": "Square brackets name a column or measure in DAX syntax, depending on context.",
+        "example": "Sales[Amount] refers to the Amount column of Sales.",
+        "course_id": "powerbi"
+      },
+      "=": {
+        "term": "=",
+        "name": "Measure definition separator",
+        "meaning": "Separates the declared measure name from its DAX calculation.",
+        "example": "Revenue = SUM(Sales[Revenue]) defines a measure.",
+        "course_id": "powerbi"
+      }
+    },
+    "statistics": {
+      "Σ": {
+        "term": "Σ",
+        "name": "Capital sigma / summation sign",
+        "meaning": "Represents the sum of the indicated terms.",
+        "example": "Σ xᵢ adds every observation xᵢ.",
+        "course_id": "statistics"
+      },
+      "x̄": {
+        "term": "x̄",
+        "name": "x-bar / sample mean",
+        "meaning": "Denotes the arithmetic mean calculated from a sample.",
+        "example": "For 2, 4, 6, x̄ = 4.",
+        "course_id": "statistics"
+      },
+      "n": {
+        "term": "n",
+        "name": "Sample size",
+        "meaning": "The number of observations in the sample.",
+        "example": "Three values give n = 3.",
+        "course_id": "statistics"
+      }
+    }
+  },
+  "shared_logic_planned_chapters": 12
+}

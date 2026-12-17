@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'vitest';
+import * as React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import CourseAcademy, { TrackIcon, courseCatalogIsValid } from './CourseAcademy';
+
+describe('Phase 3.1 course academy', () => {
+  it('validates unique twelve-track catalogs rather than arbitrary responses', () => {
+    const courses = Array.from({ length: 12 }, (_, index) => ({id: `track${index}`}));
+    expect(courseCatalogIsValid({courses: courses as any})).toBe(true);
+    expect(courseCatalogIsValid({courses: courses.slice(1) as any})).toBe(false);
+    expect(courseCatalogIsValid({courses: Array(12).fill({id:'same'}) as any})).toBe(false);
+    expect(courseCatalogIsValid(undefined)).toBe(false);
+  });
+  it('provides accessible offline course iconography', () => {
+    for (const id of ['python','java','c','cpp','r','javascript','html','css','sql','excel','powerbi','statistics']) {
+      const html=renderToStaticMarkup(React.createElement(TrackIcon, {id}));
+      expect(html).toContain('<svg');
+      expect(html).toContain('aria-label=');
+      expect(html).not.toContain('http://');
+    }
+  });
+  it('shows honest preview scope when rendered outside VS Code', () => {
+    const html=renderToStaticMarkup(React.createElement(CourseAcademy, {bridge:undefined}));
+    expect(html).toContain('Milestone 3.1 preview');
+    expect(html).toContain('12 sample lessons');
+    expect(html).toContain('later approved milestones');
+  });
+});

@@ -176,6 +176,38 @@ export class BackendManager implements vscode.Disposable {
     return this.requestRaw(`/api/lessons/${lessonId}/progress`, 'POST', { completed });
   }
 
+  // Phase 3.1 catalog endpoints. Existing Python preview API is unchanged.
+  async getCourses(): Promise<unknown> {
+    await this.ensureRunning();
+    return this.requestRaw('/api/courses', 'GET');
+  }
+
+  async getCourse(courseId: string): Promise<unknown> {
+    await this.ensureRunning();
+    if (!/^[a-z]{1,20}$/.test(courseId)) throw new Error('Invalid course ID.');
+    return this.requestRaw(`/api/courses/${courseId}`, 'GET');
+  }
+
+  async getCourseLesson(lessonId: string): Promise<unknown> {
+    await this.ensureRunning();
+    if (!/^[a-z0-9-]{1,64}$/.test(lessonId)) throw new Error('Invalid course lesson ID.');
+    return this.requestRaw(`/api/course-lessons/${lessonId}`, 'GET');
+  }
+
+  async setCourseLessonProgress(lessonId: string, completed: boolean): Promise<unknown> {
+    await this.ensureRunning();
+    if (!/^[a-z0-9-]{1,64}$/.test(lessonId)) throw new Error('Invalid course lesson ID.');
+    return this.requestRaw(`/api/course-lessons/${lessonId}/progress`, 'POST', { completed });
+  }
+
+  async getReviewedConcept(courseId: string, term: string): Promise<unknown> {
+    await this.ensureRunning();
+    if (!/^[a-z]{1,20}$/.test(courseId) || !term.trim() || term.length > 80) {
+      throw new Error('Invalid course concept request.');
+    }
+    return this.requestRaw(`/api/concept-lookup?course_id=${encodeURIComponent(courseId)}&term=${encodeURIComponent(term)}`, 'GET');
+  }
+
   async ollamaStatus(): Promise<unknown> {
     await this.ensureRunning();
     return this.requestRaw('/api/ai/status', 'GET', undefined, 7000);
