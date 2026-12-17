@@ -208,6 +208,32 @@ export class BackendManager implements vscode.Disposable {
     return this.requestRaw(`/api/concept-lookup?course_id=${encodeURIComponent(courseId)}&term=${encodeURIComponent(term)}`, 'GET');
   }
 
+  // Phase 3.2 Programming Logic Foundation; all content is reviewed and offline.
+  async getLogicIndex(): Promise<unknown> {
+    await this.ensureRunning();
+    return this.requestRaw('/api/logic', 'GET');
+  }
+
+  async getLogicChapter(chapterId: string): Promise<unknown> {
+    await this.ensureRunning();
+    if (!/^logic-(0[1-9]|1[0-2])$/.test(chapterId)) throw new Error('Invalid logic chapter ID.');
+    return this.requestRaw(`/api/logic/${chapterId}`, 'GET');
+  }
+
+  async setLogicProgress(chapterId: string, completed: boolean): Promise<unknown> {
+    await this.ensureRunning();
+    if (!/^logic-(0[1-9]|1[0-2])$/.test(chapterId)) throw new Error('Invalid logic chapter ID.');
+    return this.requestRaw(`/api/logic/${chapterId}/progress`, 'POST', { completed });
+  }
+
+  async getLogicConcept(chapterId: string, term: string): Promise<unknown> {
+    await this.ensureRunning();
+    if (!/^logic-(0[1-9]|1[0-2])$/.test(chapterId) || !term.trim() || term.length > 80) {
+      throw new Error('Invalid logic concept request.');
+    }
+    return this.requestRaw(`/api/logic-concept?chapter_id=${encodeURIComponent(chapterId)}&term=${encodeURIComponent(term)}`, 'GET');
+  }
+
   async ollamaStatus(): Promise<unknown> {
     await this.ensureRunning();
     return this.requestRaw('/api/ai/status', 'GET', undefined, 7000);

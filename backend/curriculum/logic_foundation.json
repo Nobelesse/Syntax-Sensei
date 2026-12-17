@@ -1,0 +1,3114 @@
+{
+  "schema_version": 1,
+  "release": "phase3.2",
+  "course_id": "logic",
+  "title": "Programming Logic Foundation",
+  "description": "Twelve comprehensive, language-independent chapters. Offline reviewed materials, diagrams, pseudocode, examples, guided exercises, and glossary. Chapter studied markers are not exam passes.",
+  "chapters": [
+    {
+      "id": "logic-01",
+      "sequence": 1,
+      "title": "Computers, Programs, and Execution",
+      "focus": "A computer follows explicit instructions, not intention.",
+      "level": "foundation",
+      "estimated_minutes": 60,
+      "version": 1,
+      "status": "available",
+      "objectives": [
+        "Distinguish hardware, software, operating system, and program",
+        "Trace input, processing, output and stored state",
+        "Explain source code, compilers and interpreters without equating them",
+        "Identify what happens when a program starts and ends"
+      ],
+      "sections": [
+        {
+          "heading": "What a computer really does",
+          "body": "A computer is a machine that stores data and follows instructions. The CPU executes operations, RAM holds working values while programs run, and storage keeps files after power is removed. An operating system manages devices, processes and files. A program is a sequence of instructions written for a specific purpose. A computer does not guess missing instructions: the programmer must specify actions and the conditions under which they occur."
+        },
+        {
+          "heading": "The input–process–output model",
+          "body": "Input is information supplied to a program, such as two numbers, a filename or a button press. Processing is the transformation applied to that information, such as adding, comparing or sorting. Output is the resulting information, such as a total or a message. Some programs also update state: a saved record or an in-memory value used by a later instruction. Trace all four stages rather than treating output as magic."
+        },
+        {
+          "heading": "How instructions become executable",
+          "body": "A programmer writes source code using a programming language. A compiler generally translates source code into another representation before execution; an interpreter generally executes or coordinates execution from a source or intermediate representation. Real runtimes can combine both techniques. The CPU ultimately executes machine instructions. Syntax errors concern rules for writing a program; runtime errors happen while the program runs; logic errors produce an incorrect result even when execution succeeds."
+        },
+        {
+          "heading": "Tracing state and understanding files",
+          "body": "Imagine a counter that begins at zero, increases once after each correct answer, and is displayed at the end. The displayed result depends on how many updates occurred. A variable is a named way to refer to a value; it is not the same as a disk file. RAM usually holds temporary working state, while writing a file is a separate persistent operation. A dry run follows instructions on paper with example inputs to understand their effects."
+        }
+      ],
+      "examples": [
+        {
+          "id": "logic-01-example-01",
+          "title": "Admission decision",
+          "input": "age=19; minimum=18",
+          "pseudocode": "INPUT age, minimum\nIF age >= minimum THEN\n    OUTPUT \"Eligible\"\nELSE\n    OUTPUT \"Not yet eligible\"\nEND IF",
+          "expected_output": "Eligible",
+          "walkthrough": [
+            "Read the candidate age as 19.",
+            "Compare 19 with the minimum age 18.",
+            "The comparison is true, so choose the first branch.",
+            "Output Eligible; no data was saved to disk."
+          ],
+          "verification": {
+            "function": "eligible",
+            "arguments": [
+              19,
+              18
+            ],
+            "expected": "Eligible"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        },
+        {
+          "id": "logic-01-example-02",
+          "title": "Counter state",
+          "input": "start=0; two correct answers",
+          "pseudocode": "SET score <- 0\nSET score <- score + 1\nSET score <- score + 1\nOUTPUT score",
+          "expected_output": "2",
+          "walkthrough": [
+            "Initialize score to zero.",
+            "The first update changes it to one.",
+            "The second update changes it to two.",
+            "The final output is the current value, not the original value."
+          ],
+          "verification": {
+            "function": "counter",
+            "arguments": [
+              0,
+              2
+            ],
+            "expected": "2"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        }
+      ],
+      "flowchart": {
+        "title": "Computers, Programs, and Execution — decision path",
+        "nodes": [
+          {
+            "id": "start",
+            "x": 360,
+            "y": 35,
+            "type": "terminator",
+            "label": "Start"
+          },
+          {
+            "id": "input",
+            "x": 360,
+            "y": 122,
+            "type": "io",
+            "label": "Receive an input"
+          },
+          {
+            "id": "decision",
+            "x": 360,
+            "y": 231,
+            "type": "decision",
+            "label": "Is age >= minimum?"
+          },
+          {
+            "id": "yes",
+            "x": 150,
+            "y": 334,
+            "type": "process",
+            "label": "Show Eligible"
+          },
+          {
+            "id": "no",
+            "x": 570,
+            "y": 334,
+            "type": "process",
+            "label": "Show Not eligible"
+          },
+          {
+            "id": "end",
+            "x": 360,
+            "y": 440,
+            "type": "terminator",
+            "label": "Display decision"
+          }
+        ],
+        "edges": [
+          {
+            "source": "start",
+            "target": "input",
+            "label": ""
+          },
+          {
+            "source": "input",
+            "target": "decision",
+            "label": ""
+          },
+          {
+            "source": "decision",
+            "target": "yes",
+            "label": "YES"
+          },
+          {
+            "source": "decision",
+            "target": "no",
+            "label": "NO"
+          },
+          {
+            "source": "yes",
+            "target": "end",
+            "label": ""
+          },
+          {
+            "source": "no",
+            "target": "end",
+            "label": ""
+          }
+        ],
+        "text_alternative": "Start; Receive an input; decide: Is age >= minimum?; if YES: Show Eligible; if NO: Show Not eligible; both paths finish at: Display decision."
+      },
+      "exercises": [
+        {
+          "id": "logic-01-exercise-01",
+          "difficulty": "beginner",
+          "title": "Identify IPO",
+          "task": "For an ATM withdrawal, list input, processing, output and any persistent state.",
+          "hint": "A withdrawal amount is an input; checking funds and updating balance is processing.",
+          "reference_solution": "Possible answer: Input = requested amount; processing = validate PIN, compare balance, debit; output = receipt/message; persistent state = updated bank account balance.",
+          "review_criterion": "Inputs and state must not be confused."
+        },
+        {
+          "id": "logic-01-exercise-02",
+          "difficulty": "intermediate",
+          "title": "Trace a running value",
+          "task": "A counter begins at 4 and receives three +2 updates. What is displayed?",
+          "hint": "Make a table after each update.",
+          "reference_solution": "4 → 6 → 8 → 10; output 10.",
+          "review_criterion": "Three updates affect the current state."
+        },
+        {
+          "id": "logic-01-exercise-03",
+          "difficulty": "advanced",
+          "title": "Error classification",
+          "task": "Classify a misspelled keyword, division by zero during execution and a correct-running program that averages incorrectly.",
+          "hint": "Separate grammar, runtime and meaning.",
+          "reference_solution": "Misspelled keyword: syntax; division by zero: runtime; wrong average algorithm: logic.",
+          "review_criterion": "An error can occur even when the program runs."
+        }
+      ],
+      "knowledge_checks": [
+        {
+          "question": "Does storing a variable automatically write a disk file?",
+          "answer": "No. RAM state is not automatically persisted; the program must perform a save operation."
+        },
+        {
+          "question": "Is a compiler always the opposite of an interpreter?",
+          "answer": "No. Practical language implementations can use both translation and interpretation."
+        }
+      ],
+      "concepts": [
+        {
+          "id": "logic-01-concept-01",
+          "term": "CPU",
+          "name": "central processing unit",
+          "meaning": "Executes machine instructions and coordinates operations.",
+          "example": "A program uses the CPU to evaluate a comparison.",
+          "common_mistake": "CPU is not the same as storage.",
+          "context": "logic-01"
+        },
+        {
+          "id": "logic-01-concept-02",
+          "term": "RAM",
+          "name": "random-access memory",
+          "meaning": "Stores active working data while programs run.",
+          "example": "A running counter can be kept in RAM.",
+          "common_mistake": "RAM normally does not provide permanent storage.",
+          "context": "logic-01"
+        },
+        {
+          "id": "logic-01-concept-03",
+          "term": "INPUT",
+          "name": "input instruction",
+          "meaning": "Names information supplied to an algorithm.",
+          "example": "INPUT age receives 19.",
+          "common_mistake": "An input instruction is pseudocode, not a universal language keyword.",
+          "context": "logic-01"
+        },
+        {
+          "id": "logic-01-concept-04",
+          "term": "OUTPUT",
+          "name": "output instruction",
+          "meaning": "Indicates that an algorithm displays or returns information.",
+          "example": "OUTPUT score displays the current count.",
+          "common_mistake": "Output does not automatically mean a file is written.",
+          "context": "logic-01"
+        },
+        {
+          "id": "logic-01-concept-05",
+          "term": ">=",
+          "name": "greater-than-or-equal operator",
+          "meaning": "Tests whether the left value is at least the right value.",
+          "example": "19 >= 18 is true.",
+          "common_mistake": "It is a comparison, not an assignment.",
+          "context": "logic-01"
+        },
+        {
+          "id": "logic-01-concept-06",
+          "term": "<-",
+          "name": "assignment arrow",
+          "meaning": "In this curriculum, assigns the right-hand value to the name on the left.",
+          "example": "SET score <- 0 sets score to zero.",
+          "common_mistake": "It does not mean less-than followed by a minus sign.",
+          "context": "logic-01"
+        }
+      ],
+      "completion_rule": "Studied acknowledgement only. Passing tests and mastery are reserved for approved Milestone 3.3."
+    },
+    {
+      "id": "logic-02",
+      "sequence": 2,
+      "title": "Decomposing Problems and Requirements",
+      "focus": "Turn a vague task into small, testable decisions.",
+      "level": "foundation",
+      "estimated_minutes": 60,
+      "version": 1,
+      "status": "available",
+      "objectives": [
+        "Define inputs, outputs, constraints and assumptions",
+        "Decompose complex tasks into clear subproblems",
+        "Identify edge cases before writing an algorithm",
+        "Write acceptance criteria a person can check"
+      ],
+      "sections": [
+        {
+          "heading": "Start with a precise question",
+          "body": "Before coding, describe the problem in ordinary language. A requirement states what a solution must do. Inputs are the available facts; outputs are the required results. Constraints limit possible solutions, for example allowing no negative quantity or requiring work without an internet connection. Assumptions are choices made when the problem statement is incomplete. Record them instead of silently guessing."
+        },
+        {
+          "heading": "Decompose instead of improvising",
+          "body": "Breaking a task into smaller steps reduces cognitive load. For a shopping bill, identify items and prices, calculate a subtotal, determine discount eligibility, apply a discount, and display a receipt. Every step should have a clear input and output. If a step is still vague, divide it again. Small steps can later become functions and can be tested independently."
+        },
+        {
+          "heading": "Boundary and invalid inputs",
+          "body": "An edge case is an input near a boundary or an unusual but permitted situation: no items, a zero price, or exactly the discount threshold. Invalid inputs violate requirements, such as a negative quantity when returns are not permitted. Design explicit behavior for both. A valid solution should not depend solely on the common example where everything works."
+        },
+        {
+          "heading": "Acceptance checks and traceability",
+          "body": "Write sample inputs and expected outputs before implementation. If the program must give a discount starting at 100, verify totals of 99, 100 and 101. Each test links back to a requirement. Separate the requirement “apply a discount above a threshold” from an implementation detail such as the name of a variable. This helps explain what success looks like."
+        }
+      ],
+      "examples": [
+        {
+          "id": "logic-02-example-01",
+          "title": "Delivery charge",
+          "input": "subtotal=120; free threshold=100",
+          "pseudocode": "INPUT subtotal\nIF subtotal >= 100 THEN\n    SET delivery <- 0\nELSE\n    SET delivery <- 10\nEND IF\nOUTPUT subtotal + delivery",
+          "expected_output": "120",
+          "walkthrough": [
+            "Identify the subtotal as input.",
+            "Define the boundary rule: at least 100 receives free delivery.",
+            "120 meets the rule, so delivery is zero.",
+            "Add zero to 120 to get the displayed total."
+          ],
+          "verification": {
+            "function": "delivery",
+            "arguments": [
+              120,
+              100,
+              10
+            ],
+            "expected": "120"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        },
+        {
+          "id": "logic-02-example-02",
+          "title": "Split a restaurant bill",
+          "input": "bill=600; people=3",
+          "pseudocode": "INPUT bill, people\nIF people <= 0 THEN OUTPUT \"Invalid group\"\nELSE OUTPUT bill / people\nEND IF",
+          "expected_output": "200",
+          "walkthrough": [
+            "The bill and number of people are inputs.",
+            "The number of people must be positive.",
+            "Divide 600 by 3 to get 200 per person.",
+            "A zero-person group must be rejected before division."
+          ],
+          "verification": {
+            "function": "split",
+            "arguments": [
+              600,
+              3
+            ],
+            "expected": "200"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        }
+      ],
+      "flowchart": {
+        "title": "Decomposing Problems and Requirements — decision path",
+        "nodes": [
+          {
+            "id": "start",
+            "x": 360,
+            "y": 35,
+            "type": "terminator",
+            "label": "Start"
+          },
+          {
+            "id": "input",
+            "x": 360,
+            "y": 122,
+            "type": "io",
+            "label": "Read order amount"
+          },
+          {
+            "id": "decision",
+            "x": 360,
+            "y": 231,
+            "type": "decision",
+            "label": "Amount >= 100?"
+          },
+          {
+            "id": "yes",
+            "x": 150,
+            "y": 334,
+            "type": "process",
+            "label": "Set shipping 0"
+          },
+          {
+            "id": "no",
+            "x": 570,
+            "y": 334,
+            "type": "process",
+            "label": "Set shipping 10"
+          },
+          {
+            "id": "end",
+            "x": 360,
+            "y": 440,
+            "type": "terminator",
+            "label": "Calculate final bill"
+          }
+        ],
+        "edges": [
+          {
+            "source": "start",
+            "target": "input",
+            "label": ""
+          },
+          {
+            "source": "input",
+            "target": "decision",
+            "label": ""
+          },
+          {
+            "source": "decision",
+            "target": "yes",
+            "label": "YES"
+          },
+          {
+            "source": "decision",
+            "target": "no",
+            "label": "NO"
+          },
+          {
+            "source": "yes",
+            "target": "end",
+            "label": ""
+          },
+          {
+            "source": "no",
+            "target": "end",
+            "label": ""
+          }
+        ],
+        "text_alternative": "Start; Read order amount; decide: Amount >= 100?; if YES: Set shipping 0; if NO: Set shipping 10; both paths finish at: Calculate final bill."
+      },
+      "exercises": [
+        {
+          "id": "logic-02-exercise-01",
+          "difficulty": "beginner",
+          "title": "Problem statement",
+          "task": "Write input/output/constraints for calculating an exam percentage.",
+          "hint": "Consider total marks cannot be zero.",
+          "reference_solution": "Inputs: marks earned and total marks; output: percent; constraints: total > 0 and 0 <= earned <= total.",
+          "review_criterion": "Clarify the allowed domain."
+        },
+        {
+          "id": "logic-02-exercise-02",
+          "difficulty": "intermediate",
+          "title": "Break down checkout",
+          "task": "Write six independent steps for a small checkout system.",
+          "hint": "Input, validation, subtotal, discount, tax, receipt.",
+          "reference_solution": "Collect items; validate quantities; sum line totals; apply discount rule; add tax; display/save receipt.",
+          "review_criterion": "A step should have a testable result."
+        },
+        {
+          "id": "logic-02-exercise-03",
+          "difficulty": "advanced",
+          "title": "Boundary cases",
+          "task": "A shop gives free shipping on totals >= 100. Propose four tests.",
+          "hint": "Include just below, exactly at, just above and invalid.",
+          "reference_solution": "99→paid; 100→free; 101→free; -1→invalid.",
+          "review_criterion": "Equality matters at boundaries."
+        }
+      ],
+      "knowledge_checks": [
+        {
+          "question": "What is an assumption?",
+          "answer": "An explicitly recorded choice made to fill a gap in a problem statement."
+        },
+        {
+          "question": "Why test exactly at a threshold?",
+          "answer": "Because an incorrect >= versus > comparison often fails at the boundary."
+        }
+      ],
+      "concepts": [
+        {
+          "id": "logic-02-concept-01",
+          "term": "requirement",
+          "name": "requirement",
+          "meaning": "A statement of what a system must do or guarantee.",
+          "example": "Reject a group size of zero.",
+          "common_mistake": "A vague wish is not yet a testable requirement.",
+          "context": "logic-02"
+        },
+        {
+          "id": "logic-02-concept-02",
+          "term": "constraint",
+          "name": "constraint",
+          "meaning": "A limitation on allowed inputs or solution behavior.",
+          "example": "Group size must be positive.",
+          "common_mistake": "A constraint is not the same as an output.",
+          "context": "logic-02"
+        },
+        {
+          "id": "logic-02-concept-03",
+          "term": "assumption",
+          "name": "assumption",
+          "meaning": "A documented choice where the task is underspecified.",
+          "example": "Assume prices are in rupees.",
+          "common_mistake": "Unstated assumptions can cause wrong solutions.",
+          "context": "logic-02"
+        },
+        {
+          "id": "logic-02-concept-04",
+          "term": "edge case",
+          "name": "edge case",
+          "meaning": "An uncommon or boundary situation worth explicit testing.",
+          "example": "Subtotal exactly 100.",
+          "common_mistake": "An edge case can be valid input.",
+          "context": "logic-02"
+        },
+        {
+          "id": "logic-02-concept-05",
+          "term": ">=",
+          "name": "inclusive threshold comparison",
+          "meaning": "Allows equality at the stated threshold.",
+          "example": "100 >= 100 is true.",
+          "common_mistake": "Using > instead changes the business rule.",
+          "context": "logic-02"
+        },
+        {
+          "id": "logic-02-concept-06",
+          "term": "/",
+          "name": "division operator",
+          "meaning": "Splits one numeric quantity by another in this pseudocode.",
+          "example": "600 / 3 gives 200.",
+          "common_mistake": "Division by zero is undefined and must be guarded.",
+          "context": "logic-02"
+        }
+      ],
+      "completion_rule": "Studied acknowledgement only. Passing tests and mastery are reserved for approved Milestone 3.3."
+    },
+    {
+      "id": "logic-03",
+      "sequence": 3,
+      "title": "Algorithms, Flowcharts and Pseudocode",
+      "focus": "Design a correct, finite plan before translating it into code.",
+      "level": "foundation",
+      "estimated_minutes": 60,
+      "version": 1,
+      "status": "available",
+      "objectives": [
+        "Describe algorithm inputs, steps and termination",
+        "Read standard flowchart shapes and arrows",
+        "Write structured pseudocode for sequence and selection",
+        "Dry-run an algorithm and test its result"
+      ],
+      "sections": [
+        {
+          "heading": "What makes an algorithm",
+          "body": "An algorithm is a finite, unambiguous series of steps intended to solve a particular problem. The steps should be executable, the input assumptions known, and the stopping condition clear. Correctness means it gives the required answer for all inputs covered by its specification, not only one example. Efficiency matters too, but first ensure that the steps are right."
+        },
+        {
+          "heading": "Standard flowchart notation",
+          "body": "An oval marks Start or End. A parallelogram commonly represents input or output. A rectangle is a process such as calculating a sum. A diamond is a decision with alternatives labeled Yes/No or True/False. Arrows show control flow and may return to an earlier step to form a loop. In this app, each flowchart is paired with a text description for accessibility."
+        },
+        {
+          "heading": "Pseudocode is a communication tool",
+          "body": "Pseudocode resembles code but avoids the syntax rules of a specific language. We use INPUT, OUTPUT, SET, IF/ELSE, FOR, WHILE and RETURN with consistent indentation. Other textbooks may use different notation. In this foundation, <- means assignment, = means comparison in conditions, and a sequence processes from top to bottom unless a branch or loop changes the path."
+        },
+        {
+          "heading": "Check correctness with a dry run",
+          "body": "Choose a concrete input, write each variable’s value after every step, and follow the true or false branch as required. Test ordinary values plus zero, missing, invalid and boundary cases. When a result is wrong, locate the first step where expected and actual state differ. This is easier before implementing the algorithm in a real language."
+        }
+      ],
+      "examples": [
+        {
+          "id": "logic-03-example-01",
+          "title": "Even or odd",
+          "input": "number=12",
+          "pseudocode": "INPUT number\nIF number MOD 2 = 0 THEN\n    OUTPUT \"Even\"\nELSE\n    OUTPUT \"Odd\"\nEND IF",
+          "expected_output": "Even",
+          "walkthrough": [
+            "MOD returns the remainder after integer division.",
+            "12 MOD 2 is zero.",
+            "The equality comparison is true.",
+            "The Even branch produces the result."
+          ],
+          "verification": {
+            "function": "parity",
+            "arguments": [
+              12
+            ],
+            "expected": "Even"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        },
+        {
+          "id": "logic-03-example-02",
+          "title": "Largest of three",
+          "input": "a=4; b=9; c=7",
+          "pseudocode": "INPUT a, b, c\nSET largest <- a\nIF b > largest THEN SET largest <- b\nIF c > largest THEN SET largest <- c\nOUTPUT largest",
+          "expected_output": "9",
+          "walkthrough": [
+            "Start with the first value 4.",
+            "Compare 9 with 4, update largest to 9.",
+            "Compare 7 with 9, keep 9.",
+            "Display the largest value 9."
+          ],
+          "verification": {
+            "function": "largest",
+            "arguments": [
+              4,
+              9,
+              7
+            ],
+            "expected": "9"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        }
+      ],
+      "flowchart": {
+        "title": "Algorithms, Flowcharts and Pseudocode — decision path",
+        "nodes": [
+          {
+            "id": "start",
+            "x": 360,
+            "y": 35,
+            "type": "terminator",
+            "label": "Start"
+          },
+          {
+            "id": "input",
+            "x": 360,
+            "y": 122,
+            "type": "io",
+            "label": "Read a number"
+          },
+          {
+            "id": "decision",
+            "x": 360,
+            "y": 231,
+            "type": "decision",
+            "label": "Number MOD 2 = 0?"
+          },
+          {
+            "id": "yes",
+            "x": 150,
+            "y": 334,
+            "type": "process",
+            "label": "Output Even"
+          },
+          {
+            "id": "no",
+            "x": 570,
+            "y": 334,
+            "type": "process",
+            "label": "Output Odd"
+          },
+          {
+            "id": "end",
+            "x": 360,
+            "y": 440,
+            "type": "terminator",
+            "label": "Finish classification"
+          }
+        ],
+        "edges": [
+          {
+            "source": "start",
+            "target": "input",
+            "label": ""
+          },
+          {
+            "source": "input",
+            "target": "decision",
+            "label": ""
+          },
+          {
+            "source": "decision",
+            "target": "yes",
+            "label": "YES"
+          },
+          {
+            "source": "decision",
+            "target": "no",
+            "label": "NO"
+          },
+          {
+            "source": "yes",
+            "target": "end",
+            "label": ""
+          },
+          {
+            "source": "no",
+            "target": "end",
+            "label": ""
+          }
+        ],
+        "text_alternative": "Start; Read a number; decide: Number MOD 2 = 0?; if YES: Output Even; if NO: Output Odd; both paths finish at: Finish classification."
+      },
+      "exercises": [
+        {
+          "id": "logic-03-exercise-01",
+          "difficulty": "beginner",
+          "title": "Draw a flowchart",
+          "task": "Draw Start → input score → score >= 50? → Pass/Retry → End.",
+          "hint": "A diamond has two outgoing labeled arrows.",
+          "reference_solution": "Use one start oval, one input parallelogram, one decision diamond, two output parallelograms and an end oval.",
+          "review_criterion": "The diagram must show both branches."
+        },
+        {
+          "id": "logic-03-exercise-02",
+          "difficulty": "intermediate",
+          "title": "Pseudocode conversion",
+          "task": "Write pseudocode for the area of a rectangle, rejecting negative sides.",
+          "hint": "Use an IF guard first.",
+          "reference_solution": "INPUT w,h; IF w < 0 OR h < 0 THEN OUTPUT Invalid ELSE OUTPUT w*h END IF.",
+          "review_criterion": "Check inputs before multiplication."
+        },
+        {
+          "id": "logic-03-exercise-03",
+          "difficulty": "advanced",
+          "title": "Dry-run maximum",
+          "task": "Dry-run largest-of-three for (-3,-9,-1).",
+          "hint": "Initialize largest to a, not to zero.",
+          "reference_solution": "Start -3; -9 does not replace; -1 replaces; output -1.",
+          "review_criterion": "Initializing to zero would fail all-negative data."
+        }
+      ],
+      "knowledge_checks": [
+        {
+          "question": "Which flowchart shape represents a conditional decision?",
+          "answer": "A diamond, with labeled outgoing branches."
+        },
+        {
+          "question": "Can pseudocode be run directly by every language runtime?",
+          "answer": "No. It is language-independent reasoning notation that must be translated."
+        }
+      ],
+      "concepts": [
+        {
+          "id": "logic-03-concept-01",
+          "term": "algorithm",
+          "name": "algorithm",
+          "meaning": "A finite ordered set of precise steps for solving a task.",
+          "example": "Comparing each number to find the maximum.",
+          "common_mistake": "An algorithm is not automatically efficient or correct.",
+          "context": "logic-03"
+        },
+        {
+          "id": "logic-03-concept-02",
+          "term": "diamond",
+          "name": "decision diamond",
+          "meaning": "Flowchart shape for choosing a branch.",
+          "example": "Is score >= 50?",
+          "common_mistake": "A diamond is not the same as a process box.",
+          "context": "logic-03"
+        },
+        {
+          "id": "logic-03-concept-03",
+          "term": "oval",
+          "name": "terminator shape",
+          "meaning": "Flowchart shape marking start or end.",
+          "example": "Start and End of a procedure.",
+          "common_mistake": "An oval is not usually an arithmetic operation.",
+          "context": "logic-03"
+        },
+        {
+          "id": "logic-03-concept-04",
+          "term": "MOD",
+          "name": "modulo remainder operation",
+          "meaning": "Returns a remainder after division.",
+          "example": "12 MOD 2 gives 0.",
+          "common_mistake": "Modulo is not division quotient.",
+          "context": "logic-03"
+        },
+        {
+          "id": "logic-03-concept-05",
+          "term": "=",
+          "name": "equality test in foundation pseudocode",
+          "meaning": "Checks whether two values match when used in an IF.",
+          "example": "number MOD 2 = 0.",
+          "common_mistake": "In many programming languages == is used instead.",
+          "context": "logic-03"
+        },
+        {
+          "id": "logic-03-concept-06",
+          "term": "SET",
+          "name": "assignment instruction",
+          "meaning": "Updates or initializes a named value.",
+          "example": "SET largest <- a.",
+          "common_mistake": "Assignment changes state; equality checks a condition.",
+          "context": "logic-03"
+        }
+      ],
+      "completion_rule": "Studied acknowledgement only. Passing tests and mastery are reserved for approved Milestone 3.3."
+    },
+    {
+      "id": "logic-04",
+      "sequence": 4,
+      "title": "Variables, Values, Types and State",
+      "focus": "Track what a value is, how it changes and which operations make sense.",
+      "level": "foundation",
+      "estimated_minutes": 60,
+      "version": 1,
+      "status": "available",
+      "objectives": [
+        "Distinguish a variable name from its value",
+        "Recognize number, text and Boolean types",
+        "Trace assignments and expressions step by step",
+        "Explain conversion errors and data validation"
+      ],
+      "sections": [
+        {
+          "heading": "Names, values and state",
+          "body": "A variable is a named reference to some current value in an algorithm. The variable name total is not the number itself; total can refer first to 0 and later to 25. An assignment records a new value. In pseudocode, SET total <- total + price means evaluate the right side using the old total, then store the result in total. It is not an algebraic equation claiming total equals total plus price at the same instant."
+        },
+        {
+          "heading": "Different types encode different meanings",
+          "body": "A whole number can count students; a decimal can represent a measurement; text can hold a name; a Boolean can represent true or false. The characters \"12\" as text are not automatically interchangeable with the number 12. Addition of two numbers and concatenation of two strings have different meanings. Every language defines its own type rules and conversions, so this foundation emphasizes the underlying distinction."
+        },
+        {
+          "heading": "Expressions and evaluation order",
+          "body": "An expression combines values with operators to produce another value. Multiplication normally takes precedence over addition: 2 + 3 * 4 evaluates to 14. Parentheses can change grouping: (2 + 3) * 4 evaluates to 20. An assignment first evaluates the expression, then updates the named value. Create a trace table with columns for the instruction, old state, calculation and new state."
+        },
+        {
+          "heading": "Input and conversion safety",
+          "body": "Programs often receive text from a keyboard or form. When numeric operations are required, validate and convert the input before calculating. A blank value or a word such as \"hello\" should not be silently treated as zero. Ranges and units matter: a temperature in Celsius is not identical to the same numeric value in Fahrenheit. Document the expected representation."
+        }
+      ],
+      "examples": [
+        {
+          "id": "logic-04-example-01",
+          "title": "Celsius to Fahrenheit",
+          "input": "celsius=20",
+          "pseudocode": "INPUT celsius\nSET fahrenheit <- celsius * 9 / 5 + 32\nOUTPUT fahrenheit",
+          "expected_output": "68",
+          "walkthrough": [
+            "Read 20 Celsius degrees.",
+            "Multiply 20 by 9 to obtain 180.",
+            "Divide by 5 to get 36; add 32.",
+            "Output 68 Fahrenheit degrees."
+          ],
+          "verification": {
+            "function": "fahrenheit",
+            "arguments": [
+              20
+            ],
+            "expected": "68"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        },
+        {
+          "id": "logic-04-example-02",
+          "title": "Swap two values",
+          "input": "a=3; b=8",
+          "pseudocode": "SET temp <- a\nSET a <- b\nSET b <- temp\nOUTPUT a, b",
+          "expected_output": "8, 3",
+          "walkthrough": [
+            "Save the original a value (3) in temp.",
+            "Assign b (8) to a.",
+            "Restore temp (3) into b.",
+            "Output 8 then 3; without temp the original a could be lost."
+          ],
+          "verification": {
+            "function": "swap",
+            "arguments": [
+              3,
+              8
+            ],
+            "expected": "8, 3"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        }
+      ],
+      "flowchart": {
+        "title": "Variables, Values, Types and State — decision path",
+        "nodes": [
+          {
+            "id": "start",
+            "x": 360,
+            "y": 35,
+            "type": "terminator",
+            "label": "Start"
+          },
+          {
+            "id": "input",
+            "x": 360,
+            "y": 122,
+            "type": "io",
+            "label": "Receive temperature"
+          },
+          {
+            "id": "decision",
+            "x": 360,
+            "y": 231,
+            "type": "decision",
+            "label": "Numeric input?"
+          },
+          {
+            "id": "yes",
+            "x": 150,
+            "y": 334,
+            "type": "process",
+            "label": "Convert C to F"
+          },
+          {
+            "id": "no",
+            "x": 570,
+            "y": 334,
+            "type": "process",
+            "label": "Show input error"
+          },
+          {
+            "id": "end",
+            "x": 360,
+            "y": 440,
+            "type": "terminator",
+            "label": "Display or reject"
+          }
+        ],
+        "edges": [
+          {
+            "source": "start",
+            "target": "input",
+            "label": ""
+          },
+          {
+            "source": "input",
+            "target": "decision",
+            "label": ""
+          },
+          {
+            "source": "decision",
+            "target": "yes",
+            "label": "YES"
+          },
+          {
+            "source": "decision",
+            "target": "no",
+            "label": "NO"
+          },
+          {
+            "source": "yes",
+            "target": "end",
+            "label": ""
+          },
+          {
+            "source": "no",
+            "target": "end",
+            "label": ""
+          }
+        ],
+        "text_alternative": "Start; Receive temperature; decide: Numeric input?; if YES: Convert C to F; if NO: Show input error; both paths finish at: Display or reject."
+      },
+      "exercises": [
+        {
+          "id": "logic-04-exercise-01",
+          "difficulty": "beginner",
+          "title": "Trace assignments",
+          "task": "Start n=5; then n <- n*2; n <- n-3. Find n.",
+          "hint": "Perform updates in order.",
+          "reference_solution": "n becomes 10 then 7; final value 7.",
+          "review_criterion": "An assignment replaces the old value."
+        },
+        {
+          "id": "logic-04-exercise-02",
+          "difficulty": "intermediate",
+          "title": "Types and operations",
+          "task": "Explain why \"7\" + \"2\" may differ from 7 + 2.",
+          "hint": "Quotation marks denote text.",
+          "reference_solution": "Text concatenation can produce \"72\", while integer addition gives 9; the exact operation depends on the language.",
+          "review_criterion": "Types determine operations."
+        },
+        {
+          "id": "logic-04-exercise-03",
+          "difficulty": "advanced",
+          "title": "Check temperature data",
+          "task": "Write a validation rule for numeric Celsius input.",
+          "hint": "Blank and nonnumeric values need explicit handling.",
+          "reference_solution": "Accept an actual number or valid parsed numeric text; reject blank/non-numeric values and report the error.",
+          "review_criterion": "Never silently coerce bad input."
+        }
+      ],
+      "knowledge_checks": [
+        {
+          "question": "Does SET x <- x + 1 mean x is equal to x + 1 as an equation?",
+          "answer": "No. It updates x using the previous value of x."
+        },
+        {
+          "question": "What is the value of 2 + 3 * 4 under ordinary precedence?",
+          "answer": "14, because multiplication is evaluated before addition."
+        }
+      ],
+      "concepts": [
+        {
+          "id": "logic-04-concept-01",
+          "term": "variable",
+          "name": "variable",
+          "meaning": "A name associated with a value that can be consulted or updated.",
+          "example": "total begins at 0 and becomes 25.",
+          "common_mistake": "The name and value are not identical.",
+          "context": "logic-04"
+        },
+        {
+          "id": "logic-04-concept-02",
+          "term": "integer",
+          "name": "integer",
+          "meaning": "A whole number without a fractional part.",
+          "example": "The count 12 is an integer.",
+          "common_mistake": "Text \"12\" is not inherently an integer.",
+          "context": "logic-04"
+        },
+        {
+          "id": "logic-04-concept-03",
+          "term": "Boolean",
+          "name": "Boolean value",
+          "meaning": "One of two logical truth values: true or false.",
+          "example": "valid <- TRUE.",
+          "common_mistake": "TRUE is not the same as the text \"TRUE\".",
+          "context": "logic-04"
+        },
+        {
+          "id": "logic-04-concept-04",
+          "term": "<-",
+          "name": "assignment arrow",
+          "meaning": "Places the evaluated right-side value into the left-side name.",
+          "example": "SET n <- n + 1.",
+          "common_mistake": "It is not a less-than comparison.",
+          "context": "logic-04"
+        },
+        {
+          "id": "logic-04-concept-05",
+          "term": "*",
+          "name": "multiplication operator",
+          "meaning": "Multiplies numeric values.",
+          "example": "3 * 4 is 12.",
+          "common_mistake": "It is not the letter x.",
+          "context": "logic-04"
+        },
+        {
+          "id": "logic-04-concept-06",
+          "term": "()",
+          "name": "parentheses",
+          "meaning": "Group expressions to control evaluation order.",
+          "example": "(2+3)*4 gives 20.",
+          "common_mistake": "Parentheses can change a calculation.",
+          "context": "logic-04"
+        }
+      ],
+      "completion_rule": "Studied acknowledgement only. Passing tests and mastery are reserved for approved Milestone 3.3."
+    },
+    {
+      "id": "logic-05",
+      "sequence": 5,
+      "title": "Boolean Logic and Decisions",
+      "focus": "Make choices using explicit conditions rather than guessing.",
+      "level": "core",
+      "estimated_minutes": 60,
+      "version": 1,
+      "status": "available",
+      "objectives": [
+        "Evaluate comparisons and truth tables",
+        "Apply AND, OR and NOT correctly",
+        "Design nested and multi-branch decisions",
+        "Recognize inclusive and exclusive boundaries"
+      ],
+      "sections": [
+        {
+          "heading": "Conditions have truth values",
+          "body": "A condition is a statement that evaluates to TRUE or FALSE, such as age >= 18. Comparison operators include =, !=, <, <=, > and >= in this pseudocode. Pay attention to the boundary: score > 50 rejects exactly 50, whereas score >= 50 accepts it. A program follows the branch attached to the computed truth value."
+        },
+        {
+          "heading": "Combining conditions",
+          "body": "AND is true only if both parts are true. OR is true when at least one part is true. NOT reverses a truth value. Parentheses make the intended grouping explicit: (member AND age>=18) OR staff is different from member AND (age>=18 OR staff). Build a truth table before using a complicated condition. Different programming languages have different short-circuit and truthiness rules."
+        },
+        {
+          "heading": "Nested and multiple branches",
+          "body": "An IF/ELSE selects one of two paths. ELSE IF can test several alternatives in a defined order. When ranges overlap, the order matters. In grading, test the highest grade first or use nonoverlapping ranges. Deep nesting can make logic hard to follow; name intermediate conditions and write test cases for each branch."
+        },
+        {
+          "heading": "Validate before business logic",
+          "body": "Input validity is a separate concern from deciding outcomes. A score of -3 should not receive an ordinary grade; it should be rejected as outside 0..100. Use guard conditions before applying the main decision. Trace the exact values at the boundaries and just beyond them to catch common off-by-one mistakes."
+        }
+      ],
+      "examples": [
+        {
+          "id": "logic-05-example-01",
+          "title": "Pass or retry",
+          "input": "score=50; pass mark=50",
+          "pseudocode": "INPUT score\nIF score < 0 OR score > 100 THEN OUTPUT \"Invalid\"\nELSE IF score >= 50 THEN OUTPUT \"Pass\"\nELSE OUTPUT \"Retry\"\nEND IF",
+          "expected_output": "Pass",
+          "walkthrough": [
+            "50 is in the allowed range.",
+            "The invalid-input branch is false.",
+            "The pass condition 50 >= 50 is true.",
+            "The output is Pass, including the threshold."
+          ],
+          "verification": {
+            "function": "passmark",
+            "arguments": [
+              50
+            ],
+            "expected": "Pass"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        },
+        {
+          "id": "logic-05-example-02",
+          "title": "Delivery eligibility",
+          "input": "is_member=True; total=80",
+          "pseudocode": "INPUT is_member, total\nIF is_member AND total >= 50 THEN\n    OUTPUT \"Free delivery\"\nELSE\n    OUTPUT \"Delivery fee\"\nEND IF",
+          "expected_output": "Free delivery",
+          "walkthrough": [
+            "The membership value is true.",
+            "80 >= 50 is also true.",
+            "TRUE AND TRUE produces TRUE.",
+            "The free-delivery branch executes."
+          ],
+          "verification": {
+            "function": "member_delivery",
+            "arguments": [
+              true,
+              80
+            ],
+            "expected": "Free delivery"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        }
+      ],
+      "flowchart": {
+        "title": "Boolean Logic and Decisions — decision path",
+        "nodes": [
+          {
+            "id": "start",
+            "x": 360,
+            "y": 35,
+            "type": "terminator",
+            "label": "Start"
+          },
+          {
+            "id": "input",
+            "x": 360,
+            "y": 122,
+            "type": "io",
+            "label": "Read score"
+          },
+          {
+            "id": "decision",
+            "x": 360,
+            "y": 231,
+            "type": "decision",
+            "label": "Score >= 50?"
+          },
+          {
+            "id": "yes",
+            "x": 150,
+            "y": 334,
+            "type": "process",
+            "label": "Show Pass"
+          },
+          {
+            "id": "no",
+            "x": 570,
+            "y": 334,
+            "type": "process",
+            "label": "Show Retry"
+          },
+          {
+            "id": "end",
+            "x": 360,
+            "y": 440,
+            "type": "terminator",
+            "label": "Finish grade decision"
+          }
+        ],
+        "edges": [
+          {
+            "source": "start",
+            "target": "input",
+            "label": ""
+          },
+          {
+            "source": "input",
+            "target": "decision",
+            "label": ""
+          },
+          {
+            "source": "decision",
+            "target": "yes",
+            "label": "YES"
+          },
+          {
+            "source": "decision",
+            "target": "no",
+            "label": "NO"
+          },
+          {
+            "source": "yes",
+            "target": "end",
+            "label": ""
+          },
+          {
+            "source": "no",
+            "target": "end",
+            "label": ""
+          }
+        ],
+        "text_alternative": "Start; Read score; decide: Score >= 50?; if YES: Show Pass; if NO: Show Retry; both paths finish at: Finish grade decision."
+      },
+      "exercises": [
+        {
+          "id": "logic-05-exercise-01",
+          "difficulty": "beginner",
+          "title": "Truth table",
+          "task": "Write truth table for A AND NOT B.",
+          "hint": "Evaluate NOT B first.",
+          "reference_solution": "A,B: F,F→F; F,T→F; T,F→T; T,T→F.",
+          "review_criterion": "Every combination must appear."
+        },
+        {
+          "id": "logic-05-exercise-02",
+          "difficulty": "intermediate",
+          "title": "Grade rules",
+          "task": "Write decisions for grades A>=80, B>=60, C>=40, otherwise F, rejecting outside 0..100.",
+          "hint": "Check validity first, then descending thresholds.",
+          "reference_solution": "IF score<0 OR score>100 INVALID; ELSE IF score>=80 A; ELSE IF score>=60 B; ELSE IF score>=40 C; ELSE F.",
+          "review_criterion": "Ordering avoids misclassification."
+        },
+        {
+          "id": "logic-05-exercise-03",
+          "difficulty": "advanced",
+          "title": "Boundary proof",
+          "task": "Show how >= and > differ for value exactly 18.",
+          "hint": "Test 17,18,19.",
+          "reference_solution": "18>=18 is true; 18>18 is false.",
+          "review_criterion": "Equal values expose threshold errors."
+        }
+      ],
+      "knowledge_checks": [
+        {
+          "question": "Is TRUE OR FALSE true?",
+          "answer": "Yes. OR needs at least one true operand."
+        },
+        {
+          "question": "What should happen to a score of 105 before grading?",
+          "answer": "Reject it as invalid input rather than assigning a grade."
+        }
+      ],
+      "concepts": [
+        {
+          "id": "logic-05-concept-01",
+          "term": "AND",
+          "name": "logical AND",
+          "meaning": "Is true only when both conditions are true.",
+          "example": "TRUE AND FALSE is FALSE.",
+          "common_mistake": "AND is not numeric addition.",
+          "context": "logic-05"
+        },
+        {
+          "id": "logic-05-concept-02",
+          "term": "OR",
+          "name": "logical OR",
+          "meaning": "Is true if either or both conditions are true.",
+          "example": "TRUE OR FALSE is TRUE.",
+          "common_mistake": "Inclusive OR allows both sides true.",
+          "context": "logic-05"
+        },
+        {
+          "id": "logic-05-concept-03",
+          "term": "NOT",
+          "name": "logical negation",
+          "meaning": "Reverses a Boolean truth value.",
+          "example": "NOT TRUE is FALSE.",
+          "common_mistake": "NOT is not arithmetic subtraction.",
+          "context": "logic-05"
+        },
+        {
+          "id": "logic-05-concept-04",
+          "term": ">=",
+          "name": "greater-than-or-equal",
+          "meaning": "Compares two values with equality included.",
+          "example": "50 >= 50 is TRUE.",
+          "common_mistake": "Different from >.",
+          "context": "logic-05"
+        },
+        {
+          "id": "logic-05-concept-05",
+          "term": "!=",
+          "name": "not-equal comparison",
+          "meaning": "Checks that two values differ.",
+          "example": "3 != 5 is TRUE.",
+          "common_mistake": "Some languages spell it differently.",
+          "context": "logic-05"
+        },
+        {
+          "id": "logic-05-concept-06",
+          "term": "ELSE IF",
+          "name": "alternate condition branch",
+          "meaning": "Tests a condition after earlier IF conditions are false.",
+          "example": "ELSE IF score >= 60.",
+          "common_mistake": "Branch order affects results.",
+          "context": "logic-05"
+        }
+      ],
+      "completion_rule": "Studied acknowledgement only. Passing tests and mastery are reserved for approved Milestone 3.3."
+    },
+    {
+      "id": "logic-06",
+      "sequence": 6,
+      "title": "Loops, Counting and Repetition",
+      "focus": "Repeat actions safely with a changing state and an exit condition.",
+      "level": "core",
+      "estimated_minutes": 60,
+      "version": 1,
+      "status": "available",
+      "objectives": [
+        "Identify loop initialization, condition, body and update",
+        "Use counters, accumulators and sentinels",
+        "Trace while/for loops and nested loops",
+        "Detect off-by-one and infinite-loop bugs"
+      ],
+      "sections": [
+        {
+          "heading": "Anatomy of a loop",
+          "body": "A loop repeats a block of instructions. A precondition loop such as WHILE tests whether to continue before each iteration. Four elements matter: initialize the variables, test the condition, do the work, and update state so that termination can eventually occur. If the update is missing, a loop may never end. A counted FOR loop expresses iteration over a known sequence of values."
+        },
+        {
+          "heading": "Counters versus accumulators",
+          "body": "A counter typically increases by one when an event occurs. An accumulator collects a changing total, such as the sum of several prices. They are different roles: processing five items might result in count=5 and total=125. A sentinel is a special value that tells the program when to stop; it must be selected so it cannot be confused with valid input."
+        },
+        {
+          "heading": "Off-by-one reasoning",
+          "body": "Suppose the requirement says sum the numbers 1 through 5 inclusive. A loop that stops at i<5 skips 5; a loop using i<=5 includes it. Trace the first iteration, final valid iteration and first failing condition. With nested loops, the inner loop runs for each outer iteration, so total work can grow quickly."
+        },
+        {
+          "heading": "Termination and efficiency",
+          "body": "A correct loop needs an exit rule and changes that lead to it. For an algorithm counting i from 1 to n, i increases each time until it exceeds n. If n is zero, no iterations should run. In some loops a break is a controlled early exit; in others it can obscure logic. Avoid updating a list while iterating in ways that skip elements without intent."
+        }
+      ],
+      "examples": [
+        {
+          "id": "logic-06-example-01",
+          "title": "Sum first n natural numbers",
+          "input": "n=5",
+          "pseudocode": "SET total <- 0\nSET i <- 1\nWHILE i <= 5 DO\n    SET total <- total + i\n    SET i <- i + 1\nEND WHILE\nOUTPUT total",
+          "expected_output": "15",
+          "walkthrough": [
+            "Start total at 0 and i at 1.",
+            "Add 1, 2, 3, 4 and 5 across five iterations.",
+            "After adding 5, i becomes 6.",
+            "6 <= 5 is false, so output 15."
+          ],
+          "verification": {
+            "function": "sum_n",
+            "arguments": [
+              5
+            ],
+            "expected": "15"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        },
+        {
+          "id": "logic-06-example-02",
+          "title": "Count even numbers",
+          "input": "values=[1,2,4,5,8]",
+          "pseudocode": "SET count <- 0\nFOR EACH value IN values DO\n    IF value MOD 2 = 0 THEN SET count <- count + 1\nEND FOR\nOUTPUT count",
+          "expected_output": "3",
+          "walkthrough": [
+            "The list contains five values.",
+            "Only 2, 4 and 8 have remainder zero when divided by 2.",
+            "Increment the counter for each even value.",
+            "Output 3, not the sum of the values."
+          ],
+          "verification": {
+            "function": "count_even",
+            "arguments": [
+              [
+                1,
+                2,
+                4,
+                5,
+                8
+              ]
+            ],
+            "expected": "3"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        }
+      ],
+      "flowchart": {
+        "title": "Loops, Counting and Repetition — decision path",
+        "nodes": [
+          {
+            "id": "start",
+            "x": 360,
+            "y": 35,
+            "type": "terminator",
+            "label": "Start"
+          },
+          {
+            "id": "input",
+            "x": 360,
+            "y": 122,
+            "type": "io",
+            "label": "Initialize total, i"
+          },
+          {
+            "id": "decision",
+            "x": 360,
+            "y": 231,
+            "type": "decision",
+            "label": "i <= n?"
+          },
+          {
+            "id": "yes",
+            "x": 150,
+            "y": 334,
+            "type": "process",
+            "label": "Add i; increment i"
+          },
+          {
+            "id": "no",
+            "x": 570,
+            "y": 334,
+            "type": "process",
+            "label": "Output total"
+          },
+          {
+            "id": "end",
+            "x": 360,
+            "y": 440,
+            "type": "terminator",
+            "label": "End summation"
+          }
+        ],
+        "edges": [
+          {
+            "source": "start",
+            "target": "input",
+            "label": ""
+          },
+          {
+            "source": "input",
+            "target": "decision",
+            "label": ""
+          },
+          {
+            "source": "decision",
+            "target": "yes",
+            "label": "YES"
+          },
+          {
+            "source": "decision",
+            "target": "no",
+            "label": "NO"
+          },
+          {
+            "source": "yes",
+            "target": "decision",
+            "label": "REPEAT",
+            "route": "loop"
+          },
+          {
+            "source": "no",
+            "target": "end",
+            "label": ""
+          }
+        ],
+        "text_alternative": "Start; Initialize total, i; decide: i <= n?; if YES: Add i; increment i; if NO: Output total; both paths finish at: End summation. The repetition branch returns to the decision until its stopping condition is reached."
+      },
+      "exercises": [
+        {
+          "id": "logic-06-exercise-01",
+          "difficulty": "beginner",
+          "title": "Dry-run a loop",
+          "task": "Trace count and total for i=1..4 where total adds i.",
+          "hint": "Use a table for i and total.",
+          "reference_solution": "Totals: 1,3,6,10; final total=10 and count=4.",
+          "review_criterion": "Include the last iteration."
+        },
+        {
+          "id": "logic-06-exercise-02",
+          "difficulty": "intermediate",
+          "title": "Fix infinite loop",
+          "task": "WHILE i<10 prints i but never updates i. Explain and repair.",
+          "hint": "A loop variable must change.",
+          "reference_solution": "Add SET i <- i + 1 inside the loop so it eventually reaches 10.",
+          "review_criterion": "Show termination."
+        },
+        {
+          "id": "logic-06-exercise-03",
+          "difficulty": "advanced",
+          "title": "Build a sentinel loop",
+          "task": "Design input until -1, summing nonnegative entries; reject invalid negatives.",
+          "hint": "Check sentinel before accumulation.",
+          "reference_solution": "SET total<-0; REPEAT INPUT n; IF n=-1 EXIT; ELSE IF n<0 OUTPUT invalid; ELSE total<-total+n; UNTIL exit; OUTPUT total.",
+          "review_criterion": "Sentinel is not part of sum."
+        }
+      ],
+      "knowledge_checks": [
+        {
+          "question": "Why can a WHILE loop run zero times?",
+          "answer": "Its condition is checked before the first iteration, and may already be false."
+        },
+        {
+          "question": "What is an accumulator?",
+          "answer": "A variable that collects a running result such as a sum across iterations."
+        }
+      ],
+      "concepts": [
+        {
+          "id": "logic-06-concept-01",
+          "term": "WHILE",
+          "name": "while loop",
+          "meaning": "Repeats a body while the condition remains true.",
+          "example": "WHILE i <= 5 DO.",
+          "common_mistake": "Missing update may create an infinite loop.",
+          "context": "logic-06"
+        },
+        {
+          "id": "logic-06-concept-02",
+          "term": "FOR EACH",
+          "name": "element iteration",
+          "meaning": "Processes each item of a collection.",
+          "example": "FOR EACH value IN values.",
+          "common_mistake": "It does not always provide numeric indexes.",
+          "context": "logic-06"
+        },
+        {
+          "id": "logic-06-concept-03",
+          "term": "<=",
+          "name": "less-than-or-equal",
+          "meaning": "Includes the endpoint when comparing values.",
+          "example": "i <= 5 includes iteration 5.",
+          "common_mistake": "Using < instead may omit the endpoint.",
+          "context": "logic-06"
+        },
+        {
+          "id": "logic-06-concept-04",
+          "term": "counter",
+          "name": "counter variable",
+          "meaning": "Tracks how many times an event occurs.",
+          "example": "count <- count + 1.",
+          "common_mistake": "A counter is not an accumulator of values.",
+          "context": "logic-06"
+        },
+        {
+          "id": "logic-06-concept-05",
+          "term": "accumulator",
+          "name": "running total",
+          "meaning": "Stores a result updated across several steps.",
+          "example": "total <- total + price.",
+          "common_mistake": "Initialize it before the loop.",
+          "context": "logic-06"
+        },
+        {
+          "id": "logic-06-concept-06",
+          "term": "sentinel",
+          "name": "sentinel value",
+          "meaning": "A special input that signals completion.",
+          "example": "-1 stops data entry.",
+          "common_mistake": "Never count the sentinel as ordinary data.",
+          "context": "logic-06"
+        }
+      ],
+      "completion_rule": "Studied acknowledgement only. Passing tests and mastery are reserved for approved Milestone 3.3."
+    },
+    {
+      "id": "logic-07",
+      "sequence": 7,
+      "title": "Collections, Indexing and Tables",
+      "focus": "Solve problems involving more than one value.",
+      "level": "core",
+      "estimated_minutes": 60,
+      "version": 1,
+      "status": "available",
+      "objectives": [
+        "Understand ordered collections and indexing conventions",
+        "Traverse a collection safely",
+        "Find minimum, maximum, count and frequency",
+        "Represent tabular data in rows and columns"
+      ],
+      "sections": [
+        {
+          "heading": "Why collections matter",
+          "body": "Instead of creating one variable per student mark, a collection groups related values. An ordered sequence allows you to visit values in a predictable order. Many languages use indexes starting at zero; some environments use different conventions. In this foundation we describe the position explicitly and note that an out-of-range index is invalid. Choosing a set, list or table in a real language depends on whether order, duplicates and lookup behavior matter."
+        },
+        {
+          "heading": "Traversing all elements",
+          "body": "A traversal processes each element, often with FOR EACH. To find a maximum, initialize largest to the first element, then compare the rest. This fails on an empty collection unless the empty case is handled. Initializing largest to zero also fails when every number is negative. A frequency count asks how often a target occurs, which requires checking each item and incrementing a counter for matches."
+        },
+        {
+          "heading": "Tables and related records",
+          "body": "A table has rows representing observations and columns representing attributes. A student table might contain id, name and mark. Distinguish a header from data. A row identifies one record; a column identifies a type of field. If two columns can be linked by an ID, a data model can connect them, but that is covered in later SQL and data analytics tracks."
+        },
+        {
+          "heading": "Choosing algorithms for collections",
+          "body": "A one-pass sum or maximum normally visits each element once. A nested comparison of every pair makes much more work as collection size grows. When a collection is already sorted, binary search can be useful; when unsorted, linear search is a simpler general method. Understand the data properties before choosing a procedure."
+        }
+      ],
+      "examples": [
+        {
+          "id": "logic-07-example-01",
+          "title": "Maximum in a sequence",
+          "input": "values=[-3,-9,-1,-7]",
+          "pseudocode": "IF values is empty THEN OUTPUT \"No maximum\"\nELSE\n    SET largest <- first value\n    FOR EACH value IN remaining values DO\n        IF value > largest THEN SET largest <- value\n    END FOR\n    OUTPUT largest\nEND IF",
+          "expected_output": "-1",
+          "walkthrough": [
+            "Initialize largest to -3, not zero.",
+            "-9 does not replace -3.",
+            "-1 replaces -3, while -7 does not replace -1.",
+            "Return -1, the greatest among the negative values."
+          ],
+          "verification": {
+            "function": "maximum",
+            "arguments": [
+              [
+                -3,
+                -9,
+                -1,
+                -7
+              ]
+            ],
+            "expected": "-1"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        },
+        {
+          "id": "logic-07-example-02",
+          "title": "Count occurrences",
+          "input": "values=[2,3,2,4,2]; target=2",
+          "pseudocode": "SET count <- 0\nFOR EACH value IN values DO\n    IF value = target THEN SET count <- count + 1\nEND FOR\nOUTPUT count",
+          "expected_output": "3",
+          "walkthrough": [
+            "Read every item in order.",
+            "The target occurs in positions 1, 3 and 5 when counted from one.",
+            "Each match increases count by one.",
+            "Output 3; do not add the matching values."
+          ],
+          "verification": {
+            "function": "frequency",
+            "arguments": [
+              [
+                2,
+                3,
+                2,
+                4,
+                2
+              ],
+              2
+            ],
+            "expected": "3"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        }
+      ],
+      "flowchart": {
+        "title": "Collections, Indexing and Tables — decision path",
+        "nodes": [
+          {
+            "id": "start",
+            "x": 360,
+            "y": 35,
+            "type": "terminator",
+            "label": "Start"
+          },
+          {
+            "id": "input",
+            "x": 360,
+            "y": 122,
+            "type": "io",
+            "label": "Read list"
+          },
+          {
+            "id": "decision",
+            "x": 360,
+            "y": 231,
+            "type": "decision",
+            "label": "Collection empty?"
+          },
+          {
+            "id": "yes",
+            "x": 150,
+            "y": 334,
+            "type": "process",
+            "label": "Return no result"
+          },
+          {
+            "id": "no",
+            "x": 570,
+            "y": 334,
+            "type": "process",
+            "label": "Traverse; find maximum"
+          },
+          {
+            "id": "end",
+            "x": 360,
+            "y": 440,
+            "type": "terminator",
+            "label": "Show result"
+          }
+        ],
+        "edges": [
+          {
+            "source": "start",
+            "target": "input",
+            "label": ""
+          },
+          {
+            "source": "input",
+            "target": "decision",
+            "label": ""
+          },
+          {
+            "source": "decision",
+            "target": "yes",
+            "label": "YES"
+          },
+          {
+            "source": "decision",
+            "target": "no",
+            "label": "NO"
+          },
+          {
+            "source": "yes",
+            "target": "end",
+            "label": ""
+          },
+          {
+            "source": "no",
+            "target": "end",
+            "label": ""
+          }
+        ],
+        "text_alternative": "Start; Read list; decide: Collection empty?; if YES: Return no result; if NO: Traverse; find maximum; both paths finish at: Show result."
+      },
+      "exercises": [
+        {
+          "id": "logic-07-exercise-01",
+          "difficulty": "beginner",
+          "title": "Empty collection",
+          "task": "What should a maximum-finding algorithm return for []?",
+          "hint": "Define a policy before reading the first value.",
+          "reference_solution": "Return a clear no-result state or validation error; never read index zero.",
+          "review_criterion": "Empty input is a valid edge case to consider."
+        },
+        {
+          "id": "logic-07-exercise-02",
+          "difficulty": "intermediate",
+          "title": "Count duplicates",
+          "task": "Count appearances of 4 in [4,1,4,2,4,4].",
+          "hint": "Increase count only for matches.",
+          "reference_solution": "4 appears four times.",
+          "review_criterion": "Count occurrences, not distinct values."
+        },
+        {
+          "id": "logic-07-exercise-03",
+          "difficulty": "advanced",
+          "title": "Design a table",
+          "task": "Design columns for tracking course progress and show a sample row.",
+          "hint": "Use a stable learner and lesson ID.",
+          "reference_solution": "Columns: learner_id, lesson_id, completed_at. Example: L1, logic-01, timestamp.",
+          "review_criterion": "Identify a record unambiguously."
+        }
+      ],
+      "knowledge_checks": [
+        {
+          "question": "Why is zero a poor initial maximum for arbitrary signed numbers?",
+          "answer": "A list of only negative values would incorrectly produce zero."
+        },
+        {
+          "question": "What must happen before reading the first element of a list?",
+          "answer": "Check that the list is not empty."
+        }
+      ],
+      "concepts": [
+        {
+          "id": "logic-07-concept-01",
+          "term": "list",
+          "name": "list or sequence",
+          "meaning": "An ordered collection that can contain multiple values.",
+          "example": "[2,3,2] includes duplicates.",
+          "common_mistake": "Index conventions vary by language.",
+          "context": "logic-07"
+        },
+        {
+          "id": "logic-07-concept-02",
+          "term": "index",
+          "name": "element index",
+          "meaning": "A position used to identify an element.",
+          "example": "At zero-based index 0, the first item is stored.",
+          "common_mistake": "Index 0 does not mean value zero.",
+          "context": "logic-07"
+        },
+        {
+          "id": "logic-07-concept-03",
+          "term": "[]",
+          "name": "collection brackets",
+          "meaning": "Often enclose or access ordered items in programming notation.",
+          "example": "[2,3,4] describes a sequence.",
+          "common_mistake": "Exact semantics depend on language.",
+          "context": "logic-07"
+        },
+        {
+          "id": "logic-07-concept-04",
+          "term": "row",
+          "name": "table row",
+          "meaning": "A group of fields describing one record.",
+          "example": "A student and their mark form a row.",
+          "common_mistake": "A row is not a column.",
+          "context": "logic-07"
+        },
+        {
+          "id": "logic-07-concept-05",
+          "term": "column",
+          "name": "table column",
+          "meaning": "One attribute measured across rows.",
+          "example": "mark is a column.",
+          "common_mistake": "A column is not a standalone record.",
+          "context": "logic-07"
+        },
+        {
+          "id": "logic-07-concept-06",
+          "term": "empty",
+          "name": "empty collection",
+          "meaning": "A collection containing no elements.",
+          "example": "[] contains zero items.",
+          "common_mistake": "Do not read its first element.",
+          "context": "logic-07"
+        }
+      ],
+      "completion_rule": "Studied acknowledgement only. Passing tests and mastery are reserved for approved Milestone 3.3."
+    },
+    {
+      "id": "logic-08",
+      "sequence": 8,
+      "title": "Functions, Parameters and Scope",
+      "focus": "Turn a large plan into reusable, testable components.",
+      "level": "core",
+      "estimated_minutes": 60,
+      "version": 1,
+      "status": "available",
+      "objectives": [
+        "Define a function’s contract and purpose",
+        "Distinguish arguments, parameters and return values",
+        "Explain local scope and side effects",
+        "Compose functions and test them independently"
+      ],
+      "sections": [
+        {
+          "heading": "What a function promises",
+          "body": "A function packages a named task. Its parameters describe inputs, and its return value communicates a result. A contract tells callers what inputs are valid and what result or error to expect. A good function does one coherent thing. The same calculation can then be called from several parts of a program without duplicating all its steps."
+        },
+        {
+          "heading": "Parameters and arguments",
+          "body": "In FUNCTION area(width, height), width and height are parameter names. In CALL area(4, 5), the numbers 4 and 5 are arguments passed for that call. A parameter name does not permanently represent any one argument. RETURN gives a computed value to the caller; OUTPUT usually displays something to a user. These are not interchangeable for program design."
+        },
+        {
+          "heading": "Scope and side effects",
+          "body": "Local scope means names inside a function are generally separate from names elsewhere, subject to a specific language’s scope rules. A function that computes and returns a result is often easier to test than one that modifies global state. A side effect is an observable change outside the returned value, for example updating a file or showing a dialog. Side effects are sometimes necessary but should be intentional."
+        },
+        {
+          "heading": "Composition and reuse",
+          "body": "A larger solution may call validate_input, calculate_total and format_receipt as separate operations. Test functions with normal and boundary inputs, and make error policies explicit. When a helper is too vague to name, break it down. When a helper has too many parameters, reconsider the data being passed. This prepares for modular programming in Python, Java, C, R and JavaScript."
+        }
+      ],
+      "examples": [
+        {
+          "id": "logic-08-example-01",
+          "title": "Rectangle area",
+          "input": "width=4; height=5",
+          "pseudocode": "FUNCTION area(width, height)\n    RETURN width * height\nEND FUNCTION\nOUTPUT area(4, 5)",
+          "expected_output": "20",
+          "walkthrough": [
+            "Define the area function with width and height parameters.",
+            "Pass arguments 4 and 5 for the call.",
+            "Multiply 4 by 5 inside the function.",
+            "RETURN sends 20 to the caller; OUTPUT displays 20."
+          ],
+          "verification": {
+            "function": "area",
+            "arguments": [
+              4,
+              5
+            ],
+            "expected": "20"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        },
+        {
+          "id": "logic-08-example-02",
+          "title": "Discounted total",
+          "input": "price=200; rate=10",
+          "pseudocode": "FUNCTION final_price(price, rate)\n    RETURN price * (1 - rate / 100)\nEND FUNCTION\nOUTPUT final_price(200, 10)",
+          "expected_output": "180",
+          "walkthrough": [
+            "Divide the percentage rate 10 by 100 to get 0.1.",
+            "Subtract that from 1 to get multiplier 0.9.",
+            "Multiply 200 by 0.9.",
+            "Return the result 180 to the caller."
+          ],
+          "verification": {
+            "function": "discount",
+            "arguments": [
+              200,
+              10
+            ],
+            "expected": "180"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        }
+      ],
+      "flowchart": {
+        "title": "Functions, Parameters and Scope — decision path",
+        "nodes": [
+          {
+            "id": "start",
+            "x": 360,
+            "y": 35,
+            "type": "terminator",
+            "label": "Start"
+          },
+          {
+            "id": "input",
+            "x": 360,
+            "y": 122,
+            "type": "io",
+            "label": "Receive dimensions"
+          },
+          {
+            "id": "decision",
+            "x": 360,
+            "y": 231,
+            "type": "decision",
+            "label": "Both nonnegative?"
+          },
+          {
+            "id": "yes",
+            "x": 150,
+            "y": 334,
+            "type": "process",
+            "label": "Return width*height"
+          },
+          {
+            "id": "no",
+            "x": 570,
+            "y": 334,
+            "type": "process",
+            "label": "Return invalid input"
+          },
+          {
+            "id": "end",
+            "x": 360,
+            "y": 440,
+            "type": "terminator",
+            "label": "Caller receives result"
+          }
+        ],
+        "edges": [
+          {
+            "source": "start",
+            "target": "input",
+            "label": ""
+          },
+          {
+            "source": "input",
+            "target": "decision",
+            "label": ""
+          },
+          {
+            "source": "decision",
+            "target": "yes",
+            "label": "YES"
+          },
+          {
+            "source": "decision",
+            "target": "no",
+            "label": "NO"
+          },
+          {
+            "source": "yes",
+            "target": "end",
+            "label": ""
+          },
+          {
+            "source": "no",
+            "target": "end",
+            "label": ""
+          }
+        ],
+        "text_alternative": "Start; Receive dimensions; decide: Both nonnegative?; if YES: Return width*height; if NO: Return invalid input; both paths finish at: Caller receives result."
+      },
+      "exercises": [
+        {
+          "id": "logic-08-exercise-01",
+          "difficulty": "beginner",
+          "title": "Write a pure function",
+          "task": "Design function double(n) returning twice n.",
+          "hint": "A return value is different from printing.",
+          "reference_solution": "FUNCTION double(n); RETURN n*2; END FUNCTION.",
+          "review_criterion": "Should not change an unrelated global variable."
+        },
+        {
+          "id": "logic-08-exercise-02",
+          "difficulty": "intermediate",
+          "title": "Identify call parts",
+          "task": "For area(4,5), identify function name, arguments and result.",
+          "hint": "Arguments are values at the call site.",
+          "reference_solution": "Name area; arguments 4 and 5; return value 20.",
+          "review_criterion": "Parameters in definition are width and height."
+        },
+        {
+          "id": "logic-08-exercise-03",
+          "difficulty": "advanced",
+          "title": "Refactor a task",
+          "task": "Separate an expense tracker into three functions.",
+          "hint": "Validation, accumulation and formatting are different jobs.",
+          "reference_solution": "validate_expense(x), sum_expenses(items), format_report(total) with explicit input/output contracts.",
+          "review_criterion": "Each function should have one concern."
+        }
+      ],
+      "knowledge_checks": [
+        {
+          "question": "What is the difference between RETURN and OUTPUT?",
+          "answer": "RETURN passes a value back to the calling code; OUTPUT displays or emits data."
+        },
+        {
+          "question": "What is an argument?",
+          "answer": "An actual value or expression supplied when calling a function."
+        }
+      ],
+      "concepts": [
+        {
+          "id": "logic-08-concept-01",
+          "term": "FUNCTION",
+          "name": "function declaration",
+          "meaning": "Begins a named reusable operation in pseudocode.",
+          "example": "FUNCTION area(width,height).",
+          "common_mistake": "Not all languages spell functions this way.",
+          "context": "logic-08"
+        },
+        {
+          "id": "logic-08-concept-02",
+          "term": "parameter",
+          "name": "parameter",
+          "meaning": "A placeholder name in a function definition.",
+          "example": "width is a parameter.",
+          "common_mistake": "Not the same as the caller’s argument.",
+          "context": "logic-08"
+        },
+        {
+          "id": "logic-08-concept-03",
+          "term": "argument",
+          "name": "argument",
+          "meaning": "A value supplied at the function call.",
+          "example": "4 is an argument to area(4,5).",
+          "common_mistake": "Not the name declared in the function.",
+          "context": "logic-08"
+        },
+        {
+          "id": "logic-08-concept-04",
+          "term": "RETURN",
+          "name": "return instruction",
+          "meaning": "Sends a value to the caller and usually ends this invocation.",
+          "example": "RETURN width * height.",
+          "common_mistake": "Not the same as printing output.",
+          "context": "logic-08"
+        },
+        {
+          "id": "logic-08-concept-05",
+          "term": "scope",
+          "name": "scope",
+          "meaning": "The region in which a name can be referenced.",
+          "example": "A local helper variable is not automatically global.",
+          "common_mistake": "Different languages have different scope rules.",
+          "context": "logic-08"
+        },
+        {
+          "id": "logic-08-concept-06",
+          "term": "()",
+          "name": "call parentheses",
+          "meaning": "Group a function’s parameter or argument list.",
+          "example": "area(4,5).",
+          "common_mistake": "They are not just arithmetic grouping here.",
+          "context": "logic-08"
+        }
+      ],
+      "completion_rule": "Studied acknowledgement only. Passing tests and mastery are reserved for approved Milestone 3.3."
+    },
+    {
+      "id": "logic-09",
+      "sequence": 9,
+      "title": "Recursion and the Call Stack",
+      "focus": "Solve a problem using a smaller version of itself.",
+      "level": "core",
+      "estimated_minutes": 60,
+      "version": 1,
+      "status": "available",
+      "objectives": [
+        "State a valid base case and recursive case",
+        "Trace a call stack across recursive calls",
+        "Contrast recursion with a loop",
+        "Identify nontermination and excessive-depth risks"
+      ],
+      "sections": [
+        {
+          "heading": "The recursive pattern",
+          "body": "Recursion happens when a function calls itself, directly or indirectly. A correct recursive design needs a base case that returns without another recursive call and a recursive case that moves toward that base case. Saying “call the function again” is not enough: the problem must become smaller or otherwise approach termination."
+        },
+        {
+          "heading": "Call stack and suspended work",
+          "body": "Each function call usually has its own parameters and local state. While a recursive call runs, its caller waits for the return value. Imagine factorial(4): it needs 4*factorial(3), which needs 3*factorial(2), and so on until factorial(0)=1. The completed calls unwind in reverse order. Trace a stack with one line per call and another for the returned result."
+        },
+        {
+          "heading": "Recursion versus iteration",
+          "body": "Many calculations can be written with either a loop or recursion. A loop explicitly updates state on each iteration; recursion expresses a relationship between smaller problems. Recursion can make tree traversals elegant but may use more stack space. Very deep recursion can exceed a language runtime’s call limit. Choose the method that makes correctness and resource use manageable."
+        },
+        {
+          "heading": "Common recursive mistakes",
+          "body": "A missing base case can cause infinite recursion. A base case that cannot be reached also fails. Negative values need a defined policy for factorial. For Fibonacci, a simple recursive definition repeats many subproblems and can be slow; iteration or memoization avoids repeated computation. Always check the base, the progress measure and the return expression."
+        }
+      ],
+      "examples": [
+        {
+          "id": "logic-09-example-01",
+          "title": "Recursive factorial",
+          "input": "n=4",
+          "pseudocode": "FUNCTION factorial(n)\n    IF n = 0 THEN RETURN 1\n    RETURN n * factorial(n - 1)\nEND FUNCTION\nOUTPUT factorial(4)",
+          "expected_output": "24",
+          "walkthrough": [
+            "factorial(4) requests 4×factorial(3).",
+            "Calls continue for 3, 2, 1, 0.",
+            "factorial(0) returns 1 without another call.",
+            "Unwind: 1, 1, 2, 6, 24."
+          ],
+          "verification": {
+            "function": "factorial",
+            "arguments": [
+              4
+            ],
+            "expected": "24"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        },
+        {
+          "id": "logic-09-example-02",
+          "title": "Recursive sum to n",
+          "input": "n=4",
+          "pseudocode": "FUNCTION sum_to(n)\n    IF n = 0 THEN RETURN 0\n    RETURN n + sum_to(n-1)\nEND FUNCTION\nOUTPUT sum_to(4)",
+          "expected_output": "10",
+          "walkthrough": [
+            "sum_to(4) needs 4 + sum_to(3).",
+            "The chain reaches sum_to(0)=0.",
+            "Return upward as 1, 3, 6, 10.",
+            "Output 10, matching 1+2+3+4."
+          ],
+          "verification": {
+            "function": "recursive_sum",
+            "arguments": [
+              4
+            ],
+            "expected": "10"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        }
+      ],
+      "flowchart": {
+        "title": "Recursion and the Call Stack — decision path",
+        "nodes": [
+          {
+            "id": "start",
+            "x": 360,
+            "y": 35,
+            "type": "terminator",
+            "label": "Start"
+          },
+          {
+            "id": "input",
+            "x": 360,
+            "y": 122,
+            "type": "io",
+            "label": "Call factorial(n)"
+          },
+          {
+            "id": "decision",
+            "x": 360,
+            "y": 231,
+            "type": "decision",
+            "label": "n = 0?"
+          },
+          {
+            "id": "yes",
+            "x": 150,
+            "y": 334,
+            "type": "process",
+            "label": "Return 1"
+          },
+          {
+            "id": "no",
+            "x": 570,
+            "y": 334,
+            "type": "process",
+            "label": "Return n*factorial(n-1)"
+          },
+          {
+            "id": "end",
+            "x": 360,
+            "y": 440,
+            "type": "terminator",
+            "label": "Unwind stack"
+          }
+        ],
+        "edges": [
+          {
+            "source": "start",
+            "target": "input",
+            "label": ""
+          },
+          {
+            "source": "input",
+            "target": "decision",
+            "label": ""
+          },
+          {
+            "source": "decision",
+            "target": "yes",
+            "label": "YES"
+          },
+          {
+            "source": "decision",
+            "target": "no",
+            "label": "NO"
+          },
+          {
+            "source": "yes",
+            "target": "end",
+            "label": ""
+          },
+          {
+            "source": "no",
+            "target": "end",
+            "label": ""
+          }
+        ],
+        "text_alternative": "Start; Call factorial(n); decide: n = 0?; if YES: Return 1; if NO: Return n*factorial(n-1); both paths finish at: Unwind stack."
+      },
+      "exercises": [
+        {
+          "id": "logic-09-exercise-01",
+          "difficulty": "beginner",
+          "title": "Trace factorial",
+          "task": "Show calls and returns for factorial(3).",
+          "hint": "Base case is factorial(0)=1.",
+          "reference_solution": "Calls: 3→2→1→0; returns: 1→1→2→6.",
+          "review_criterion": "Include suspended callers."
+        },
+        {
+          "id": "logic-09-exercise-02",
+          "difficulty": "intermediate",
+          "title": "Find the bug",
+          "task": "A recursive counter calls itself with n+1 while stopping at n=0, starting from 3.",
+          "hint": "The argument moves away from zero.",
+          "reference_solution": "Change to counter(n-1) for positive n, with defined handling for negatives.",
+          "review_criterion": "A recursion must approach its base."
+        },
+        {
+          "id": "logic-09-exercise-03",
+          "difficulty": "advanced",
+          "title": "Compare approaches",
+          "task": "Give iterative and recursive pseudocode for summing 1..n.",
+          "hint": "Loop has accumulator; recursion uses smaller n.",
+          "reference_solution": "Iteration: total=0; FOR i=1..n total+=i. Recursion: sum(n)=0 if n=0 else n+sum(n-1).",
+          "review_criterion": "Both should agree for n>=0."
+        }
+      ],
+      "knowledge_checks": [
+        {
+          "question": "What is a base case?",
+          "answer": "A case that returns a result without making another recursive call."
+        },
+        {
+          "question": "What order do pending recursive calls finish?",
+          "answer": "They return in reverse order after the deepest base case finishes."
+        }
+      ],
+      "concepts": [
+        {
+          "id": "logic-09-concept-01",
+          "term": "recursion",
+          "name": "recursion",
+          "meaning": "A function solving its task by calling itself on a smaller related task.",
+          "example": "factorial(n) calls factorial(n-1).",
+          "common_mistake": "Must make progress toward termination.",
+          "context": "logic-09"
+        },
+        {
+          "id": "logic-09-concept-02",
+          "term": "base case",
+          "name": "base case",
+          "meaning": "Stopping rule for recursive calls.",
+          "example": "factorial(0) returns 1.",
+          "common_mistake": "Missing base cases cause nontermination.",
+          "context": "logic-09"
+        },
+        {
+          "id": "logic-09-concept-03",
+          "term": "stack",
+          "name": "call stack",
+          "meaning": "Tracks active function calls and their local state.",
+          "example": "factorial(3) waits for factorial(2).",
+          "common_mistake": "It is not the same as a data queue.",
+          "context": "logic-09"
+        },
+        {
+          "id": "logic-09-concept-04",
+          "term": "RETURN",
+          "name": "return expression",
+          "meaning": "Provides the result of the current recursive invocation.",
+          "example": "RETURN n * factorial(n-1).",
+          "common_mistake": "A missing return may discard computed results.",
+          "context": "logic-09"
+        },
+        {
+          "id": "logic-09-concept-05",
+          "term": "n - 1",
+          "name": "decreasing argument",
+          "meaning": "Changes n to a smaller problem.",
+          "example": "4 becomes 3, then 2, then 1.",
+          "common_mistake": "n+1 would move away from zero here.",
+          "context": "logic-09"
+        },
+        {
+          "id": "logic-09-concept-06",
+          "term": "factorial",
+          "name": "factorial operation",
+          "meaning": "Product of all positive integers through n, with 0! = 1.",
+          "example": "4! = 4*3*2*1 = 24.",
+          "common_mistake": "The operator ! is notation, not ordinary punctuation.",
+          "context": "logic-09"
+        }
+      ],
+      "completion_rule": "Studied acknowledgement only. Passing tests and mastery are reserved for approved Milestone 3.3."
+    },
+    {
+      "id": "logic-10",
+      "sequence": 10,
+      "title": "Searching, Sorting and Complexity",
+      "focus": "Choose an algorithm based on correctness and data size.",
+      "level": "core",
+      "estimated_minutes": 60,
+      "version": 1,
+      "status": "available",
+      "objectives": [
+        "Implement linear and binary search conceptually",
+        "Understand the requirement for sorted input in binary search",
+        "Describe simple sorting strategies",
+        "Compare algorithm growth using time and space complexity"
+      ],
+      "sections": [
+        {
+          "heading": "Linear search",
+          "body": "Linear search checks items one at a time until the target is found or all items are exhausted. It works on unsorted data. In the worst case it checks every item, so its work generally grows in proportion to n, written O(n). When matching more than once matters, the search must continue rather than stopping at the first match."
+        },
+        {
+          "heading": "Binary search needs order",
+          "body": "Binary search repeatedly examines the middle of a sorted sequence. If the target is smaller than the middle value, ignore the upper half; if larger, ignore the lower half. This reduces the candidate range by roughly half each step and requires O(log n) comparisons. On unsorted data, it can incorrectly discard the target. Beware mid and boundary updates that fail to shrink the range."
+        },
+        {
+          "heading": "Sorting fundamentals",
+          "body": "Selection sort repeatedly finds a minimum and places it at the next position. Bubble sort repeatedly compares neighboring values and swaps those in the wrong order. Insertion sort grows a sorted prefix by inserting each next element in the right position. These are useful teaching algorithms even though practical libraries often use faster general-purpose sorts."
+        },
+        {
+          "heading": "Complexity is a model, not a stopwatch",
+          "body": "Big-O notation describes growth as input size increases, ignoring constant-factor details. Common categories include O(1), O(log n), O(n), O(n log n) and O(n²). Also consider extra memory and average versus worst-case behavior. A supposedly faster algorithm is unsuitable if its preconditions are not satisfied, so correctness and data characteristics come first."
+        }
+      ],
+      "examples": [
+        {
+          "id": "logic-10-example-01",
+          "title": "Linear search",
+          "input": "values=[5,8,2,9]; target=2",
+          "pseudocode": "FOR EACH index, value IN values DO\n    IF value = 2 THEN RETURN index\nEND FOR\nRETURN -1",
+          "expected_output": "2",
+          "walkthrough": [
+            "Indexing here starts at zero.",
+            "Check 5 at index 0: not target.",
+            "Check 8 at index 1: not target.",
+            "Check 2 at index 2 and return 2."
+          ],
+          "verification": {
+            "function": "linear_search",
+            "arguments": [
+              [
+                5,
+                8,
+                2,
+                9
+              ],
+              2
+            ],
+            "expected": "2"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        },
+        {
+          "id": "logic-10-example-02",
+          "title": "Binary search",
+          "input": "sorted=[2,4,6,8,10]; target=8",
+          "pseudocode": "SET low <- 0; high <- 4\nWHILE low <= high DO\n    SET mid <- FLOOR((low+high)/2)\n    IF sorted[mid] = 8 THEN RETURN mid\n    ELSE IF sorted[mid] < 8 THEN SET low <- mid+1\n    ELSE SET high <- mid-1\nEND WHILE\nRETURN -1",
+          "expected_output": "3",
+          "walkthrough": [
+            "Initially low=0 and high=4; mid=2 with value 6.",
+            "Since 6<8, set low=3 and keep high=4.",
+            "New mid=3, with value 8.",
+            "Return index 3."
+          ],
+          "verification": {
+            "function": "binary_search",
+            "arguments": [
+              [
+                2,
+                4,
+                6,
+                8,
+                10
+              ],
+              8
+            ],
+            "expected": "3"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        }
+      ],
+      "flowchart": {
+        "title": "Searching, Sorting and Complexity — decision path",
+        "nodes": [
+          {
+            "id": "start",
+            "x": 360,
+            "y": 35,
+            "type": "terminator",
+            "label": "Start"
+          },
+          {
+            "id": "input",
+            "x": 360,
+            "y": 122,
+            "type": "io",
+            "label": "Read target & sorted list"
+          },
+          {
+            "id": "decision",
+            "x": 360,
+            "y": 231,
+            "type": "decision",
+            "label": "Middle = target?"
+          },
+          {
+            "id": "yes",
+            "x": 150,
+            "y": 334,
+            "type": "process",
+            "label": "Return middle index"
+          },
+          {
+            "id": "no",
+            "x": 570,
+            "y": 334,
+            "type": "process",
+            "label": "Discard impossible half"
+          },
+          {
+            "id": "end",
+            "x": 360,
+            "y": 440,
+            "type": "terminator",
+            "label": "Repeat or not found"
+          }
+        ],
+        "edges": [
+          {
+            "source": "start",
+            "target": "input",
+            "label": ""
+          },
+          {
+            "source": "input",
+            "target": "decision",
+            "label": ""
+          },
+          {
+            "source": "decision",
+            "target": "yes",
+            "label": "YES"
+          },
+          {
+            "source": "decision",
+            "target": "no",
+            "label": "NO"
+          },
+          {
+            "source": "yes",
+            "target": "end",
+            "label": ""
+          },
+          {
+            "source": "no",
+            "target": "decision",
+            "label": "REPEAT",
+            "route": "loop"
+          }
+        ],
+        "text_alternative": "Start; Read target & sorted list; decide: Middle = target?; if YES: Return middle index; if NO: Discard impossible half; both paths finish at: Repeat or not found. The repetition branch returns to the decision until its stopping condition is reached. The full binary-search pseudocode also returns -1 if the interval is exhausted."
+      },
+      "exercises": [
+        {
+          "id": "logic-10-exercise-01",
+          "difficulty": "beginner",
+          "title": "Search a missing item",
+          "task": "Use linear search for 7 in [1,3,5].",
+          "hint": "Every value must be checked.",
+          "reference_solution": "No match; return -1 or a documented not-found result.",
+          "review_criterion": "Never assume the target exists."
+        },
+        {
+          "id": "logic-10-exercise-02",
+          "difficulty": "intermediate",
+          "title": "Binary search precondition",
+          "task": "Explain why binary search on [9,1,5] is unsafe.",
+          "hint": "Consider what it discards.",
+          "reference_solution": "The sequence is unsorted, so comparisons do not reliably identify which half contains the target.",
+          "review_criterion": "Sorted order is required."
+        },
+        {
+          "id": "logic-10-exercise-03",
+          "difficulty": "advanced",
+          "title": "Compare scaling",
+          "task": "For n=1000, approximate max comparisons for linear versus binary search.",
+          "hint": "Binary search halves the range each step.",
+          "reference_solution": "Linear: up to 1000; binary: about 10 comparisons (2^10 = 1024).",
+          "review_criterion": "Big-O describes growth, not guaranteed runtime."
+        }
+      ],
+      "knowledge_checks": [
+        {
+          "question": "Can binary search safely discard half an unsorted list?",
+          "answer": "No; it requires the relevant search order to be sorted."
+        },
+        {
+          "question": "Which is generally better growth: O(n) or O(log n)?",
+          "answer": "O(log n) grows more slowly as n increases, assuming both algorithms are applicable."
+        }
+      ],
+      "concepts": [
+        {
+          "id": "logic-10-concept-01",
+          "term": "O(n)",
+          "name": "linear time complexity",
+          "meaning": "Work growing approximately in proportion to n.",
+          "example": "Scanning n items once.",
+          "common_mistake": "Not exactly n milliseconds.",
+          "context": "logic-10"
+        },
+        {
+          "id": "logic-10-concept-02",
+          "term": "O(log n)",
+          "name": "logarithmic complexity",
+          "meaning": "Work increasing by about one step when input size doubles.",
+          "example": "Binary search on sorted data.",
+          "common_mistake": "Requires the relevant preconditions.",
+          "context": "logic-10"
+        },
+        {
+          "id": "logic-10-concept-03",
+          "term": "mid",
+          "name": "middle index",
+          "meaning": "Index selected near the center of a search interval.",
+          "example": "FLOOR((low+high)/2).",
+          "common_mistake": "Not necessarily the target position.",
+          "context": "logic-10"
+        },
+        {
+          "id": "logic-10-concept-04",
+          "term": "FLOOR",
+          "name": "floor function",
+          "meaning": "Rounds down to the nearest integer.",
+          "example": "FLOOR(2.8) is 2.",
+          "common_mistake": "Not ordinary rounding to nearest.",
+          "context": "logic-10"
+        },
+        {
+          "id": "logic-10-concept-05",
+          "term": "[]",
+          "name": "index access",
+          "meaning": "Retrieves an item at a specified position in a sequence.",
+          "example": "sorted[mid] is the middle item.",
+          "common_mistake": "Index bounds must be valid.",
+          "context": "logic-10"
+        },
+        {
+          "id": "logic-10-concept-06",
+          "term": "-1",
+          "name": "not-found sentinel",
+          "meaning": "Special return value indicating no valid index was found.",
+          "example": "RETURN -1 when search fails.",
+          "common_mistake": "Not a valid zero-based index in this convention.",
+          "context": "logic-10"
+        }
+      ],
+      "completion_rule": "Studied acknowledgement only. Passing tests and mastery are reserved for approved Milestone 3.3."
+    },
+    {
+      "id": "logic-11",
+      "sequence": 11,
+      "title": "Debugging, Testing and Error Handling",
+      "focus": "Prove behavior with tests and locate failures systematically.",
+      "level": "core",
+      "estimated_minutes": 60,
+      "version": 1,
+      "status": "available",
+      "objectives": [
+        "Separate syntax, runtime and logic failures",
+        "Design normal, boundary and invalid test cases",
+        "Trace actual versus expected values",
+        "Apply safe and understandable error handling"
+      ],
+      "sections": [
+        {
+          "heading": "Three common failure classes",
+          "body": "A syntax error breaks the language rules and can prevent a program from starting. A runtime error happens during execution, such as accessing a nonexistent element. A logic bug happens when the program runs but produces the wrong result. The same task can have all three, so diagnosing the class is the first step toward fixing it."
+        },
+        {
+          "heading": "Test inputs deliberately",
+          "body": "A test case includes an input, expected outcome and a way to compare with the actual outcome. Test a common case, a lower boundary, an upper boundary, invalid input and an empty input where relevant. For a 0..100 grade range, -1, 0, 50, 100 and 101 are more informative than five random midrange values. Passing one test does not prove universal correctness."
+        },
+        {
+          "heading": "Trace and isolate defects",
+          "body": "If an expected total is 15 but the program reports 10, print or record the value after each iteration. Find the first divergent step. Use a debugger’s breakpoint to pause execution, inspect variables and follow branches. Minimize the failing example so the mistake is easier to see. Avoid changing several pieces of code at once without understanding the cause."
+        },
+        {
+          "heading": "Handling failures without hiding them",
+          "body": "Validation prevents predictable bad input from reaching dangerous operations. Error handling communicates what went wrong and how the caller can recover. Do not convert every exception to a success message or silently return zero for malformed input. Distinguish an error due to user input from a programmer defect; the latter should be investigated rather than hidden."
+        }
+      ],
+      "examples": [
+        {
+          "id": "logic-11-example-01",
+          "title": "Validate age",
+          "input": "age=18",
+          "pseudocode": "INPUT age\nIF age < 0 OR age > 125 THEN\n    OUTPUT \"Invalid age\"\nELSE IF age >= 18 THEN\n    OUTPUT \"Adult\"\nELSE OUTPUT \"Minor\"\nEND IF",
+          "expected_output": "Adult",
+          "walkthrough": [
+            "The value 18 passes the validity test.",
+            "Check the adult threshold 18>=18.",
+            "Output Adult.",
+            "Also test -1, 0, 17, 125 and 126."
+          ],
+          "verification": {
+            "function": "age_category",
+            "arguments": [
+              18
+            ],
+            "expected": "Adult"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        },
+        {
+          "id": "logic-11-example-02",
+          "title": "Correct off-by-one sum",
+          "input": "n=5",
+          "pseudocode": "SET total <- 0\nFOR i FROM 1 THROUGH 5 DO\n    SET total <- total + i\nEND FOR\nOUTPUT total",
+          "expected_output": "15",
+          "walkthrough": [
+            "A faulty loop i<5 would omit 5 and return 10.",
+            "Repair the upper bound to include 5.",
+            "Trace 1+2+3+4+5.",
+            "Verify the corrected output equals 15."
+          ],
+          "verification": {
+            "function": "sum_n",
+            "arguments": [
+              5
+            ],
+            "expected": "15"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        }
+      ],
+      "flowchart": {
+        "title": "Debugging, Testing and Error Handling — decision path",
+        "nodes": [
+          {
+            "id": "start",
+            "x": 360,
+            "y": 35,
+            "type": "terminator",
+            "label": "Start"
+          },
+          {
+            "id": "input",
+            "x": 360,
+            "y": 122,
+            "type": "io",
+            "label": "Run a test"
+          },
+          {
+            "id": "decision",
+            "x": 360,
+            "y": 231,
+            "type": "decision",
+            "label": "Actual = expected?"
+          },
+          {
+            "id": "yes",
+            "x": 150,
+            "y": 334,
+            "type": "process",
+            "label": "Mark test PASS"
+          },
+          {
+            "id": "no",
+            "x": 570,
+            "y": 334,
+            "type": "process",
+            "label": "Inspect, fix, retest"
+          },
+          {
+            "id": "end",
+            "x": 360,
+            "y": 440,
+            "type": "terminator",
+            "label": "Record finding"
+          }
+        ],
+        "edges": [
+          {
+            "source": "start",
+            "target": "input",
+            "label": ""
+          },
+          {
+            "source": "input",
+            "target": "decision",
+            "label": ""
+          },
+          {
+            "source": "decision",
+            "target": "yes",
+            "label": "YES"
+          },
+          {
+            "source": "decision",
+            "target": "no",
+            "label": "NO"
+          },
+          {
+            "source": "yes",
+            "target": "end",
+            "label": ""
+          },
+          {
+            "source": "no",
+            "target": "decision",
+            "label": "REPEAT",
+            "route": "loop"
+          }
+        ],
+        "text_alternative": "Start; Run a test; decide: Actual = expected?; if YES: Mark test PASS; if NO: Inspect, fix, retest; both paths finish at: Record finding. The repetition branch returns to the decision until its stopping condition is reached."
+      },
+      "exercises": [
+        {
+          "id": "logic-11-exercise-01",
+          "difficulty": "beginner",
+          "title": "Test matrix",
+          "task": "Create 5 tests for age classification with accepted range 0..125.",
+          "hint": "Include invalid and threshold cases.",
+          "reference_solution": "-1 Invalid; 0 Minor; 17 Minor; 18 Adult; 126 Invalid.",
+          "review_criterion": "Each test needs expected output."
+        },
+        {
+          "id": "logic-11-exercise-02",
+          "difficulty": "intermediate",
+          "title": "Find arithmetic bug",
+          "task": "Averages of [2,4,6] are reported as 4/3. Find the likely mistake.",
+          "hint": "Check numerator of formula.",
+          "reference_solution": "Correct average = (2+4+6)/3 = 4; incorrect sum or misplaced parentheses caused 4/3.",
+          "review_criterion": "Compute sum before divide."
+        },
+        {
+          "id": "logic-11-exercise-03",
+          "difficulty": "advanced",
+          "title": "Repair loop bounds",
+          "task": "A loop for i=0..len(items) reads items[len(items)] and fails.",
+          "hint": "Last valid zero-based index is len-1.",
+          "reference_solution": "Use i < len(items) as the continuation condition.",
+          "review_criterion": "Avoid out-of-range access."
+        }
+      ],
+      "knowledge_checks": [
+        {
+          "question": "What does a passing single test prove?",
+          "answer": "Only that the implementation behaved as expected for that tested case."
+        },
+        {
+          "question": "Is returning 0 for every invalid input good error handling?",
+          "answer": "No; it can conceal failures and confuse a real zero with an error."
+        }
+      ],
+      "concepts": [
+        {
+          "id": "logic-11-concept-01",
+          "term": "test case",
+          "name": "test case",
+          "meaning": "Specified input, expected output and the execution result.",
+          "example": "score=50 should produce Pass.",
+          "common_mistake": "One case cannot prove all behavior.",
+          "context": "logic-11"
+        },
+        {
+          "id": "logic-11-concept-02",
+          "term": "assert",
+          "name": "assertion",
+          "meaning": "Checks that a required condition is true during a test.",
+          "example": "ASSERT actual = expected.",
+          "common_mistake": "Assertions are not a replacement for input validation.",
+          "context": "logic-11"
+        },
+        {
+          "id": "logic-11-concept-03",
+          "term": "breakpoint",
+          "name": "debugging breakpoint",
+          "meaning": "Pauses execution so state can be inspected.",
+          "example": "Pause before an IF condition.",
+          "common_mistake": "Pausing does not fix a bug.",
+          "context": "logic-11"
+        },
+        {
+          "id": "logic-11-concept-04",
+          "term": "exception",
+          "name": "runtime exception",
+          "meaning": "Signal that a runtime operation failed or could not complete normally.",
+          "example": "Invalid index access can raise an exception.",
+          "common_mistake": "Not every wrong result raises one.",
+          "context": "logic-11"
+        },
+        {
+          "id": "logic-11-concept-05",
+          "term": ">=",
+          "name": "inclusive bound",
+          "meaning": "Compares with the threshold including equality.",
+          "example": "18>=18 is true.",
+          "common_mistake": "Using > changes the edge case.",
+          "context": "logic-11"
+        },
+        {
+          "id": "logic-11-concept-06",
+          "term": "expected",
+          "name": "expected output",
+          "meaning": "Result required by the specification.",
+          "example": "Expected=15 for summing 1..5.",
+          "common_mistake": "Do not rewrite expectation merely to make a test pass.",
+          "context": "logic-11"
+        }
+      ],
+      "completion_rule": "Studied acknowledgement only. Passing tests and mastery are reserved for approved Milestone 3.3."
+    },
+    {
+      "id": "logic-12",
+      "sequence": 12,
+      "title": "Integrated Problem-Solving Workshop",
+      "focus": "Use the complete logic toolkit on a realistic, tested design.",
+      "level": "core",
+      "estimated_minutes": 60,
+      "version": 1,
+      "status": "available",
+      "objectives": [
+        "Translate a case study into clear requirements",
+        "Choose data structures and reusable helper algorithms",
+        "Create a complete flowchart and trace table",
+        "Test normal, invalid and boundary cases and document results"
+      ],
+      "sections": [
+        {
+          "heading": "Case study: student grade processing",
+          "body": "A school has multiple student marks. We must validate each mark, compute the average of valid marks and classify individual results. Requirements should specify valid scores (0 through 100), the handling of empty input, the passing threshold (50) and whether invalid values are excluded or stop processing. In this workshop we choose to reject invalid values and exclude them from summary statistics, while reporting how many were rejected."
+        },
+        {
+          "heading": "Design before implementation",
+          "body": "Break the task into steps: receive marks, initialize counters and total, validate each mark, accumulate valid values, classify pass/fail, calculate an average if count>0, and display the report. Use a collection for the marks, a counter for valid entries, an accumulator for total and helper operations for classification. Design a flowchart with a decision for validity and for empty valid input."
+        },
+        {
+          "heading": "Walk through and verify",
+          "body": "For marks [40, 80, 110, 60], score 110 is invalid. Valid marks are 40,80,60: count=3, sum=180, average=60; pass count=2. Trace each item with its branch and variable updates. Test [] (no average), [0], [100], [50] and [-1] as separate cases. Never divide by zero when there are no valid entries."
+        },
+        {
+          "heading": "Review and document the result",
+          "body": "A good capstone submission includes a problem statement, assumptions, flowchart, pseudocode, input/output examples, trace table, test matrix, edge cases and design limitations. Explain why the data structure and algorithm were chosen, how invalid records are treated, and what could change in a real production environment. Documented reasoning is as important as a correct final number."
+        }
+      ],
+      "examples": [
+        {
+          "id": "logic-12-example-01",
+          "title": "Average valid marks",
+          "input": "marks=[40,80,110,60]",
+          "pseudocode": "SET sum <- 0; SET count <- 0\nFOR EACH mark IN marks DO\n    IF 0 <= mark AND mark <= 100 THEN\n        SET sum <- sum + mark\n        SET count <- count + 1\n    END IF\nEND FOR\nIF count = 0 THEN OUTPUT \"No valid marks\"\nELSE OUTPUT sum / count\nEND IF",
+          "expected_output": "60",
+          "walkthrough": [
+            "40,80 and 60 satisfy the valid range; 110 is rejected.",
+            "Total of valid scores = 180.",
+            "There are three valid scores.",
+            "180/3 = 60; the invalid score is excluded."
+          ],
+          "verification": {
+            "function": "average_marks",
+            "arguments": [
+              [
+                40,
+                80,
+                110,
+                60
+              ]
+            ],
+            "expected": "60"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        },
+        {
+          "id": "logic-12-example-02",
+          "title": "Count passing valid marks",
+          "input": "marks=[40,80,110,60]",
+          "pseudocode": "SET passed <- 0\nFOR EACH mark IN marks DO\n    IF 0 <= mark AND mark <= 100 AND mark >= 50 THEN\n        SET passed <- passed + 1\n    END IF\nEND FOR\nOUTPUT passed",
+          "expected_output": "2",
+          "walkthrough": [
+            "40 is valid but below 50.",
+            "80 is valid and passing.",
+            "110 is invalid even though above 50.",
+            "60 is valid and passing, so the count is 2."
+          ],
+          "verification": {
+            "function": "pass_count",
+            "arguments": [
+              [
+                40,
+                80,
+                110,
+                60
+              ]
+            ],
+            "expected": "2"
+          },
+          "notes": "Pseudocode is language-neutral; the verification uses a separate reviewed Python reference implementation."
+        }
+      ],
+      "flowchart": {
+        "title": "Integrated Problem-Solving Workshop — decision path",
+        "nodes": [
+          {
+            "id": "start",
+            "x": 360,
+            "y": 35,
+            "type": "terminator",
+            "label": "Start"
+          },
+          {
+            "id": "input",
+            "x": 360,
+            "y": 122,
+            "type": "io",
+            "label": "Receive marks"
+          },
+          {
+            "id": "decision",
+            "x": 360,
+            "y": 231,
+            "type": "decision",
+            "label": "Mark in 0..100?"
+          },
+          {
+            "id": "yes",
+            "x": 150,
+            "y": 334,
+            "type": "process",
+            "label": "Include and classify"
+          },
+          {
+            "id": "no",
+            "x": 570,
+            "y": 334,
+            "type": "process",
+            "label": "Reject and count"
+          },
+          {
+            "id": "end",
+            "x": 360,
+            "y": 440,
+            "type": "terminator",
+            "label": "Report valid summary"
+          }
+        ],
+        "edges": [
+          {
+            "source": "start",
+            "target": "input",
+            "label": ""
+          },
+          {
+            "source": "input",
+            "target": "decision",
+            "label": ""
+          },
+          {
+            "source": "decision",
+            "target": "yes",
+            "label": "YES"
+          },
+          {
+            "source": "decision",
+            "target": "no",
+            "label": "NO"
+          },
+          {
+            "source": "yes",
+            "target": "end",
+            "label": ""
+          },
+          {
+            "source": "no",
+            "target": "end",
+            "label": ""
+          }
+        ],
+        "text_alternative": "Start; Receive marks; decide: Mark in 0..100?; if YES: Include and classify; if NO: Reject and count; both paths finish at: Report valid summary."
+      },
+      "exercises": [
+        {
+          "id": "logic-12-exercise-01",
+          "difficulty": "beginner",
+          "title": "Trace report",
+          "task": "For [50,100,-1,0], find valid count, average and passed count.",
+          "hint": "Reject -1 before accumulation.",
+          "reference_solution": "Valid [50,100,0]; count=3; total=150; average=50; passes=2.",
+          "review_criterion": "Use exact boundaries."
+        },
+        {
+          "id": "logic-12-exercise-02",
+          "difficulty": "intermediate",
+          "title": "Empty data design",
+          "task": "Define output when every mark is invalid.",
+          "hint": "Never divide by zero.",
+          "reference_solution": "Report no valid marks and a count of invalid entries; average is unavailable, not 0.",
+          "review_criterion": "A true zero average differs from no average."
+        },
+        {
+          "id": "logic-12-exercise-03",
+          "difficulty": "advanced",
+          "title": "Capstone specification",
+          "task": "Create a full grade-processing algorithm and report with six tests.",
+          "hint": "Submit requirements, flowchart, pseudocode, trace and test table.",
+          "reference_solution": "Reference outline: validate; accumulate; classify; calculate average conditionally; render report. Tests include empty, all invalid, boundary, mixed, all pass and all fail.",
+          "review_criterion": "Explain tradeoffs and limitations."
+        }
+      ],
+      "knowledge_checks": [
+        {
+          "question": "Why exclude 110 from an average of exam marks 0..100?",
+          "answer": "It violates the input requirements and must be rejected or otherwise handled explicitly."
+        },
+        {
+          "question": "Is a calculated average of zero the same as no valid observations?",
+          "answer": "No. Zero can be a valid mean; an empty set has no defined arithmetic mean."
+        }
+      ],
+      "concepts": [
+        {
+          "id": "logic-12-concept-01",
+          "term": "capstone",
+          "name": "capstone project",
+          "meaning": "An integrated task demonstrating several skills together.",
+          "example": "Build a grade-processing report.",
+          "common_mistake": "A capstone needs evidence and tests, not only a screenshot.",
+          "context": "logic-12"
+        },
+        {
+          "id": "logic-12-concept-02",
+          "term": "0 <= mark <= 100",
+          "name": "valid score range",
+          "meaning": "Requires the score to lie between 0 and 100 inclusive.",
+          "example": "A mark of 100 is valid.",
+          "common_mistake": "A value of 110 is invalid.",
+          "context": "logic-12"
+        },
+        {
+          "id": "logic-12-concept-03",
+          "term": "average",
+          "name": "arithmetic mean",
+          "meaning": "Sum of observations divided by the number of observations.",
+          "example": "(40+80+60)/3=60.",
+          "common_mistake": "Do not divide by count zero.",
+          "context": "logic-12"
+        },
+        {
+          "id": "logic-12-concept-04",
+          "term": "valid",
+          "name": "valid observation",
+          "meaning": "An input satisfying the stated constraints.",
+          "example": "A mark of 50 is valid.",
+          "common_mistake": "Valid does not necessarily mean passing.",
+          "context": "logic-12"
+        },
+        {
+          "id": "logic-12-concept-05",
+          "term": "rejected",
+          "name": "rejected input",
+          "meaning": "A supplied value excluded because it violates rules.",
+          "example": "110 is excluded from 0..100 scores.",
+          "common_mistake": "Do not silently include it in calculations.",
+          "context": "logic-12"
+        },
+        {
+          "id": "logic-12-concept-06",
+          "term": "trace table",
+          "name": "trace table",
+          "meaning": "A stepwise record of algorithm state.",
+          "example": "Record count and sum after each mark.",
+          "common_mistake": "A trace is not just the final output.",
+          "context": "logic-12"
+        }
+      ],
+      "completion_rule": "Studied acknowledgement only. Passing tests and mastery are reserved for approved Milestone 3.3."
+    }
+  ],
+  "course_completion": "No course mastery or certificate is awarded in Phase 3.2; assessed mastery is planned for Phase 3.3.",
+  "no_ollama_required": true
+}

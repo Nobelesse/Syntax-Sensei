@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from . import ollama_client
 from .content import LESSONS, LESSON_IDS
 from .database import completed_lesson_ids, initialize, set_completed
-from . import course_engine, course_progress
+from . import course_engine, course_progress, logic_foundation, logic_progress
 
 
 @asynccontextmanager
@@ -189,3 +189,39 @@ def get_reviewed_concept(course_id: str, term: str = Query(min_length=1, max_len
     if not concept:
         raise HTTPException(status_code=404, detail="No reviewed explanation for this term yet")
     return {"concept": concept, "source": "reviewed_offline_preview"}
+
+
+# Phase 3.2 offline Programming Logic Foundation. Separate from the original
+# 12-track preview catalog; chapter "studied" markers are not test passes.
+@app.get("/api/logic")
+def logic_index() -> dict:
+    return {"course": logic_foundation.index(),
+            "studied_ids": course_progress.completed_ids('logic')}
+
+
+@app.get("/api/logic/{chapter_id}")
+def logic_chapter(chapter_id: str) -> dict:
+    chapter = logic_foundation.chapter_by_id(chapter_id)
+    if not chapter:
+        raise HTTPException(status_code=404, detail="Unknown logic chapter")
+    return {"chapter": chapter,
+            "studied": chapter_id in course_progress.completed_ids('logic')}
+
+
+@app.post("/api/logic/{chapter_id}/progress")
+def save_logic_progress(chapter_id: str, data: ProgressUpdate) -> dict:
+    if not logic_foundation.chapter_by_id(chapter_id):
+        raise HTTPException(status_code=404, detail="Unknown logic chapter")
+    logic_progress.mark_studied(chapter_id, data.completed)
+    return {"studied_ids": course_progress.completed_ids('logic'),
+            "course_id": "logic", "status": "studied_only_not_assessed"}
+
+
+@app.get("/api/logic-concept")
+def logic_concept(chapter_id: str, term: str = Query(min_length=1, max_length=80)) -> dict:
+    if not logic_foundation.chapter_by_id(chapter_id):
+        raise HTTPException(status_code=404, detail="Unknown logic chapter")
+    concept = logic_foundation.concept_by_term(chapter_id, term)
+    if not concept:
+        raise HTTPException(status_code=404, detail="No reviewed explanation in this chapter")
+    return {"concept": concept, "source": "reviewed_offline_logic"}

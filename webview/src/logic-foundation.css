@@ -1,0 +1,43 @@
+/* Milestone 3.2 — scoped, accessible offline logic lesson UI; Phase 2 tokens only. */
+.logic-foundation {min-width:0;}
+.logic-layout {margin-top:15px;}
+.logic-chapter-button {width:100%;display:flex;flex-direction:column;gap:7px;text-align:left;padding:11px 7px;border:1px solid transparent;border-bottom-color:var(--ss-line);background:transparent;border-radius:8px;color:var(--ss-ink);line-height:1.45;cursor:pointer;}
+.logic-chapter-button:hover,.logic-chapter-active {background:var(--ss-raised);border-color:var(--ss-cyan);}
+.logic-chapter-button b {font-family:Consolas,monospace;color:var(--ss-accent);margin-right:6px;}
+.logic-chapter-button small {font-size:11px;color:var(--ss-subtle);}
+.logic-lesson {min-width:0;color:var(--ss-ink);}
+.logic-lesson h2 {font-size:clamp(20px,2.5vw,28px);line-height:1.25;margin:12px 0;}
+.logic-lesson h3 {font-size:17px;margin:28px 0 12px;color:var(--ss-ink);}
+.logic-lesson h4 {font-size:14px;color:var(--ss-ink);margin:12px 0 8px;}
+.logic-lesson h5 {font-size:12px;color:var(--ss-ink);margin:14px 0 5px;}
+.logic-lesson p,.logic-lesson li {font-size:13px;line-height:1.85;color:var(--ss-muted);}
+.logic-lesson ul,.logic-lesson ol {padding-left:22px;}
+.logic-lesson li {margin:6px 0;}
+.logic-focus {font-size:14px!important;color:var(--ss-accent)!important;font-weight:650;}
+.logic-section {border-bottom:1px solid var(--ss-line-soft);padding:0 0 13px;margin-bottom:13px;}
+.logic-example,.logic-exercise,.logic-knowledge {padding:16px;border:1px solid var(--ss-line);border-radius:12px;background:var(--ss-raised);margin:14px 0;min-width:0;}
+.logic-example pre {padding:15px;background:var(--ss-code);border:1px solid var(--ss-line);color:#e3f2ff;border-radius:8px;white-space:pre;overflow:auto;max-width:100%;font:12px/1.7 Consolas,'Courier New',monospace;}
+.logic-example .academy-output {margin:12px 0;}
+.logic-assistive {font-size:11px!important;line-height:1.7!important;color:var(--ss-subtle)!important;}
+.logic-flow-figure {overflow-x:auto;margin:10px 0 20px;padding:12px 8px;border:1px solid var(--ss-line);border-radius:12px;background:var(--ss-raised);}
+.logic-flow-figure figcaption {font-weight:750;font-size:13px;color:var(--ss-ink);margin:0 8px 8px;}
+.logic-flow-figure svg {display:block;width:100%;min-width:580px;max-height:460px;min-height:190px;}
+.logic-flow-shape {fill:var(--ss-surface);stroke:var(--ss-accent);stroke-width:2;}
+.logic-flow-decision {stroke:var(--ss-violet);}
+.logic-flow-edge {fill:none;stroke:var(--ss-accent);stroke-width:2;}
+.logic-flow-edge-label {fill:var(--ss-ink);font-size:12px;font-weight:800;paint-order:stroke;stroke:var(--ss-raised);stroke-width:4;}
+.logic-flow-text {fill:var(--ss-ink);font-size:12px;font-weight:650;pointer-events:none;}
+.logic-flow-figure .logic-assistive {padding:0 10px;}
+.logic-concept-buttons {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
+.logic-concept-buttons button {border:1px solid var(--ss-line);border-radius:8px;padding:8px 12px;background:var(--ss-raised);color:var(--ss-ink);cursor:pointer;font:700 13px Consolas,'Courier New',monospace;}
+.logic-concept-buttons button:hover {border-color:var(--ss-cyan);}
+.logic-notice {border:1px solid var(--ss-line);border-radius:8px;padding:11px;margin:9px 0;color:var(--ss-muted);font-size:12px;}
+.logic-exercise-title {display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+.logic-exercise-title span {color:var(--ss-accent);font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:850;}
+.logic-actions {display:flex;gap:8px;flex-wrap:wrap;}
+.logic-actions button,.logic-knowledge button {padding:8px 12px;border:1px solid var(--ss-line);background:var(--ss-surface);color:var(--ss-ink);border-radius:8px;cursor:pointer;font-size:12px;}
+.logic-revealed {border-left:3px solid var(--ss-cyan);padding:9px 13px;margin-top:12px;background:var(--ss-surface);border-radius:5px;font-size:12px;color:var(--ss-ink);white-space:pre-wrap;overflow-wrap:anywhere;}
+.logic-finish {background:var(--ss-raised);border:1px solid var(--ss-line);padding:15px;border-radius:12px;margin-top:22px;}
+.logic-foundation button:focus-visible {outline:2px solid var(--ss-cyan);outline-offset:2px;}
+@media(max-width:540px){.logic-example,.logic-exercise{padding:11px;}.logic-flow-figure{padding:6px;}.logic-flow-text{font-size:12px;}}
+@media(prefers-reduced-motion:reduce){.logic-foundation *{scroll-behavior:auto!important;transition:none!important;}}

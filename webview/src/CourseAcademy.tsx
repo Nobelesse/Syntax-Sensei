@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import './course-academy.css';
+import LogicFoundation from './LogicFoundation';
 
 export type AcademyBridge = { postMessage(message: object): void } | undefined;
 export interface CourseSummary {
@@ -38,6 +39,7 @@ export function courseCatalogIsValid(data: { courses?: CourseSummary[] } | undef
 }
 
 export default function CourseAcademy({ bridge }: { bridge: AcademyBridge }) {
+  const [showLogic, setShowLogic] = useState(false);
   const [courses, setCourses] = useState<CourseSummary[]>([]);
   const [selectedCourse, setSelectedCourse] = useState<string | null>(null);
   const [course, setCourse] = useState<CourseDetail | null>(null);
@@ -115,11 +117,13 @@ export default function CourseAcademy({ bridge }: { bridge: AcademyBridge }) {
   const completed=lesson ? completedIds.includes(lesson.id) : false;
   const thisCourse = courses.find(c=>c.id===selectedCourse);
 
+  if (showLogic) return <LogicFoundation bridge={bridge} onBack={()=>setShowLogic(false)}/>;
   return <section className="academy" aria-label="Phase 3 course academy">
     <div className="academy-eyebrow">// PHASE 03 · UNIVERSAL LEARNING ENGINE</div>
     <h1>Explore your <span>learning universe.</span></h1>
     <p className="academy-lead">Twelve approved learning tracks. Browse every chapter outline and try one verified introductory preview in each track. The complete courses, quizzes and projects arrive in later approved milestones.</p>
-    <div className="academy-notice" role="note"><strong>Milestone 3.1 preview</strong> · 220 chapter outlines · 12 sample lessons · 36 reviewed symbol/term explanations. The shared logic course is planned for 3.2.</div>
+    <div className="academy-notice" role="note"><strong>Milestone 3.1 preview</strong> · 220 chapter outlines · 12 sample lessons · 36 reviewed symbol/term explanations. The shared Programming Logic Foundation is available in Milestone 3.2.</div>
+    {!selectedCourse && <button className="academy-logic-entry" type="button" onClick={()=>setShowLogic(true)}><span className="academy-logic-sigma" aria-hidden="true">Σ</span><span><strong>Programming Logic Foundation</strong><small>12 reviewed chapters · pseudocode · flowcharts · practice · Explain This</small></span><span aria-hidden="true">↗</span></button>}
     {error && <div className="academy-error" role="alert">{error} <button onClick={()=>{setError('');bridge?.postMessage({type:'getCourses'});}}>Retry catalog</button></div>}
     {loading && <div className="academy-loading" role="status">{loading}</div>}
     {!bridge && <p className="academy-error">Open the dashboard from the VS Code extension to access the local course service.</p>}

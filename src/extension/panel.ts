@@ -13,6 +13,7 @@ interface WebviewRequest {
   theme?: string;
   courseId?: string;
   courseLessonId?: string;
+  logicChapterId?: string;
   term?: string;
 }
 
@@ -141,6 +142,25 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
         }
         const data = await this.backend.getReviewedConcept(message.courseId, message.term);
         await webview.postMessage({ type: 'courseConcept', data });
+      } else if (message.type === 'getLogicIndex') {
+        const data = await this.backend.getLogicIndex();
+        await webview.postMessage({ type: 'logicIndex', data });
+      } else if (message.type === 'getLogicChapter') {
+        if (typeof message.logicChapterId !== 'string') throw new Error('Missing logic chapter ID.');
+        const data = await this.backend.getLogicChapter(message.logicChapterId);
+        await webview.postMessage({ type: 'logicChapter', data });
+      } else if (message.type === 'setLogicProgress') {
+        if (typeof message.logicChapterId !== 'string' || typeof message.completed !== 'boolean') {
+          throw new Error('Invalid logic studied-marker request.');
+        }
+        const data = await this.backend.setLogicProgress(message.logicChapterId, message.completed);
+        await webview.postMessage({ type: 'logicProgress', data });
+      } else if (message.type === 'getLogicConcept') {
+        if (typeof message.logicChapterId !== 'string' || typeof message.term !== 'string') {
+          throw new Error('Invalid logic concept request.');
+        }
+        const data = await this.backend.getLogicConcept(message.logicChapterId, message.term);
+        await webview.postMessage({ type: 'logicConcept', data });
       } else if (message.type === 'aiStatus') {
         const data = await this.backend.ollamaStatus();
         await webview.postMessage({ type: 'aiStatus', data });
@@ -201,7 +221,7 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
       }
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
-      const type = ['getCourses', 'getCourse', 'getCourseLesson', 'setCourseLessonProgress', 'getReviewedConcept'].includes(message.type ?? '')
+      const type = ['getLogicIndex','getLogicChapter','setLogicProgress','getLogicConcept'].includes(message.type ?? '') ? 'logicError' : ['getCourses', 'getCourse', 'getCourseLesson', 'setCourseLessonProgress', 'getReviewedConcept'].includes(message.type ?? '')
         ? 'courseError' : ['aiChat', 'aiChatStream', 'aiStatus', 'aiWarmup'].includes(message.type ?? '')
         ? (message.type === 'aiWarmup' ? 'aiWarmupError' : 'aiError') : 'error';
       await webview.postMessage({ type, message: reason, requestId, operation: message.type });
