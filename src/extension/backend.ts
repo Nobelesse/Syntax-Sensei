@@ -234,6 +234,40 @@ export class BackendManager implements vscode.Disposable {
     return this.requestRaw(`/api/logic-concept?chapter_id=${encodeURIComponent(chapterId)}&term=${encodeURIComponent(term)}`, 'GET');
   }
 
+  // Phase 3.3 assessments: all grading stays in the trusted Python backend.
+  async getAssessments(): Promise<unknown> {
+    await this.ensureRunning();
+    return this.requestRaw('/api/assessments', 'GET');
+  }
+
+  async getAssessmentOverview(): Promise<unknown> {
+    await this.ensureRunning();
+    return this.requestRaw('/api/assessments/overview', 'GET');
+  }
+
+  async getAssessmentHistory(): Promise<unknown> {
+    await this.ensureRunning();
+    return this.requestRaw('/api/assessments/history', 'GET');
+  }
+
+  async createAssessmentAttempt(assessmentId: string): Promise<unknown> {
+    await this.ensureRunning();
+    if (!/^[a-z0-9-]{1,65}$/.test(assessmentId)) throw new Error('Invalid assessment ID.');
+    return this.requestRaw(`/api/assessments/${assessmentId}/attempts`, 'POST');
+  }
+
+  async getAssessmentAttempt(attemptId: string): Promise<unknown> {
+    await this.ensureRunning();
+    if (!/^[0-9a-f]{32}$/.test(attemptId)) throw new Error('Invalid attempt ID.');
+    return this.requestRaw(`/api/attempts/${attemptId}`, 'GET');
+  }
+
+  async submitAssessmentAttempt(attemptId: string, answers: object): Promise<unknown> {
+    await this.ensureRunning();
+    if (!/^[0-9a-f]{32}$/.test(attemptId)) throw new Error('Invalid attempt ID.');
+    return this.requestRaw(`/api/attempts/${attemptId}/submit`, 'POST', { answers });
+  }
+
   async ollamaStatus(): Promise<unknown> {
     await this.ensureRunning();
     return this.requestRaw('/api/ai/status', 'GET', undefined, 7000);

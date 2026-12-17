@@ -15,6 +15,9 @@ interface WebviewRequest {
   courseLessonId?: string;
   logicChapterId?: string;
   term?: string;
+  assessmentId?: string;
+  attemptId?: string;
+  answers?: unknown;
 }
 
 interface EditorSelection {
@@ -161,6 +164,30 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
         }
         const data = await this.backend.getLogicConcept(message.logicChapterId, message.term);
         await webview.postMessage({ type: 'logicConcept', data });
+      } else if (message.type === 'getAssessments') {
+        const data = await this.backend.getAssessments();
+        await webview.postMessage({ type: 'assessmentCatalog', data });
+      } else if (message.type === 'getAssessmentOverview') {
+        const data = await this.backend.getAssessmentOverview();
+        await webview.postMessage({ type: 'assessmentOverview', data });
+      } else if (message.type === 'getAssessmentHistory') {
+        const data = await this.backend.getAssessmentHistory();
+        await webview.postMessage({ type: 'assessmentHistory', data });
+      } else if (message.type === 'startAssessment') {
+        if (typeof message.assessmentId !== 'string') throw new Error('Missing assessment ID.');
+        const data = await this.backend.createAssessmentAttempt(message.assessmentId);
+        await webview.postMessage({ type: 'assessmentStarted', data });
+      } else if (message.type === 'getAssessmentAttempt') {
+        if (typeof message.attemptId !== 'string') throw new Error('Missing attempt ID.');
+        const data = await this.backend.getAssessmentAttempt(message.attemptId);
+        await webview.postMessage({ type: 'assessmentLoaded', data });
+      } else if (message.type === 'submitAssessment') {
+        if (typeof message.attemptId !== 'string' || !message.answers ||
+            typeof message.answers !== 'object' || Array.isArray(message.answers)) {
+          throw new Error('Malformed assessment submission.');
+        }
+        const data = await this.backend.submitAssessmentAttempt(message.attemptId, message.answers);
+        await webview.postMessage({ type: 'assessmentResult', data });
       } else if (message.type === 'aiStatus') {
         const data = await this.backend.ollamaStatus();
         await webview.postMessage({ type: 'aiStatus', data });
@@ -221,7 +248,7 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
       }
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
-      const type = ['getLogicIndex','getLogicChapter','setLogicProgress','getLogicConcept'].includes(message.type ?? '') ? 'logicError' : ['getCourses', 'getCourse', 'getCourseLesson', 'setCourseLessonProgress', 'getReviewedConcept'].includes(message.type ?? '')
+      const type = ['getAssessments','getAssessmentOverview','getAssessmentHistory','startAssessment','submitAssessment','getAssessmentAttempt'].includes(message.type ?? '') ? 'assessmentError' : ['getLogicIndex','getLogicChapter','setLogicProgress','getLogicConcept'].includes(message.type ?? '') ? 'logicError' : ['getCourses', 'getCourse', 'getCourseLesson', 'setCourseLessonProgress', 'getReviewedConcept'].includes(message.type ?? '')
         ? 'courseError' : ['aiChat', 'aiChatStream', 'aiStatus', 'aiWarmup'].includes(message.type ?? '')
         ? (message.type === 'aiWarmup' ? 'aiWarmupError' : 'aiError') : 'error';
       await webview.postMessage({ type, message: reason, requestId, operation: message.type });

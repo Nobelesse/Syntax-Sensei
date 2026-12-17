@@ -11,13 +11,14 @@ from pydantic import BaseModel, Field
 from . import ollama_client
 from .content import LESSONS, LESSON_IDS
 from .database import completed_lesson_ids, initialize, set_completed
-from . import course_engine, course_progress, logic_foundation, logic_progress
+from . import course_engine, course_progress, logic_foundation, logic_progress, assessment_bank, assessment_storage
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     initialize()
     course_progress.ensure_schema()
+    assessment_storage.ensure_schema()
     yield
 
 
@@ -74,7 +75,7 @@ def bootstrap() -> dict:
             "guided_hints": "available_local_ai_preview",
             "full_courses": "chapter_outlines_phase_3_1_full_courses_planned",
             "course_catalog": "available_phase_3_1_preview",
-            "quizzes": "planned_phase_3_3",
+            "quizzes": "available_offline_phase_3_3",
         },
     }
 
@@ -225,3 +226,65 @@ def logic_concept(chapter_id: str, term: str = Query(min_length=1, max_length=80
     if not concept:
         raise HTTPException(status_code=404, detail="No reviewed explanation in this chapter")
     return {"concept": concept, "source": "reviewed_offline_logic"}
+
+
+# Phase 3.3 — offline, immutable-snapshot assessments and deterministic scoring.
+# Previously published preview endpoints remain intact for compatibility.
+class AssessmentSubmission(BaseModel):
+    answers: dict[str, str | list[str]] = Field(default_factory=dict, max_length=50)
+
+
+@app.get("/api/assessments")
+def assessment_catalog() -> dict:
+    return {"assessments": assessment_bank.available_assessments(),
+            "release": "phase3.3", "offline": True,
+            "scope_note": "Logic Foundation tests and twelve introductory preview quizzes only; full track finals await course publication.",
+            "passing_percent": assessment_bank.PASS_PERCENT}
+
+
+@app.get("/api/assessments/overview")
+def assessment_overview() -> dict:
+    return assessment_storage.overview()
+
+
+@app.get("/api/assessments/history")
+def assessment_history(assessment_id: str | None = Query(default=None, max_length=65)) -> dict:
+    if assessment_id and not assessment_bank.for_id(assessment_id):
+        raise HTTPException(status_code=404, detail="Unknown assessment")
+    return {"attempts": assessment_storage.history(assessment_id)}
+
+
+@app.get("/api/assessments/{assessment_id}")
+def assessment_detail(assessment_id: str) -> dict:
+    assessment = assessment_bank.for_id(assessment_id)
+    if assessment is None:
+        raise HTTPException(status_code=404, detail="Assessment not published")
+    return {"assessment": assessment_bank.metadata(assessment)}
+
+
+@app.post("/api/assessments/{assessment_id}/attempts", status_code=201)
+def create_assessment_attempt(assessment_id: str) -> dict:
+    try:
+        return {"attempt": assessment_storage.start_attempt(assessment_id)}
+    except LookupError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+
+
+@app.get("/api/attempts/{attempt_id}")
+def read_assessment_attempt(attempt_id: str) -> dict:
+    try:
+        return {"attempt": assessment_storage.get_attempt(attempt_id)}
+    except LookupError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+
+
+@app.post("/api/attempts/{attempt_id}/submit")
+def submit_assessment_attempt(attempt_id: str, submission: AssessmentSubmission) -> dict:
+    try:
+        return {"attempt": assessment_storage.submit_attempt(attempt_id, submission.answers)}
+    except LookupError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    except RuntimeError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error

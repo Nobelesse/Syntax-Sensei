@@ -45,8 +45,6 @@ function NavIcon({ name }: {name: Page}) {
 const planned = [
   { icon: '{ }', title: 'Advanced Code Analysis', desc: 'Deeper project-wide diagnostics, refactoring and testing tools.', phase: 'Phase 3' },
   { icon: '⌘', title: 'Complete Language Courses', desc: 'Twelve foundation-to-advanced learning tracks — content rollout after 3.1.', phase: 'Phases 3.4–3.15' },
-  { icon: '✓', title: 'Smart Quizzes', desc: 'Topic questions, explanations, scores and review.', phase: 'Milestone 3.3' },
-  { icon: '◈', title: 'Assessments', desc: 'Chapter exams and coding challenges.', phase: 'Milestone 3.3' },
   { icon: '↗', title: 'Advanced Mentoring', desc: 'Personalized revision and code optimization.', phase: 'Phase 9' }
 ];
 

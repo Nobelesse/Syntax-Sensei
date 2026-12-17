@@ -2,6 +2,7 @@ import * as React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import './course-academy.css';
 import LogicFoundation from './LogicFoundation';
+import AssessmentCenter from './AssessmentCenter';
 
 export type AcademyBridge = { postMessage(message: object): void } | undefined;
 export interface CourseSummary {
@@ -44,6 +45,8 @@ export function introductoryLessonLabel(completed: boolean): string {
 
 export default function CourseAcademy({ bridge, onOpenLegacyPython }: { bridge: AcademyBridge; onOpenLegacyPython?: () => void }) {
   const [showLogic, setShowLogic] = useState(false);
+  const [showAssessments,setShowAssessments] = useState(false);
+  const [initialAssessmentId,setInitialAssessmentId] = useState<string|null>(null);
   const [courses, setCourses] = useState<CourseSummary[]>([]);
   const [selectedCourse, setSelectedCourse] = useState<string | null>(null);
   const [course, setCourse] = useState<CourseDetail | null>(null);
@@ -121,12 +124,14 @@ export default function CourseAcademy({ bridge, onOpenLegacyPython }: { bridge: 
   const completed=lesson ? completedIds.includes(lesson.id) : false;
   const thisCourse = courses.find(c=>c.id===selectedCourse);
 
-  if (showLogic) return <LogicFoundation bridge={bridge} onBack={()=>setShowLogic(false)}/>;
+  if (showAssessments) return <AssessmentCenter bridge={bridge} initialAssessmentId={initialAssessmentId} onBack={()=>{setShowAssessments(false);setInitialAssessmentId(null);}}/>;
+  if (showLogic) return <LogicFoundation bridge={bridge} onBack={()=>setShowLogic(false)} onOpenAssessment={id=>{setInitialAssessmentId(id);setShowAssessments(true);}}/>;
   return <section className="academy" aria-label="Phase 3 course academy">
     <div className="academy-eyebrow">// PHASE 03 · UNIVERSAL LEARNING ENGINE</div>
     <h1>Explore your <span>learning universe.</span></h1>
-    <p className="academy-lead">Twelve approved learning tracks. Browse every chapter outline and try one verified introductory preview in each track. The complete courses, quizzes and projects arrive in later approved milestones.</p>
-    <div className="academy-notice" role="note"><strong>Milestone 3.1 preview</strong> · 220 chapter outlines · 12 reviewed introductory lessons · 36 reviewed symbol/term explanations. The shared Programming Logic Foundation is available in Milestone 3.2.</div>
+    <p className="academy-lead">Twelve approved learning tracks. Browse every chapter outline and try one verified introductory preview in each track. Complete courses and capstones arrive in later milestones. Offline introductory quizzes and Programming Logic exams are available now.</p>
+    <div className="academy-notice" role="note"><strong>Milestone 3.1 preview</strong> · 220 chapter outlines · 12 reviewed introductory lessons · 36 reviewed symbol/term explanations. The Programming Logic Foundation is available, with offline quizzes and tests in Milestone 3.3.</div>
+    <button className="academy-logic-entry" type="button" onClick={()=>{setInitialAssessmentId(null);setShowAssessments(true);}}><span className="academy-logic-sigma" aria-hidden="true">✓</span><span><strong>Assessment Center</strong><small>Offline lesson quizzes · 12 logic chapter tests · final exam · saved results and weak topics</small></span><span aria-hidden="true">↗</span></button>
     {!selectedCourse && <button className="academy-logic-entry" type="button" onClick={()=>setShowLogic(true)}><span className="academy-logic-sigma" aria-hidden="true">Σ</span><span><strong>Programming Logic Foundation</strong><small>12 reviewed chapters · pseudocode · flowcharts · practice · Explain This</small></span><span aria-hidden="true">↗</span></button>}
     {error && <div className="academy-error" role="alert">{error} <button onClick={()=>{setError('');bridge?.postMessage({type:'getCourses'});}}>Retry catalog</button></div>}
     {loading && <div className="academy-loading" role="status">{loading}</div>}
@@ -168,6 +173,8 @@ export default function CourseAcademy({ bridge, onOpenLegacyPython }: { bridge: 
             {conceptNotice && <p role="status" className="academy-help">{conceptNotice}</p>}
             {currentConcept && <section className="academy-definition" aria-live="polite"><div className="academy-label">REVIEWED OFFLINE GLOSSARY</div><h4>{currentConcept.term} — {currentConcept.name}</h4><p>{currentConcept.meaning}</p><strong>Example</strong><p>{currentConcept.example}</p></section>}
             <h3>Practice prompt</h3><p>{lesson.exercise}</p>
+            <button className="academy-complete" type="button" onClick={()=>{setInitialAssessmentId(`${lesson.course_id}-intro-quiz`);setShowAssessments(true);}}>Take introductory lesson quiz ↗</button>
+            <p className="academy-help">This quiz evaluates only the reviewed introduction, not the entire course or chapter.</p>
             <button className="academy-complete" disabled={Boolean(loading)} onClick={()=>{setLoading('Saving course lesson progress…');bridge?.postMessage({type:'setCourseLessonProgress',courseLessonId:lesson.id,completed:!completed});}}>{completed?'✓ Intro lesson completed — undo':'Mark introductory lesson complete'}</button>
             <p className="academy-help">Completing this introduction records only this introductory lesson. It does not count as completion of the full course or chapter.</p>
           </article>}

@@ -68,8 +68,8 @@ export function Flowchart({flow}:{flow:Flow}) {
   </figure>;
 }
 
-function ReviewedChapter({chapter,studied,loading,bridge,onStudy,onExplain,onSelect,selectedText,concept,conceptNotice}:{
-  chapter:LogicChapter;studied:boolean;loading:boolean;bridge:AcademyBridge;onStudy:()=>void;onExplain:(term:string)=>void;
+function ReviewedChapter({chapter,studied,loading,bridge,onStudy,onAssess,onExplain,onSelect,selectedText,concept,conceptNotice}:{
+  chapter:LogicChapter;studied:boolean;loading:boolean;bridge:AcademyBridge;onStudy:()=>void;onAssess:(assessmentId:string)=>void;onExplain:(term:string)=>void;
   onSelect:(selected:string)=>void;selectedText:string;concept:LogicConcept|null;conceptNotice:string;
 }) {
   const [reveal,setReveal]=useState<string[]>([]);
@@ -105,11 +105,14 @@ function ReviewedChapter({chapter,studied,loading,bridge,onStudy,onExplain,onSel
       </div>)}
     </section>
     <section><h3>Check your understanding</h3>{chapter.knowledge_checks.map((q,i)=><div key={i} className="logic-knowledge"><p><b>Q{i+1}.</b> {q.question}</p><button type="button" onClick={()=>toggle(`answer-${i}`)} aria-expanded={reveal.includes(`answer-${i}`)}>{reveal.includes(`answer-${i}`)?'Hide explanation':'Show explanation'}</button>{reveal.includes(`answer-${i}`)&&<p className="logic-revealed">{q.answer}</p>}</div>)}</section>
-    <section className="logic-finish"><h3>Chapter review</h3><p>{chapter.completion_rule}</p><button disabled={loading||!bridge} className="academy-complete" onClick={onStudy}>{studied?'✓ Studied — undo marker':'Mark chapter studied'}</button></section>
+    <section className="logic-finish"><h3>Offline assessment · Phase 3.3</h3>
+      <p>Take a 5-question knowledge check or a 15-question chapter test. You can retake either test; chapter mastery requires a passing test and the chapter marked studied.</p>
+      <div className="logic-actions"><button type="button" onClick={()=>onAssess(`${chapter.id}-quiz`)}>Take lesson quiz ↗</button><button type="button" onClick={()=>onAssess(`${chapter.id}-test`)}>Take chapter test ↗</button></div>
+      <h3>Chapter review</h3><p>{chapter.completion_rule}</p><button disabled={loading||!bridge} className="academy-complete" onClick={onStudy}>{studied?'✓ Studied — undo marker':'Mark chapter studied'}</button></section>
   </article>;
 }
 
-export default function LogicFoundation({bridge,onBack}:{bridge:AcademyBridge;onBack:()=>void}) {
+export default function LogicFoundation({bridge,onBack,onOpenAssessment}:{bridge:AcademyBridge;onBack:()=>void;onOpenAssessment:(assessmentId:string)=>void}) {
   const [index,setIndex]=useState<LogicIndex|null>(null);
   const [chapterId,setChapterId]=useState<string|null>(null);
   const [chapter,setChapter]=useState<LogicChapter|null>(null);
@@ -157,10 +160,11 @@ export default function LogicFoundation({bridge,onBack}:{bridge:AcademyBridge;on
   }
   return <section className="academy logic-foundation" aria-label="Programming Logic Foundation">
     <button className="academy-back" type="button" onClick={onBack}>← Course Academy</button>
-    <div className="academy-eyebrow">// PHASE 03 · MILESTONE 3.2</div>
+    <div className="academy-eyebrow">// PHASE 03 · MILESTONE 3.3</div>
     <h1>Programming <span>Logic Foundation.</span></h1>
     <p className="academy-lead">A complete offline-first foundation across 12 reviewed chapters: detailed explanations, 24 verified pseudocode examples, 12 accessible flowcharts, 36 guided exercises and 72 context-specific glossary entries.</p>
-    <div className="academy-notice"><strong>Learning status:</strong> Chapters can be marked <em>studied</em>. Formal scoring, chapter tests, final assessment and mastery are reserved for Milestone 3.3. This content requires no Ollama connection.</div>
+    <div className="academy-notice"><strong>Learning status:</strong> Chapters can be marked <em>studied</em>. Chapter tests and final assessments now use reviewed offline content, deterministic scoring and saved attempts. Chapter mastery requires a passing test AND studied marker. No Ollama connection is needed.</div>
+    <div className="logic-actions"><button type="button" onClick={()=>onOpenAssessment('logic-final')}>Take Programming Logic Final Exam ↗</button></div>
     {error&&<div className="academy-error" role="alert">{error}<button type="button" onClick={()=>{setError('');setLoading('Loading…');bridge?.postMessage(chapterId?{type:'getLogicChapter',logicChapterId:chapterId}:{type:'getLogicIndex'});}}>Retry</button></div>}
     {loading&&<div className="academy-loading" role="status">{loading}</div>}
     {!bridge&&<p className="academy-error">Open this Academy through the VS Code extension.</p>}
@@ -170,8 +174,8 @@ export default function LogicFoundation({bridge,onBack}:{bridge:AcademyBridge;on
         <span><b>{String(ch.sequence).padStart(2,'0')}</b> {ch.title}</span><small>{studiedIds.includes(ch.id)?'✓ Studied':'Not yet studied'} · {ch.examples} examples · {ch.exercises} exercises</small>
       </button>)}
     </nav><div className="academy-lesson-panel">
-      {!chapter&&<div className="academy-lesson-placeholder"><h3>Choose a chapter to begin</h3><p>Start with Chapter 1 if you're new to programming. Chapters are independent enough to revisit individual topics. Progress is recorded locally; course mastery is not yet assessed.</p></div>}
-      {chapter&&<ReviewedChapter key={chapter.id} chapter={chapter} bridge={bridge} studied={studiedIds.includes(chapter.id)} loading={Boolean(loading)} onSelect={setSelectedText} selectedText={selectedText} concept={concept} conceptNotice={conceptNotice} onExplain={explain} onStudy={()=>{setLoading('Saving studied marker…');bridge?.postMessage({type:'setLogicProgress',logicChapterId:chapter.id,completed:!studiedIds.includes(chapter.id)});}}/>}
+      {!chapter&&<div className="academy-lesson-placeholder"><h3>Choose a chapter to begin</h3><p>Start with Chapter 1 if you're new to programming. Chapters are independent enough to revisit individual topics. Progress is recorded locally; course completion still requires a later capstone review.</p></div>}
+      {chapter&&<ReviewedChapter key={chapter.id} chapter={chapter} bridge={bridge} studied={studiedIds.includes(chapter.id)} loading={Boolean(loading)} onSelect={setSelectedText} selectedText={selectedText} concept={concept} conceptNotice={conceptNotice} onExplain={explain} onAssess={onOpenAssessment} onStudy={()=>{setLoading('Saving studied marker…');bridge?.postMessage({type:'setLogicProgress',logicChapterId:chapter.id,completed:!studiedIds.includes(chapter.id)});}}/>}
     </div></div>}
   </section>;
 }
