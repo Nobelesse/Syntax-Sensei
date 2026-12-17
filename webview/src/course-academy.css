@@ -65,3 +65,12 @@
 .academy-logic-entry small{color:var(--ss-muted);font-size:12px;line-height:1.6;}
 .academy-logic-sigma{display:grid;place-items:center;border-radius:10px;width:48px;height:48px;background:var(--ss-surface);color:var(--ss-accent);font:800 30px Georgia,serif;}
 .academy-logic-entry:hover{box-shadow:0 0 0 1px var(--ss-accent);}
+
+/* Phase 3.2 Fix 02: one academy entry; the preserved Python starter lab lives inside Python. */
+.academy-legacy-bridge {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border:1px solid var(--ss-cyan);background:var(--ss-raised);border-radius:13px;padding:15px 18px;margin:0 0 20px;}
+.academy-legacy-bridge>div {flex:1 1 280px;}
+.academy-legacy-bridge strong {font-size:13px;color:var(--ss-ink);}
+.academy-legacy-bridge p {font-size:12px;color:var(--ss-muted);line-height:1.6;margin:6px 0 0;}
+.academy-legacy-bridge button {background:var(--ss-surface);border:1px solid var(--ss-cyan);border-radius:9px;padding:10px 13px;color:var(--ss-ink);font-weight:700;font-size:12px;cursor:pointer;}
+.academy-legacy-bridge button:hover {border-color:var(--ss-accent);}
+@media(max-width:560px){.academy-legacy-bridge button {width:100%;}}

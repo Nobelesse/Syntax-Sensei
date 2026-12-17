@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import CourseAcademy, { TrackIcon, courseCatalogIsValid } from './CourseAcademy';
+import CourseAcademy, { TrackIcon, courseCatalogIsValid, introductoryLessonLabel } from './CourseAcademy';
 
 describe('Phase 3.1 course academy', () => {
   it('validates unique twelve-track catalogs rather than arbitrary responses', () => {
@@ -19,10 +19,14 @@ describe('Phase 3.1 course academy', () => {
       expect(html).not.toContain('http://');
     }
   });
+  it('uses an accurate introduction label rather than a confusing sample-course action', () => {
+    expect(introductoryLessonLabel(false)).toBe('Open introductory lesson ↗');
+    expect(introductoryLessonLabel(true)).toBe('✓ Open introductory lesson ↗');
+  });
   it('shows honest preview scope when rendered outside VS Code', () => {
     const html=renderToStaticMarkup(React.createElement(CourseAcademy, {bridge:undefined}));
     expect(html).toContain('Milestone 3.1 preview');
-    expect(html).toContain('12 sample lessons');
+    expect(html).toContain('12 reviewed introductory lessons');
     expect(html).toContain('later approved milestones');
   });
 });

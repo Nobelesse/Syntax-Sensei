@@ -257,7 +257,7 @@ function App() {
         <div className="theme-picker" role="group" aria-label="Appearance mode">
           {(['dark', 'light', 'system'] as const).map(value => <button key={value} type="button" className={themePreference === value ? 'selected' : ''} aria-pressed={themePreference === value} title={`${value[0].toUpperCase() + value.slice(1)} appearance`} onClick={() => selectTheme(value)}>{value === 'dark' ? '☾' : value === 'light' ? '☀' : '◐'}<span>{value === 'dark' ? 'Dark' : value === 'light' ? 'Light' : 'System'}</span></button>)}
         </div>
-        <span className="phase-chip">PHASE 03.1 · ACADEMY PREVIEW</span>
+        <span className="phase-chip">PHASE 03.2 · LOGIC FOUNDATION</span>
       </div>
     </header>
     <div className="workspace">
@@ -266,8 +266,7 @@ function App() {
         <nav aria-label="Syntax-Sensei navigation">
           <button className={page === 'dashboard' ? 'active' : ''} aria-current={page === 'dashboard' ? 'page' : undefined} onClick={() => setPage('dashboard')}><span className="nav-icon"><NavIcon name="dashboard" /></span> Overview</button>
           <button className={page === 'ai' ? 'active' : ''} aria-current={page === 'ai' ? 'page' : undefined} onClick={() => setPage('ai')}><span className="nav-icon"><NavIcon name="ai" /></span> AI Sensei</button>
-          <button className={page === 'courses' ? 'active' : ''} aria-current={page === 'courses' ? 'page' : undefined} onClick={() => setPage('courses')}><span className="nav-icon"><NavIcon name="courses" /></span> Course Academy</button>
-          <button className={page === 'learn' ? 'active' : ''} aria-current={page === 'learn' ? 'page' : undefined} onClick={() => setPage('learn')}><span className="nav-icon"><NavIcon name="learn" /></span> Learn Python</button>
+          <button className={page === 'courses' || page === 'learn' ? 'active' : ''} aria-current={page === 'courses' || page === 'learn' ? 'page' : undefined} onClick={() => setPage('courses')}><span className="nav-icon"><NavIcon name="courses" /></span> Course Academy</button>
           <button className={page === 'progress' ? 'active' : ''} aria-current={page === 'progress' ? 'page' : undefined} onClick={() => setPage('progress')}><span className="nav-icon"><NavIcon name="progress" /></span> My Progress</button>
           <button className={page === 'roadmap' ? 'active' : ''} aria-current={page === 'roadmap' ? 'page' : undefined} onClick={() => setPage('roadmap')}><span className="nav-icon"><NavIcon name="roadmap" /></span> Roadmap</button>
         </nav>
@@ -284,7 +283,7 @@ function App() {
               <div className="hero-copy"><div className="hero-badge"><span className="signal" /> SYSTEM READY <span className="hero-badge-right">// v0.2.1</span></div>
                 <span className="kicker">MEET YOUR AI COPILOT</span><h2>Turn curiosity<br/><span>into clean code.</span></h2>
                 <p>Ask a question, trace an algorithm, or troubleshoot bugs with an AI tutor running right on your machine.</p>
-                <div className="hero-actions"><button className="primary" onClick={() => setPage('ai')}>Launch AI Sensei <span>↗</span></button><button className="secondary" onClick={() => setPage('learn')}>Explore Python lessons</button></div>
+                <div className="hero-actions"><button className="primary" onClick={() => setPage('ai')}>Launch AI Sensei <span>↗</span></button><button className="secondary" onClick={() => setPage('courses')}>Browse all courses</button></div>
                 <div className="hero-tags"><span>01 // LEARN</span><span>02 // EXPLAIN</span><span>03 // DEBUG</span></div>
               </div>
               <div className="hero-visual" aria-hidden="true"><div className="hero-glow"/><span className="ss-hero-mark ss-logo-art"/><div className="big-code"><div className="code-window-top"><i/><i/><i/><span>mentor.py</span></div><span className="line-no">01</span> <span className="violet">def</span> learn():<br/><span className="line-no">02</span> &nbsp; <span className="green">return</span> <span className="yellow">"level_up()"</span><br/><span className="line-no">03</span> <span className="violet">print</span>(learn())</div></div>
@@ -295,7 +294,7 @@ function App() {
               <div className="stat"><span><b className="stat-symbol">●</b> BACKEND STATUS</span><strong className="online">● Connected</strong><small>FastAPI + SQLite · Local</small></div>
             </div>
             <div className="section-heading"><h2>Build your momentum</h2><span>Choose what to explore next</span></div>
-            <div className="quick-actions"><button onClick={() => setPage('ai')}><span>⌘</span><strong>Ask the mentor</strong><small>Explain, debug or get a hint</small><b>↗</b></button><button onClick={() => setPage('learn')}><span>&lt;/&gt;</span><strong>Open learning lab</strong><small>Practice Python fundamentals</small><b>↗</b></button></div>
+            <div className="quick-actions"><button onClick={() => setPage('ai')}><span>⌘</span><strong>Ask the mentor</strong><small>Explain, debug or get a hint</small><b>↗</b></button><button onClick={() => setPage('courses')}><span>&lt;/&gt;</span><strong>Explore Course Academy</strong><small>12 tracks and the logic foundation</small><b>↗</b></button></div>
             <div className="section-heading"><h2>Learning Academy</h2><span>Milestone 3.1 · twelve-track chapter catalog</span></div>
             <div className="quick-actions"><button onClick={() => setPage('courses')}><span>⌘</span><strong>Browse all 12 tracks</strong><small>Chapter roadmaps and reviewed introduction previews</small><b>↗</b></button></div>
             <div className="section-heading upcoming-heading"><h2>On the roadmap</h2><span>Planned features — not available yet</span></div>
@@ -382,9 +381,9 @@ function App() {
               </div>
             </div>
           </>}
-          {page === 'courses' && <CourseAcademy bridge={vsCode} />}
+          {page === 'courses' && <CourseAcademy bridge={vsCode} onOpenLegacyPython={() => setPage('learn')} />}
           {page === 'learn' && <>
-            <div className="eyebrow">PYTHON LEARNING PREVIEW</div><h1>Small steps. Real progress<span className="dot">.</span></h1>
+            <button className="secondary" type="button" onClick={() => setPage('courses')}>← All courses</button><div className="eyebrow">EARLIER PYTHON FUNDAMENTALS · SAVED PROGRESS</div><h1>Small steps. Real progress<span className="dot">.</span></h1>
             <p className="lead">These three introductory lessons demonstrate the lesson viewer and persistent completion tracking. Full courses and quizzes arrive later.</p>
             <div className="lesson-layout">
               <div className="lesson-picker"><div className="section-label">PREVIEW LESSONS</div>{data.lessons.map((lesson, index) => <button key={lesson.id} className={selected === lesson.id ? 'picked' : ''} onClick={() => setSelected(lesson.id)}><span className="lesson-index">{String(index+1).padStart(2,'0')}</span><span><strong>{lesson.title}</strong><small>{lesson.duration_minutes} min · {lesson.level}</small></span>{progress && isLessonComplete(progress,lesson.id) ? <span className="completed-symbol">✓</span> : null}</button>)}</div>
@@ -394,11 +393,11 @@ function App() {
           {page === 'progress' && <>
             <div className="eyebrow">YOUR LEARNING JOURNEY</div><h1>Progress, saved locally<span className="dot">.</span></h1><p className="lead">Close and reopen VS Code. Your completed lessons should stay checked — that's our SQLite persistence acceptance test.</p>
             <div className="progress-card"><div className="progress-top"><div><span>PYTHON FOUNDATION PREVIEW</span><h2>{percent}% complete</h2></div><strong>{progress?.completed_count ?? 0} / {progress?.total_lessons ?? 0}</strong></div><div className="meter large"><div style={{width: `${percent}%`}}/></div>{data.lessons.map((lesson, index) => <div className="progress-line" key={lesson.id}><span>{String(index+1).padStart(2,'0')}</span><strong>{lesson.title}</strong><b className={progress && isLessonComplete(progress,lesson.id) ? 'done-text' : ''}>{progress && isLessonComplete(progress,lesson.id) ? 'Completed' : 'Not started'}</b></div>)}</div>
-            <button className="secondary" onClick={() => setPage('learn')}>Continue learning →</button>
+            <button className="secondary" onClick={() => setPage('learn')}>Continue saved Python fundamentals →</button>
           </>}
           {page === 'roadmap' && <><div className="eyebrow">OUR DEVELOPMENT JOURNEY</div><h1>Built carefully, phase by phase<span className="dot">.</span></h1><p className="lead">Features are clearly labeled by delivery status so you always know what actually works.</p><div className="roadmap-list"><div className="roadmap-item ready"><span>01</span><div><strong>Extension + API + SQLite</strong><p>Development foundation, learning preview, progress persistence</p></div><b>PHASE 1 · DONE</b></div><div className="roadmap-item ready"><span>02</span><div><strong>Offline Ollama AI Integration</strong><p>Local AI chat, model switching, code explanations, debugging hints</p></div><b>THIS PHASE</b></div>{planned.map((f,i)=><div className="roadmap-item" key={f.title}><span>{String(i+3).padStart(2,'0')}</span><div><strong>{f.title}</strong><p>{f.desc}</p></div><b>PLANNED</b></div>)}</div></>}
         </>}
-        <footer className="footer"><span>SYNTAX-SENSEI / PHASE 3.1 PREVIEW</span><span>Ollama local-only · AI chat not saved to SQLite</span></footer>
+        <footer className="footer"><span>SYNTAX-SENSEI / PHASE 3.2</span><span>Ollama local-only · AI chat not saved to SQLite</span></footer>
       </main>
     </div>
   </div>;

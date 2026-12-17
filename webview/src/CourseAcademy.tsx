@@ -38,7 +38,11 @@ export function courseCatalogIsValid(data: { courses?: CourseSummary[] } | undef
     new Set(data.courses.map(c => c.id)).size === 12;
 }
 
-export default function CourseAcademy({ bridge }: { bridge: AcademyBridge }) {
+export function introductoryLessonLabel(completed: boolean): string {
+  return `${completed ? '✓ ' : ''}Open introductory lesson ↗`;
+}
+
+export default function CourseAcademy({ bridge, onOpenLegacyPython }: { bridge: AcademyBridge; onOpenLegacyPython?: () => void }) {
   const [showLogic, setShowLogic] = useState(false);
   const [courses, setCourses] = useState<CourseSummary[]>([]);
   const [selectedCourse, setSelectedCourse] = useState<string | null>(null);
@@ -102,7 +106,7 @@ export default function CourseAcademy({ bridge }: { bridge: AcademyBridge }) {
   function openLesson(id: string) {
     selectedLessonRef.current=id;
     setLesson(null); setConcepts([]); setCurrentConcept(null); setSelectedText(''); setConceptNotice(''); setError('');
-    setLoading('Loading the reviewed lesson preview…');
+    setLoading('Loading the reviewed introductory lesson…');
     bridge?.postMessage({type:'getCourseLesson',courseLessonId:id});
   }
   function explain(term: string) {
@@ -122,7 +126,7 @@ export default function CourseAcademy({ bridge }: { bridge: AcademyBridge }) {
     <div className="academy-eyebrow">// PHASE 03 · UNIVERSAL LEARNING ENGINE</div>
     <h1>Explore your <span>learning universe.</span></h1>
     <p className="academy-lead">Twelve approved learning tracks. Browse every chapter outline and try one verified introductory preview in each track. The complete courses, quizzes and projects arrive in later approved milestones.</p>
-    <div className="academy-notice" role="note"><strong>Milestone 3.1 preview</strong> · 220 chapter outlines · 12 sample lessons · 36 reviewed symbol/term explanations. The shared Programming Logic Foundation is available in Milestone 3.2.</div>
+    <div className="academy-notice" role="note"><strong>Milestone 3.1 preview</strong> · 220 chapter outlines · 12 reviewed introductory lessons · 36 reviewed symbol/term explanations. The shared Programming Logic Foundation is available in Milestone 3.2.</div>
     {!selectedCourse && <button className="academy-logic-entry" type="button" onClick={()=>setShowLogic(true)}><span className="academy-logic-sigma" aria-hidden="true">Σ</span><span><strong>Programming Logic Foundation</strong><small>12 reviewed chapters · pseudocode · flowcharts · practice · Explain This</small></span><span aria-hidden="true">↗</span></button>}
     {error && <div className="academy-error" role="alert">{error} <button onClick={()=>{setError('');bridge?.postMessage({type:'getCourses'});}}>Retry catalog</button></div>}
     {loading && <div className="academy-loading" role="status">{loading}</div>}
@@ -130,24 +134,28 @@ export default function CourseAcademy({ bridge }: { bridge: AcademyBridge }) {
     {!selectedCourse && <div className="academy-grid" aria-label="Available course previews">
       {courses.map(c=><button key={c.id} className="academy-card" onClick={()=>chooseCourse(c.id)}>
         <TrackIcon id={c.id}/><span className="academy-card-category">{c.category}</span>
-        <strong>{c.name}</strong><span>{c.total_chapters} planned chapters · {c.lesson_count_available} preview lesson</span>
+        <strong>{c.name}</strong><span>{c.total_chapters} planned chapters · {c.lesson_count_available} reviewed introduction</span>
         <span className="academy-card-link">View chapter roadmap ↗</span>
       </button>)}
     </div>}
     {selectedCourse && <>
       <button className="academy-back" onClick={()=>{selectedCourseRef.current=null;selectedLessonRef.current=null;setSelectedCourse(null);setCourse(null);setLesson(null);setError('');}}>← All courses</button>
       <div className="academy-course-head"><TrackIcon id={selectedCourse}/><div><span className="academy-card-category">{thisCourse?.category}</span><h2>{thisCourse?.name} course</h2><p>{thisCourse?.description}</p></div></div>
+      {selectedCourse === 'python' && onOpenLegacyPython && <section className="academy-legacy-bridge" aria-label="Existing Python fundamentals">
+        <div><strong>Your saved Python fundamentals</strong><p>The original three introductory Python lessons remain available, with their existing completion progress. They are separate from this course's new introductory preview.</p></div>
+        <button type="button" onClick={onOpenLegacyPython}>Continue saved lessons ↗</button>
+      </section>}
       {course && <div className="academy-course-layout">
-        <nav className="academy-chapters" aria-label="Chapter navigation"><h3>Chapter roadmap</h3><p>{course.total_chapters} chapters · only chapter 1 contains a lesson preview</p>
+        <nav className="academy-chapters" aria-label="Chapter navigation"><h3>Chapter roadmap</h3><p>{course.total_chapters} planned chapters · chapter 1 has one reviewed introduction</p>
           {course.chapters.map(ch=><div key={ch.id} className="academy-chapter">
             <span className="academy-chapter-title"><b>{String(ch.sequence).padStart(2,'0')}</b> {ch.title}</span>
-            {ch.lesson_ids.length ? ch.lesson_ids.map(id=><button key={id} className="academy-open-lesson" onClick={()=>openLesson(id)} aria-current={lesson?.id===id?'page':undefined}>{completedIds.includes(id)?'✓ ':''}Open sample lesson ↗</button>) : <small>Planned · not yet available</small>}
+            {ch.lesson_ids.length ? ch.lesson_ids.map(id=><button key={id} className="academy-open-lesson" onClick={()=>openLesson(id)} aria-current={lesson?.id===id?'page':undefined}>{introductoryLessonLabel(completedIds.includes(id))}</button>) : <small>Planned · not yet available</small>}
           </div>)}
         </nav>
         <div className="academy-lesson-panel">
-          {!lesson && <div className="academy-lesson-placeholder"><h3>Begin with the introductory lesson</h3><p>Select <strong>Open sample lesson</strong> in chapter 1. The remaining chapters show the approved roadmap and will receive reviewed lessons in future milestones.</p></div>}
+          {!lesson && <div className="academy-lesson-placeholder"><h3>Begin with the introductory lesson</h3><p>Choose <strong>Open introductory lesson</strong> in chapter 1. This is a reviewed starting lesson, not a complete chapter. Full lessons for the remaining chapters will arrive in later approved milestones.</p></div>}
           {lesson && <article onMouseUp={getSelection} className="academy-lesson" aria-label="Course lesson preview">
-            <div className="academy-label">REVIEWED INTRODUCTORY PREVIEW · NOT A COMPLETE CHAPTER</div>
+            <div className="academy-label">REVIEWED INTRODUCTION · FULL CHAPTER NOT YET PUBLISHED</div>
             <h2>{lesson.title}</h2><p className="academy-summary">{lesson.summary}</p>
             <h3>Example {lesson.course_id==='statistics'?'formula':'code'}</h3>
             <pre><code>{lesson.code}</code></pre>
@@ -161,7 +169,7 @@ export default function CourseAcademy({ bridge }: { bridge: AcademyBridge }) {
             {currentConcept && <section className="academy-definition" aria-live="polite"><div className="academy-label">REVIEWED OFFLINE GLOSSARY</div><h4>{currentConcept.term} — {currentConcept.name}</h4><p>{currentConcept.meaning}</p><strong>Example</strong><p>{currentConcept.example}</p></section>}
             <h3>Practice prompt</h3><p>{lesson.exercise}</p>
             <button className="academy-complete" disabled={Boolean(loading)} onClick={()=>{setLoading('Saving course lesson progress…');bridge?.postMessage({type:'setCourseLessonProgress',courseLessonId:lesson.id,completed:!completed});}}>{completed?'✓ Intro lesson completed — undo':'Mark introductory lesson complete'}</button>
-            <p className="academy-help">Completing this preview records only this sample lesson. It does not count as completion of the full course or chapter.</p>
+            <p className="academy-help">Completing this introduction records only this introductory lesson. It does not count as completion of the full course or chapter.</p>
           </article>}
         </div>
       </div>}
