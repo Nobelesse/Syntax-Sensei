@@ -268,6 +268,32 @@ export class BackendManager implements vscode.Disposable {
     return this.requestRaw(`/api/attempts/${attemptId}/submit`, 'POST', { answers });
   }
 
+  // Phase 3.4 Python curriculum. Do not accept arbitrary paths or URL segments.
+  async getPythonIndex(): Promise<unknown> {
+    await this.ensureRunning();
+    return this.requestRaw('/api/python', 'GET');
+  }
+
+  async getPythonChapter(chapterId: string): Promise<unknown> {
+    await this.ensureRunning();
+    if (!/^python-(0[1-9]|1[0-8])$/.test(chapterId)) throw new Error('Invalid Python chapter ID.');
+    return this.requestRaw(`/api/python/${chapterId}`, 'GET');
+  }
+
+  async setPythonProgress(chapterId: string, completed: boolean): Promise<unknown> {
+    await this.ensureRunning();
+    if (!/^python-(0[1-9]|1[0-8])$/.test(chapterId)) throw new Error('Invalid Python chapter ID.');
+    return this.requestRaw(`/api/python/${chapterId}/progress`, 'POST', { completed });
+  }
+
+  async getPythonConcept(chapterId: string, term: string): Promise<unknown> {
+    await this.ensureRunning();
+    if (!/^python-(0[1-9]|1[0-8])$/.test(chapterId) || !term.trim() || term.length > 80) {
+      throw new Error('Invalid Python glossary lookup.');
+    }
+    return this.requestRaw(`/api/python-concept?chapter_id=${encodeURIComponent(chapterId)}&term=${encodeURIComponent(term)}`,'GET');
+  }
+
   async ollamaStatus(): Promise<unknown> {
     await this.ensureRunning();
     return this.requestRaw('/api/ai/status', 'GET', undefined, 7000);

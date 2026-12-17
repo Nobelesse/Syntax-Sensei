@@ -5,7 +5,7 @@ previews have graded items. Planned chapters and capstones remain unavailable.
 No LLM output is used to select correct answers or calculate scores.
 """
 from functools import lru_cache
-from . import course_engine, logic_foundation
+from . import course_engine, logic_foundation, python_assessments
 
 VERSION = 1
 PASS_PERCENT = 70
@@ -150,8 +150,9 @@ def catalog() -> dict[str, dict]:
             'title': f'{cid.upper()} — Introductory Lesson Quiz', 'kind': 'lesson_quiz',
             'version': VERSION, 'passing_percent': PASS_PERCENT, 'status': 'preview_only',
             'questions': _preview_questions(lesson, previews['concepts'][cid])}
-    if len(bank) != 37:
-        raise ValueError('Expected 12 logic quizzes, 12 logic tests, 1 logic final, 12 preview quizzes')
+    bank.update(python_assessments.assessments())
+    if len(bank) != 74:
+        raise ValueError('Expected existing 37 assessments and 37 complete Python assessments')
     for a in bank.values():
         ids = [q['id'] for q in a['questions']]
         if len(ids) != len(set(ids)):

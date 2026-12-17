@@ -164,6 +164,21 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
         }
         const data = await this.backend.getLogicConcept(message.logicChapterId, message.term);
         await webview.postMessage({ type: 'logicConcept', data });
+      } else if (message.type === 'getPythonIndex') {
+        const data = await this.backend.getPythonIndex();
+        await webview.postMessage({type:'pythonIndex',data});
+      } else if (message.type === 'getPythonChapter') {
+        if (typeof message.pythonChapterId!=='string') throw new Error('Invalid Python chapter request.');
+        const data = await this.backend.getPythonChapter(message.pythonChapterId);
+        await webview.postMessage({type:'pythonChapter',data});
+      } else if (message.type === 'setPythonProgress') {
+        if (typeof message.pythonChapterId!=='string'||typeof message.completed!=='boolean') throw new Error('Invalid Python study progress.');
+        const data = await this.backend.setPythonProgress(message.pythonChapterId,message.completed);
+        await webview.postMessage({type:'pythonProgress',data});
+      } else if (message.type === 'getPythonConcept') {
+        if (typeof message.pythonChapterId!=='string'||typeof message.term!=='string') throw new Error('Invalid Python symbol lookup.');
+        const data = await this.backend.getPythonConcept(message.pythonChapterId,message.term);
+        await webview.postMessage({type:'pythonConcept',data});
       } else if (message.type === 'getAssessments') {
         const data = await this.backend.getAssessments();
         await webview.postMessage({ type: 'assessmentCatalog', data });
@@ -248,7 +263,7 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
       }
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
-      const type = ['getAssessments','getAssessmentOverview','getAssessmentHistory','startAssessment','submitAssessment','getAssessmentAttempt'].includes(message.type ?? '') ? 'assessmentError' : ['getLogicIndex','getLogicChapter','setLogicProgress','getLogicConcept'].includes(message.type ?? '') ? 'logicError' : ['getCourses', 'getCourse', 'getCourseLesson', 'setCourseLessonProgress', 'getReviewedConcept'].includes(message.type ?? '')
+      const type = ['getAssessments','getAssessmentOverview','getAssessmentHistory','startAssessment','submitAssessment','getAssessmentAttempt'].includes(message.type ?? '') ? 'assessmentError' : ['getPythonIndex','getPythonChapter','setPythonProgress','getPythonConcept'].includes(message.type ?? '') ? 'pythonError' : ['getLogicIndex','getLogicChapter','setLogicProgress','getLogicConcept'].includes(message.type ?? '') ? 'logicError' : ['getCourses', 'getCourse', 'getCourseLesson', 'setCourseLessonProgress', 'getReviewedConcept'].includes(message.type ?? '')
         ? 'courseError' : ['aiChat', 'aiChatStream', 'aiStatus', 'aiWarmup'].includes(message.type ?? '')
         ? (message.type === 'aiWarmup' ? 'aiWarmupError' : 'aiError') : 'error';
       await webview.postMessage({ type, message: reason, requestId, operation: message.type });

@@ -212,8 +212,15 @@ def overview() -> dict:
     studied = set(course_progress.completed_ids('logic'))
     mastered = [f'logic-{i:02d}' for i in range(1, 13)
                 if f'logic-{i:02d}' in studied and best.get(f'logic-{i:02d}-test', {}).get('passed', False)]
+    python_studied = set(course_progress.completed_ids('python'))
+    python_mastered = [f'python-{i:02d}' for i in range(1, 19)
+                      if f'python-{i:02d}' in python_studied
+                      and best.get(f'python-{i:02d}-test', {}).get('passed', False)]
     final_passed = bool(best.get('logic-final', {}).get('passed'))
     return {'best_scores': best, 'mastered_logic_chapters': mastered,
             'studied_logic_chapters': sorted(studied), 'weak_topics': weak[:30],
             'submitted_attempt_count': len(rows), 'logic_final_passed': final_passed,
+            'mastered_python_chapters': python_mastered, 'studied_python_chapters': sorted(python_studied),
+            'python_final_passed': bool(best.get('python-final', {}).get('passed')),
+            'python_capstone_status': 'review_required_not_automatically_graded',
             'course_completion': 'not_awarded_until_capstone_is_assessed'}

@@ -255,7 +255,7 @@ function App() {
         <div className="theme-picker" role="group" aria-label="Appearance mode">
           {(['dark', 'light', 'system'] as const).map(value => <button key={value} type="button" className={themePreference === value ? 'selected' : ''} aria-pressed={themePreference === value} title={`${value[0].toUpperCase() + value.slice(1)} appearance`} onClick={() => selectTheme(value)}>{value === 'dark' ? '☾' : value === 'light' ? '☀' : '◐'}<span>{value === 'dark' ? 'Dark' : value === 'light' ? 'Light' : 'System'}</span></button>)}
         </div>
-        <span className="phase-chip">PHASE 03.2 · LOGIC FOUNDATION</span>
+        <span className="phase-chip">PHASE 03.4 · COMPLETE PYTHON</span>
       </div>
     </header>
     <div className="workspace">

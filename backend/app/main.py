@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from . import ollama_client
 from .content import LESSONS, LESSON_IDS
 from .database import completed_lesson_ids, initialize, set_completed
-from . import course_engine, course_progress, logic_foundation, logic_progress, assessment_bank, assessment_storage
+from . import course_engine, course_progress, logic_foundation, logic_progress, assessment_bank, assessment_storage, python_curriculum
 
 
 @asynccontextmanager
@@ -73,7 +73,7 @@ def bootstrap() -> dict:
             "code_explanation": "available_local_ai_preview",
             "bug_assistance": "available_local_ai_preview",
             "guided_hints": "available_local_ai_preview",
-            "full_courses": "chapter_outlines_phase_3_1_full_courses_planned",
+            "full_courses": "python_phase_3_4_available_other_tracks_preview",
             "course_catalog": "available_phase_3_1_preview",
             "quizzes": "available_offline_phase_3_3",
         },
@@ -152,7 +152,7 @@ def ai_stream(data: AIChatRequest):
 @app.get("/api/courses")
 def list_courses() -> dict:
     return {"courses": course_engine.courses(), "shared_logic": "planned_phase_3_2",
-            "release": "phase3.1", "curriculum_status": "preview_only"}
+            "release": "phase3.4", "curriculum_status": "python_full_other_tracks_preview"}
 
 
 @app.get("/api/courses/{course_id}")
@@ -237,8 +237,8 @@ class AssessmentSubmission(BaseModel):
 @app.get("/api/assessments")
 def assessment_catalog() -> dict:
     return {"assessments": assessment_bank.available_assessments(),
-            "release": "phase3.3", "offline": True,
-            "scope_note": "Logic Foundation tests and twelve introductory preview quizzes only; full track finals await course publication.",
+            "release": "phase3.4", "offline": True,
+            "scope_note": "Logic Foundation and complete Python tests/finals published. Eleven other tracks remain introductory previews; capstone review is separate.",
             "passing_percent": assessment_bank.PASS_PERCENT}
 
 
@@ -288,3 +288,36 @@ def submit_assessment_attempt(attempt_id: str, submission: AssessmentSubmission)
         raise HTTPException(status_code=422, detail=str(error)) from error
     except RuntimeError as error:
         raise HTTPException(status_code=409, detail=str(error)) from error
+
+
+# Phase 3.4 — full offline Python curriculum; old preview endpoints stay intact.
+@app.get("/api/python")
+def python_course_index() -> dict:
+    return {"course": python_curriculum.index(), "release": "phase3.4"}
+
+
+@app.get("/api/python/{chapter_id}")
+def python_course_chapter(chapter_id: str) -> dict:
+    chapter = python_curriculum.chapter_by_id(chapter_id)
+    if chapter is None:
+        raise HTTPException(status_code=404, detail="Unknown Python chapter")
+    return {"chapter": chapter, "studied": chapter_id in course_progress.completed_ids('python')}
+
+
+@app.post("/api/python/{chapter_id}/progress")
+def python_course_progress(chapter_id: str, data: ProgressUpdate) -> dict:
+    if python_curriculum.chapter_by_id(chapter_id) is None:
+        raise HTTPException(status_code=404, detail="Unknown Python chapter")
+    course_progress.mark_lesson(chapter_id, 'python', data.completed)
+    return {"studied_ids": [x for x in course_progress.completed_ids('python') if python_curriculum.chapter_by_id(x)], "course_id": "python",
+            "status": "studied_only_until_chapter_test_passed"}
+
+
+@app.get("/api/python-concept")
+def python_concept(chapter_id: str, term: str = Query(min_length=1, max_length=80)) -> dict:
+    if python_curriculum.chapter_by_id(chapter_id) is None:
+        raise HTTPException(status_code=404, detail="Unknown Python chapter")
+    concept = python_curriculum.concept_for(chapter_id, term)
+    if concept is None:
+        raise HTTPException(status_code=404, detail="No reviewed explanation for this selection")
+    return {"concept": concept, "source": "reviewed_offline_python_chapter"}

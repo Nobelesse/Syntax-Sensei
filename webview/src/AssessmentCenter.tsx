@@ -28,7 +28,8 @@ interface Attempt {
 }
 interface HistoryItem { attempt_id:string; assessment_id:string; submitted_at:string; earned_points:number; total_points:number; passed:boolean }
 interface Overview { mastered_logic_chapters:string[]; weak_topics:{topic:string;correct:number;attempted:number;accuracy_percent:number}[];
-  submitted_attempt_count:number; logic_final_passed:boolean;course_completion:string }
+  submitted_attempt_count:number; logic_final_passed:boolean;course_completion:string;
+  mastered_python_chapters?:string[];python_final_passed?:boolean;python_capstone_status?:string }
 
 export function answeredCount(questions: AssessmentQuestion[], answers: Record<string,AnswerValue>): number {
   return questions.filter(q => {
@@ -113,8 +114,11 @@ export default function AssessmentCenter({bridge,onBack,initialAssessmentId}:{br
   }
   const logicQuiz=items.filter(a=>a.course_id==='logic'&&a.kind==='lesson_quiz');
   const chapterTests=items.filter(a=>a.course_id==='logic'&&a.kind==='chapter_test');
-  const final=items.filter(a=>a.kind==='course_final');
-  const previews=items.filter(a=>a.course_id!=='logic');
+  const final=items.filter(a=>a.kind==='course_final'&&a.course_id==='logic');
+  const pythonFinal=items.filter(a=>a.kind==='course_final'&&a.course_id==='python');
+  const pythonQuizzes=items.filter(a=>a.course_id==='python'&&a.kind==='lesson_quiz'&&a.status==='reviewed_available');
+  const pythonTests=items.filter(a=>a.course_id==='python'&&a.kind==='chapter_test');
+  const previews=items.filter(a=>a.status==='preview_only');
   const selected=items.find(a=>a.id===attempt?.assessment_id);
   const submitted=attempt?.status==='submitted';
   return <section className="academy assessment-center" aria-label="Assessment Center">
@@ -122,7 +126,7 @@ export default function AssessmentCenter({bridge,onBack,initialAssessmentId}:{br
     <div className="academy-eyebrow">// PHASE 03 · UNIVERSAL ASSESSMENTS · OFFLINE</div>
     <h1>Assessment <span>Center.</span></h1>
     <p className="academy-lead">Test what you know with deterministic grading, detailed explanations, saved results and retakes. No Ollama or internet required.</p>
-    <div className="academy-notice" role="note"><b>Course coverage:</b> Full question banks are available for the 12 Programming Logic chapters and their final examination. The other 12 tracks currently offer <b>introductory preview quizzes only</b>; their full chapter and final exams will arrive with their complete courses. A final exam pass is not a capstone or course-completion certificate.</div>
+    <div className="academy-notice" role="note"><b>Course coverage:</b> Full question banks are available for the 12 Programming Logic chapters and their final examination. Python now offers <b>18 chapter quizzes, 18 chapter tests and a 36-question final</b>. The other eleven tracks offer introductory quizzes only; their full exams will arrive with their complete courses. A final exam pass is not a capstone or course-completion certificate.</div>
     {!bridge&&<p role="alert">Open this from the VS Code extension to connect to the local assessment backend.</p>}
     {error&&<div className="academy-error" role="alert">{error}<button type="button" onClick={()=>setError('')}>Dismiss</button></div>}
     {busy&&<p className="academy-loading" role="status">{busy}</p>}
@@ -169,13 +173,14 @@ export default function AssessmentCenter({bridge,onBack,initialAssessmentId}:{br
     </div> : <>
       <section className="assessment-overview" aria-label="Results overview"><h2>My Assessment Progress</h2>
         <p>{overview?.submitted_attempt_count??0} submitted attempts · {overview?.mastered_logic_chapters?.length??0} of 12 logic chapters mastered · Logic final: {overview?.logic_final_passed?'Passed':'Not passed'}</p>
+        <p>{overview?.mastered_python_chapters?.length??0} of 18 Python chapters mastered · Python final: {overview?.python_final_passed?'Passed':'Not passed'} · Capstone requires review</p>
         <p className="academy-help">Mastery requires both a studied chapter marker and a passing chapter test. A passed final never awards course completion without the capstone.</p>
         {overview?.weak_topics?.length?<details><summary>Topics to revise ({overview.weak_topics.length})</summary><ul>{overview.weak_topics.slice(0,12).map(t=><li key={t.topic}>{t.topic} — {t.accuracy_percent}% ({t.correct}/{t.attempted})</li>)}</ul></details>:<p className="academy-help">No weak topics recorded yet. Take an assessment to begin tracking them.</p>}
         {history.length>0&&<details><summary>Previous attempts ({history.length} most recent)</summary><ul>{history.slice(0,30).map(h=><li key={h.attempt_id}>{h.assessment_id} — {h.earned_points}/{h.total_points} — {h.passed?'Passed':'Needs revision'} · {new Date(h.submitted_at).toLocaleString()} <button type="button" disabled={Boolean(busy)} onClick={()=>reviewSaved(h.attempt_id)}>Review explanations</button></li>)}</ul></details>}
       </section>
-      {([["Logic lesson quizzes",logicQuiz],["Logic chapter tests",chapterTests],["Programming Logic final",final],["Other courses · introductory quizzes",previews]] as [string,AssessmentMeta[]][]).map(([heading,group])=><details className="assessment-group" key={heading} open={heading==='Logic lesson quizzes'}>
+      {([["Logic lesson quizzes",logicQuiz],["Logic chapter tests",chapterTests],["Programming Logic final",final],["Python · lesson quizzes",pythonQuizzes],["Python · chapter tests",pythonTests],["Python · final examination",pythonFinal],["12-track introductory previews",previews]] as [string,AssessmentMeta[]][]).map(([heading,group])=><details className="assessment-group" key={heading} open={heading==='Logic lesson quizzes'}>
         <summary>{heading} ({group.length})</summary>
-        <div className="assessment-list">{group.map(a=><div className="assessment-list-entry" key={a.id}><div><strong>{a.title}</strong><small>{a.question_count} questions · pass {a.passing_percent}% · {a.status==='preview_only'?'Introduction only':'Reviewed logic material'}</small></div><button type="button" disabled={Boolean(busy)} onClick={()=>start(a.id)}>Start / Retake</button></div>)}</div>
+        <div className="assessment-list">{group.map(a=><div className="assessment-list-entry" key={a.id}><div><strong>{a.title}</strong><small>{a.question_count} questions · pass {a.passing_percent}% · {a.status==='preview_only'?'Introduction only':'Reviewed course material'}</small></div><button type="button" disabled={Boolean(busy)} onClick={()=>start(a.id)}>Start / Retake</button></div>)}</div>
       </details>)}
     </>}
   </section>;

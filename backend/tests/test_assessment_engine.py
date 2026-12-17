@@ -33,10 +33,10 @@ def test_inventory_all_12_tracks_with_scoped_assessments(client):
     d=client.get('/api/assessments').json()
     assessments=d['assessments']
     assert d['offline'] is True
-    assert len(assessments)==37
-    assert sum(a['kind']=='lesson_quiz' for a in assessments)==24
-    assert sum(a['kind']=='chapter_test' for a in assessments)==12
-    assert sum(a['kind']=='course_final' for a in assessments)==1
+    assert len(assessments)==74
+    assert sum(a['kind']=='lesson_quiz' for a in assessments)==42
+    assert sum(a['kind']=='chapter_test' for a in assessments)==30
+    assert sum(a['kind']=='course_final' for a in assessments)==2
     assert {a['course_id'] for a in assessments}=={'logic','python','java','c','cpp','r','javascript','html','css','sql','excel','powerbi','statistics'}
     assert all(a['passing_percent']==70 for a in assessments)
     assert all(a['question_count']==(15 if a['kind']=='chapter_test' else 36 if a['kind']=='course_final' else 5) for a in assessments)
@@ -44,9 +44,9 @@ def test_inventory_all_12_tracks_with_scoped_assessments(client):
 
 
 def test_unpublished_chapters_and_course_finals_rejected(client):
-    assert client.get('/api/assessments/python-final').status_code==404
-    assert client.post('/api/assessments/python-final/attempts').status_code==404
-    assert client.post('/api/assessments/python-02-test/attempts').status_code==404
+    assert client.get('/api/assessments/java-final').status_code==404
+    assert client.post('/api/assessments/java-final/attempts').status_code==404
+    assert client.post('/api/assessments/java-02-test/attempts').status_code==404
 
 
 def test_no_solution_leak_before_submit(client):

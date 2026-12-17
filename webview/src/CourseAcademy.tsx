@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import './course-academy.css';
 import LogicFoundation from './LogicFoundation';
 import AssessmentCenter from './AssessmentCenter';
+import PythonCourse from './PythonCourse';
 
 export type AcademyBridge = { postMessage(message: object): void } | undefined;
 export interface CourseSummary {
@@ -45,6 +46,8 @@ export function introductoryLessonLabel(completed: boolean): string {
 
 export default function CourseAcademy({ bridge, onOpenLegacyPython }: { bridge: AcademyBridge; onOpenLegacyPython?: () => void }) {
   const [showLogic, setShowLogic] = useState(false);
+  const [showPython, setShowPython] = useState(false);
+  const [pythonChapterId,setPythonChapterId]=useState('python-01');
   const [showAssessments,setShowAssessments] = useState(false);
   const [initialAssessmentId,setInitialAssessmentId] = useState<string|null>(null);
   const [courses, setCourses] = useState<CourseSummary[]>([]);
@@ -101,6 +104,7 @@ export default function CourseAcademy({ bridge, onOpenLegacyPython }: { bridge: 
   }, [bridge]);
 
   function chooseCourse(id: string) {
+    if(id==='python'){setShowPython(true);return;}
     selectedCourseRef.current=id; selectedLessonRef.current=null;
     setSelectedCourse(id); setCourse(null); setLesson(null); setConcepts([]); setCurrentConcept(null);
     setSelectedText(''); setError(''); setConceptNotice(''); setLoading('Loading chapter outline…');
@@ -125,12 +129,13 @@ export default function CourseAcademy({ bridge, onOpenLegacyPython }: { bridge: 
   const thisCourse = courses.find(c=>c.id===selectedCourse);
 
   if (showAssessments) return <AssessmentCenter bridge={bridge} initialAssessmentId={initialAssessmentId} onBack={()=>{setShowAssessments(false);setInitialAssessmentId(null);}}/>;
+  if (showPython) return <PythonCourse bridge={bridge} onBack={()=>setShowPython(false)} onOpenAssessment={id=>{setInitialAssessmentId(id);setShowAssessments(true);}} onOpenLegacyPython={onOpenLegacyPython} initialChapterId={pythonChapterId} onChapterChange={setPythonChapterId}/>;
   if (showLogic) return <LogicFoundation bridge={bridge} onBack={()=>setShowLogic(false)} onOpenAssessment={id=>{setInitialAssessmentId(id);setShowAssessments(true);}}/>;
   return <section className="academy" aria-label="Phase 3 course academy">
     <div className="academy-eyebrow">// PHASE 03 · UNIVERSAL LEARNING ENGINE</div>
     <h1>Explore your <span>learning universe.</span></h1>
-    <p className="academy-lead">Twelve approved learning tracks. Browse every chapter outline and try one verified introductory preview in each track. Complete courses and capstones arrive in later milestones. Offline introductory quizzes and Programming Logic exams are available now.</p>
-    <div className="academy-notice" role="note"><strong>Milestone 3.1 preview</strong> · 220 chapter outlines · 12 reviewed introductory lessons · 36 reviewed symbol/term explanations. The Programming Logic Foundation is available, with offline quizzes and tests in Milestone 3.3.</div>
+    <p className="academy-lead">Twelve approved learning tracks. Python is now a full 18-chapter offline course, and Programming Logic includes reviewed chapters and assessments. The other eleven tracks have introductory previews only; complete courses arrive in later approved milestones.</p>
+    <div className="academy-notice" role="note"><strong>Phase 3.4</strong> · Complete Python (18 chapters, examples, practice and tests) · Programming Logic Foundation · 11 additional course previews.</div>
     <button className="academy-logic-entry" type="button" onClick={()=>{setInitialAssessmentId(null);setShowAssessments(true);}}><span className="academy-logic-sigma" aria-hidden="true">✓</span><span><strong>Assessment Center</strong><small>Offline lesson quizzes · 12 logic chapter tests · final exam · saved results and weak topics</small></span><span aria-hidden="true">↗</span></button>
     {!selectedCourse && <button className="academy-logic-entry" type="button" onClick={()=>setShowLogic(true)}><span className="academy-logic-sigma" aria-hidden="true">Σ</span><span><strong>Programming Logic Foundation</strong><small>12 reviewed chapters · pseudocode · flowcharts · practice · Explain This</small></span><span aria-hidden="true">↗</span></button>}
     {error && <div className="academy-error" role="alert">{error} <button onClick={()=>{setError('');bridge?.postMessage({type:'getCourses'});}}>Retry catalog</button></div>}
@@ -139,8 +144,8 @@ export default function CourseAcademy({ bridge, onOpenLegacyPython }: { bridge: 
     {!selectedCourse && <div className="academy-grid" aria-label="Available course previews">
       {courses.map(c=><button key={c.id} className="academy-card" onClick={()=>chooseCourse(c.id)}>
         <TrackIcon id={c.id}/><span className="academy-card-category">{c.category}</span>
-        <strong>{c.name}</strong><span>{c.total_chapters} planned chapters · {c.lesson_count_available} reviewed introduction</span>
-        <span className="academy-card-link">View chapter roadmap ↗</span>
+        <strong>{c.name}</strong><span>{c.id==='python'?'18 reviewed chapters · complete learning track':`${c.total_chapters} planned chapters · ${c.lesson_count_available} reviewed introduction`}</span>
+        <span className="academy-card-link">{c.id==='python'?'Open complete Python course ↗':'View chapter roadmap ↗'}</span>
       </button>)}
     </div>}
     {selectedCourse && <>

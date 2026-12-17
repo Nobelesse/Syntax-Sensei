@@ -9,7 +9,8 @@ if str(PROJECT_ROOT) not in sys.path:
 from backend.app import assessment_bank
 from collections import Counter
 
-bank=assessment_bank.catalog()
+bank={aid:a for aid,a in assessment_bank.catalog().items() if a.get('status')!='reviewed_available'}
+# Verify the original 3.3 question banks without rejecting newly published courses.
 assert len(bank)==37
 assert Counter(x['kind'] for x in bank.values())=={'lesson_quiz':24,'chapter_test':12,'course_final':1}
 assert sum(len(x['questions']) for x in bank.values()) == 12*5+12*15+36+12*5
