@@ -4,6 +4,8 @@ import './course-academy.css';
 import LogicFoundation from './LogicFoundation';
 import AssessmentCenter from './AssessmentCenter';
 import PythonCourse from './PythonCourse';
+import { resetLearningScroll } from './learningScroll';
+import type { LearningVisit } from './learningProgress';
 
 export type AcademyBridge = { postMessage(message: object): void } | undefined;
 export interface CourseSummary {
@@ -44,10 +46,11 @@ export function introductoryLessonLabel(completed: boolean): string {
   return `${completed ? '✓ ' : ''}Open introductory lesson ↗`;
 }
 
-export default function CourseAcademy({ bridge, onOpenLegacyPython }: { bridge: AcademyBridge; onOpenLegacyPython?: () => void }) {
+export default function CourseAcademy({ bridge, onOpenLegacyPython, initialResume }: { bridge: AcademyBridge; onOpenLegacyPython?: () => void; initialResume?: LearningVisit|null }) {
   const [showLogic, setShowLogic] = useState(false);
   const [showPython, setShowPython] = useState(false);
-  const [pythonChapterId,setPythonChapterId]=useState('python-01');
+  const [pythonChapterId,setPythonChapterId]=useState(initialResume?.kind==='chapter'&&initialResume.course_id==='python'?initialResume.item_id:'python-01');
+  const [logicChapterId,setLogicChapterId]=useState<string|null>(initialResume?.kind==='chapter'&&initialResume.course_id==='logic'?initialResume.item_id:null);
   const [showAssessments,setShowAssessments] = useState(false);
   const [initialAssessmentId,setInitialAssessmentId] = useState<string|null>(null);
   const [courses, setCourses] = useState<CourseSummary[]>([]);
@@ -103,14 +106,38 @@ export default function CourseAcademy({ bridge, onOpenLegacyPython }: { bridge: 
     return () => window.removeEventListener('message', handler);
   }, [bridge]);
 
+  useEffect(() => {
+    if(!initialResume) return;
+    if(initialResume.kind==='assessment') {
+      setShowAssessments(true);
+    } else if(initialResume.course_id==='python') {
+      setShowPython(true);
+    } else if(initialResume.course_id==='logic') {
+      setShowLogic(true);
+    } else {
+      chooseCourse(initialResume.course_id);
+      if(initialResume.kind==='lesson') {
+        selectedLessonRef.current=initialResume.item_id;
+        bridge?.postMessage({type:'getCourseLesson',courseLessonId:initialResume.item_id});
+      }
+    }
+  }, []);
+
+  React.useLayoutEffect(() => {
+    resetLearningScroll();
+  }, [showAssessments,showPython,showLogic,selectedCourse,lesson?.id]);
+
   function chooseCourse(id: string) {
-    if(id==='python'){setShowPython(true);return;}
+    if(id==='python'){bridge?.postMessage({type:'recordLearningVisit',courseId:'python',itemId:'python',visitKind:'course'});setShowPython(true);return;}
+    bridge?.postMessage({type:'recordLearningVisit',courseId:id,itemId:id,visitKind:'course'});
     selectedCourseRef.current=id; selectedLessonRef.current=null;
     setSelectedCourse(id); setCourse(null); setLesson(null); setConcepts([]); setCurrentConcept(null);
     setSelectedText(''); setError(''); setConceptNotice(''); setLoading('Loading chapter outline…');
     bridge?.postMessage({type:'getCourse',courseId:id});
   }
   function openLesson(id: string) {
+    const lessonCourse=selectedCourse;
+    if(lessonCourse) bridge?.postMessage({type:'recordLearningVisit',courseId:lessonCourse,itemId:id,visitKind:'lesson'});
     selectedLessonRef.current=id;
     setLesson(null); setConcepts([]); setCurrentConcept(null); setSelectedText(''); setConceptNotice(''); setError('');
     setLoading('Loading the reviewed introductory lesson…');
@@ -130,14 +157,14 @@ export default function CourseAcademy({ bridge, onOpenLegacyPython }: { bridge: 
 
   if (showAssessments) return <AssessmentCenter bridge={bridge} initialAssessmentId={initialAssessmentId} onBack={()=>{setShowAssessments(false);setInitialAssessmentId(null);}}/>;
   if (showPython) return <PythonCourse bridge={bridge} onBack={()=>setShowPython(false)} onOpenAssessment={id=>{setInitialAssessmentId(id);setShowAssessments(true);}} onOpenLegacyPython={onOpenLegacyPython} initialChapterId={pythonChapterId} onChapterChange={setPythonChapterId}/>;
-  if (showLogic) return <LogicFoundation bridge={bridge} onBack={()=>setShowLogic(false)} onOpenAssessment={id=>{setInitialAssessmentId(id);setShowAssessments(true);}}/>;
+  if (showLogic) return <LogicFoundation bridge={bridge} onBack={()=>setShowLogic(false)} initialChapterId={logicChapterId} onOpenAssessment={id=>{setInitialAssessmentId(id);setShowAssessments(true);}}/>;
   return <section className="academy" aria-label="Phase 3 course academy">
     <div className="academy-eyebrow">// PHASE 03 · UNIVERSAL LEARNING ENGINE</div>
     <h1>Explore your <span>learning universe.</span></h1>
     <p className="academy-lead">Twelve approved learning tracks. Python is now a full 18-chapter offline course, and Programming Logic includes reviewed chapters and assessments. The other eleven tracks have introductory previews only; complete courses arrive in later approved milestones.</p>
     <div className="academy-notice" role="note"><strong>Phase 3.4</strong> · Complete Python (18 chapters, examples, practice and tests) · Programming Logic Foundation · 11 additional course previews.</div>
     <button className="academy-logic-entry" type="button" onClick={()=>{setInitialAssessmentId(null);setShowAssessments(true);}}><span className="academy-logic-sigma" aria-hidden="true">✓</span><span><strong>Assessment Center</strong><small>Offline lesson quizzes · 12 logic chapter tests · final exam · saved results and weak topics</small></span><span aria-hidden="true">↗</span></button>
-    {!selectedCourse && <button className="academy-logic-entry" type="button" onClick={()=>setShowLogic(true)}><span className="academy-logic-sigma" aria-hidden="true">Σ</span><span><strong>Programming Logic Foundation</strong><small>12 reviewed chapters · pseudocode · flowcharts · practice · Explain This</small></span><span aria-hidden="true">↗</span></button>}
+    {!selectedCourse && <button className="academy-logic-entry" type="button" onClick={()=>{bridge?.postMessage({type:'recordLearningVisit',courseId:'logic',itemId:'logic',visitKind:'course'});setShowLogic(true);}}><span className="academy-logic-sigma" aria-hidden="true">Σ</span><span><strong>Programming Logic Foundation</strong><small>12 reviewed chapters · pseudocode · flowcharts · practice · Explain This</small></span><span aria-hidden="true">↗</span></button>}
     {error && <div className="academy-error" role="alert">{error} <button onClick={()=>{setError('');bridge?.postMessage({type:'getCourses'});}}>Retry catalog</button></div>}
     {loading && <div className="academy-loading" role="status">{loading}</div>}
     {!bridge && <p className="academy-error">Open the dashboard from the VS Code extension to access the local course service.</p>}

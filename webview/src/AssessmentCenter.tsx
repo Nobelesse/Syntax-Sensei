@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { AcademyBridge } from './CourseAcademy';
+import { resetLearningScroll } from './learningScroll';
 import './assessment-center.css';
 
 export type AnswerValue = string | string[];
@@ -56,6 +57,7 @@ export default function AssessmentCenter({bridge,onBack,initialAssessmentId}:{br
   const [confirmIncomplete,setConfirmIncomplete]=useState(false);
   const startedInitial=useRef(false);
   const activeAttemptId=useRef('');
+  useEffect(() => { resetLearningScroll(); }, [attempt?.attempt_id,attempt?.status]);
 
   useEffect(()=>{
     const onMessage=(event:MessageEvent)=>{

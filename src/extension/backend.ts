@@ -177,6 +177,22 @@ export class BackendManager implements vscode.Disposable {
   }
 
   // Phase 3.1 catalog endpoints. Existing Python preview API is unchanged.
+  async getLearningSummary(): Promise<unknown> {
+    await this.ensureRunning();
+    return this.requestRaw('/api/learning/summary', 'GET');
+  }
+
+  async recordLearningVisit(courseId: string, itemId: string, kind: string): Promise<unknown> {
+    await this.ensureRunning();
+    if (!/^[a-z]{1,20}$/.test(courseId) || !/^[a-z0-9-]{1,80}$/.test(itemId) ||
+        !['chapter', 'lesson', 'course', 'assessment', 'legacy'].includes(kind)) {
+      throw new Error('Invalid learning visit.');
+    }
+    return this.requestRaw('/api/learning/visits', 'POST', {
+      course_id: courseId, item_id: itemId, kind
+    });
+  }
+
   async getCourses(): Promise<unknown> {
     await this.ensureRunning();
     return this.requestRaw('/api/courses', 'GET');

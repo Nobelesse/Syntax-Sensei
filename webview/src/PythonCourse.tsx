@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { resetLearningScroll } from './learningScroll';
 import { useEffect, useRef, useState } from 'react';
 import type { AcademyBridge } from './CourseAcademy';
 import './python-course.css';
@@ -65,11 +66,13 @@ export default function PythonCourse({bridge,onBack,onOpenAssessment,onOpenLegac
     window.addEventListener('message',handler);
     bridge?.postMessage({type:'getPythonIndex'});
     bridge?.postMessage({type:'getPythonChapter',pythonChapterId:initialChapterId});
+    bridge?.postMessage({type:'recordLearningVisit',courseId:'python',itemId:initialChapterId,visitKind:'chapter'});
     bridge?.postMessage({type:'getAssessmentOverview'});
     return ()=>window.removeEventListener('message',handler);
   },[bridge]);
   function choose(id:string){
     if(!pythonChapterIdValid(id))return;
+    bridge?.postMessage({type:'recordLearningVisit',courseId:'python',itemId:id,visitKind:'chapter'});
     selectedIdRef.current=id;setSelectedId(id);onChapterChange?.(id);setChapter(null);setGlossary(null);
     setSelectedText('');setNotice('');setError('');setExpandedHints([]);setExpandedSolutions([]);
     setShowCapstone(false);setBusy('Loading reviewed chapter…');
@@ -83,6 +86,7 @@ export default function PythonCourse({bridge,onBack,onOpenAssessment,onOpenLegac
   function toggle(list:string[], setter:(value:string[])=>void, id:string) {
     setter(list.includes(id)?list.filter(value=>value!==id):[...list,id]);
   }
+  React.useLayoutEffect(() => { resetLearningScroll(); }, [selectedId]);
   const alreadyStudied=studied.includes(selectedId);
   const mastered=overview?.mastered_python_chapters??[];
   return <section className="academy python-course" aria-label="Complete Python course">

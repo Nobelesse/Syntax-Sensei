@@ -3,7 +3,10 @@ import { createRoot } from 'react-dom/client';
 import MarkdownAnswer from './MarkdownAnswer';
 import CourseAcademy from './CourseAcademy';
 import { buildQuestionIndex } from './questionNavigator';
-import { completionPercentage, isLessonComplete, type Bootstrap, type Progress, type Lesson } from './progress';
+import { isLessonComplete, type Bootstrap, type Progress, type Lesson } from './progress';
+import LearningProgress, { LearningOverview } from './LearningProgressView';
+import { validLearningSummary, type LearningSummary, type LearningVisit } from './learningProgress';
+import { resetLearningScroll } from './learningScroll';
 import { normalizeTheme, type ThemePreference } from './themePreference';
 import './style.css';
 import './answer-styles.css';
@@ -54,6 +57,9 @@ function App() {
   const themeSetByUser = useRef(false);
   const [data, setData] = useState<Bootstrap | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
+  const [learningSummary, setLearningSummary] = useState<LearningSummary | null>(null);
+  const [learningError, setLearningError] = useState('');
+  const [resumeTarget, setResumeTarget] = useState<LearningVisit | null>(null);
   const [selected, setSelected] = useState('python-hello');
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState('');
@@ -144,6 +150,7 @@ function App() {
   function reload() {
     setError('');
     vsCode?.postMessage({ type: 'bootstrap' });
+    vsCode?.postMessage({ type: 'getLearningSummary' });
   }
 
   useEffect(() => {
@@ -158,6 +165,13 @@ function App() {
         setProgress(bootstrap.progress);
         setError('');
         setPending(null);
+      } else if (message.type === 'learningSummary') {
+        if (validLearningSummary(message.data as LearningSummary)) {
+          setLearningSummary(message.data as LearningSummary);
+          setLearningError('');
+        } else setLearningError('Learning progress data did not match the expected published course inventory.');
+      } else if (message.type === 'learningError') {
+        setLearningError(String(message.message || 'Could not load the saved learning summary.'));
       } else if (message.type === 'progress') {
         const payload = message.data as { progress: Progress };
         setProgress(payload.progress);
@@ -234,6 +248,7 @@ function App() {
     window.addEventListener('message', handler);
     vsCode?.postMessage({ type: 'getThemePreference' });
     vsCode?.postMessage({ type: 'bootstrap' });
+    vsCode?.postMessage({ type: 'getLearningSummary' });
     vsCode?.postMessage({ type: 'aiStatus' });
     return () => window.removeEventListener('message', handler);
   }, []);
@@ -246,7 +261,16 @@ function App() {
   }
 
   const currentLesson = data?.lessons.find(item => item.id === selected) ?? data?.lessons[0];
-  const percent = progress ? completionPercentage(progress) : 0;
+  function showLearning(visit?: LearningVisit) {
+    if (visit?.kind === 'legacy') { setSelected(visit.item_id); setPage('learn'); return; }
+    setResumeTarget(visit ?? null);
+    setPage('courses');
+  }
+  useEffect(() => {
+    resetLearningScroll();
+    if (page === 'dashboard' || page === 'progress') vsCode?.postMessage({ type: 'getLearningSummary' });
+  }, [page]);
+
 
   return <div className="shell">
     <header className="topbar">
@@ -286,11 +310,8 @@ function App() {
               </div>
               <div className="hero-visual" aria-hidden="true"><div className="hero-glow"/><span className="ss-hero-mark ss-logo-art"/><div className="big-code"><div className="code-window-top"><i/><i/><i/><span>mentor.py</span></div><span className="line-no">01</span> <span className="violet">def</span> learn():<br/><span className="line-no">02</span> &nbsp; <span className="green">return</span> <span className="yellow">"level_up()"</span><br/><span className="line-no">03</span> <span className="violet">print</span>(learn())</div></div>
             </div>
-            <div className="stat-grid">
-              <div className="stat"><span><b className="stat-symbol">{ }</b> LESSONS COMPLETED</span><strong>{progress?.completed_count ?? 0}<em> / {progress?.total_lessons ?? 0}</em></strong><small>Python learning preview</small></div>
-              <div className="stat"><span><b className="stat-symbol">↗</b> LEARNING PROGRESS</span><strong>{percent}<em>%</em></strong><div className="meter"><div style={{ width: `${percent}%` }}/></div></div>
-              <div className="stat"><span><b className="stat-symbol">●</b> BACKEND STATUS</span><strong className="online">● Connected</strong><small>FastAPI + SQLite · Local</small></div>
-            </div>
+            {learningError && <div className="error" role="alert">{learningError} <button onClick={()=>vsCode?.postMessage({type:'getLearningSummary'})}>Retry tracker</button></div>}
+            <LearningOverview summary={learningSummary} onOpenLearning={showLearning} onOpenProgress={()=>setPage('progress')} />
             <div className="section-heading"><h2>Build your momentum</h2><span>Choose what to explore next</span></div>
             <div className="quick-actions"><button onClick={() => setPage('ai')}><span>⌘</span><strong>Ask the mentor</strong><small>Explain, debug or get a hint</small><b>↗</b></button><button onClick={() => setPage('courses')}><span>&lt;/&gt;</span><strong>Explore Course Academy</strong><small>12 tracks and the logic foundation</small><b>↗</b></button></div>
             <div className="section-heading"><h2>Learning Academy</h2><span>Milestone 3.1 · twelve-track chapter catalog</span></div>
@@ -379,23 +400,23 @@ function App() {
               </div>
             </div>
           </>}
-          {page === 'courses' && <CourseAcademy bridge={vsCode} onOpenLegacyPython={() => setPage('learn')} />}
+          {page === 'courses' && <CourseAcademy bridge={vsCode} onOpenLegacyPython={() => setPage('learn')} initialResume={resumeTarget} />}
           {page === 'learn' && <>
             <button className="secondary" type="button" onClick={() => setPage('courses')}>← All courses</button><div className="eyebrow">EARLIER PYTHON FUNDAMENTALS · SAVED PROGRESS</div><h1>Small steps. Real progress<span className="dot">.</span></h1>
             <p className="lead">These three introductory lessons demonstrate the lesson viewer and persistent completion tracking. Full courses and quizzes arrive later.</p>
             <div className="lesson-layout">
-              <div className="lesson-picker"><div className="section-label">PREVIEW LESSONS</div>{data.lessons.map((lesson, index) => <button key={lesson.id} className={selected === lesson.id ? 'picked' : ''} onClick={() => setSelected(lesson.id)}><span className="lesson-index">{String(index+1).padStart(2,'0')}</span><span><strong>{lesson.title}</strong><small>{lesson.duration_minutes} min · {lesson.level}</small></span>{progress && isLessonComplete(progress,lesson.id) ? <span className="completed-symbol">✓</span> : null}</button>)}</div>
+              <div className="lesson-picker"><div className="section-label">PREVIEW LESSONS</div>{data.lessons.map((lesson, index) => <button key={lesson.id} className={selected === lesson.id ? 'picked' : ''} onClick={() => { setSelected(lesson.id); vsCode?.postMessage({type:'recordLearningVisit',courseId:'python',itemId:lesson.id,visitKind:'legacy'}); }}><span className="lesson-index">{String(index+1).padStart(2,'0')}</span><span><strong>{lesson.title}</strong><small>{lesson.duration_minutes} min · {lesson.level}</small></span>{progress && isLessonComplete(progress,lesson.id) ? <span className="completed-symbol">✓</span> : null}</button>)}</div>
               {currentLesson && <article className="lesson-card"><div className="lesson-meta">{currentLesson.language} · {currentLesson.level} · {currentLesson.duration_minutes} min</div><h2>{currentLesson.title}</h2><p className="lesson-desc">{currentLesson.description}</p><div className="code-label">EXAMPLE CODE</div><pre><code>{currentLesson.code}</code></pre><h3>Step-by-step explanation</h3><ol>{currentLesson.explanation.map((step, i) => <li key={i}>{step}</li>)}</ol><div className="output"><span>EXPECTED OUTPUT</span><code>{currentLesson.expected_output}</code></div><button className="primary" disabled={pending !== null} onClick={() => toggle(currentLesson)}>{pending === currentLesson.id ? 'Saving...' : progress && isLessonComplete(progress, currentLesson.id) ? '✓ Completed — click to undo' : 'Mark lesson complete'}</button></article>}
             </div>
           </>}
           {page === 'progress' && <>
-            <div className="eyebrow">YOUR LEARNING JOURNEY</div><h1>Progress, saved locally<span className="dot">.</span></h1><p className="lead">Close and reopen VS Code. Your completed lessons should stay checked — that's our SQLite persistence acceptance test.</p>
-            <div className="progress-card"><div className="progress-top"><div><span>PYTHON FOUNDATION PREVIEW</span><h2>{percent}% complete</h2></div><strong>{progress?.completed_count ?? 0} / {progress?.total_lessons ?? 0}</strong></div><div className="meter large"><div style={{width: `${percent}%`}}/></div>{data.lessons.map((lesson, index) => <div className="progress-line" key={lesson.id}><span>{String(index+1).padStart(2,'0')}</span><strong>{lesson.title}</strong><b className={progress && isLessonComplete(progress,lesson.id) ? 'done-text' : ''}>{progress && isLessonComplete(progress,lesson.id) ? 'Completed' : 'Not started'}</b></div>)}</div>
-            <button className="secondary" onClick={() => setPage('learn')}>Continue saved Python fundamentals →</button>
+            {learningError && <div className="error" role="alert">{learningError} <button onClick={()=>vsCode?.postMessage({type:'getLearningSummary'})}>Retry tracker</button></div>}
+            <LearningProgress summary={learningSummary} onRefresh={()=>vsCode?.postMessage({type:'getLearningSummary'})}
+              onOpenLearning={showLearning} onOpenLegacy={()=>setPage('learn')}/>
           </>}
           {page === 'roadmap' && <><div className="eyebrow">OUR DEVELOPMENT JOURNEY</div><h1>Built carefully, phase by phase<span className="dot">.</span></h1><p className="lead">Features are clearly labeled by delivery status so you always know what actually works.</p><div className="roadmap-list"><div className="roadmap-item ready"><span>01</span><div><strong>Extension + API + SQLite</strong><p>Development foundation, learning preview, progress persistence</p></div><b>PHASE 1 · DONE</b></div><div className="roadmap-item ready"><span>02</span><div><strong>Offline Ollama AI Integration</strong><p>Local AI chat, model switching, code explanations, debugging hints</p></div><b>THIS PHASE</b></div>{planned.map((f,i)=><div className="roadmap-item" key={f.title}><span>{String(i+3).padStart(2,'0')}</span><div><strong>{f.title}</strong><p>{f.desc}</p></div><b>PLANNED</b></div>)}</div></>}
         </>}
-        <footer className="footer"><span>SYNTAX-SENSEI / PHASE 3.2</span><span>Ollama local-only · AI chat not saved to SQLite</span></footer>
+        <footer className="footer"><span>SYNTAX-SENSEI / PHASE 3.4</span><span>Ollama local-only · AI chat not saved to SQLite</span></footer>
       </main>
     </div>
   </div>;

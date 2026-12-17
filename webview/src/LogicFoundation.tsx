@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { resetLearningScroll } from './learningScroll';
 import { useEffect, useRef, useState } from 'react';
 import type { AcademyBridge } from './CourseAcademy';
 import './logic-foundation.css';
@@ -112,7 +113,7 @@ function ReviewedChapter({chapter,studied,loading,bridge,onStudy,onAssess,onExpl
   </article>;
 }
 
-export default function LogicFoundation({bridge,onBack,onOpenAssessment}:{bridge:AcademyBridge;onBack:()=>void;onOpenAssessment:(assessmentId:string)=>void}) {
+export default function LogicFoundation({bridge,onBack,onOpenAssessment,initialChapterId}:{bridge:AcademyBridge;onBack:()=>void;onOpenAssessment:(assessmentId:string)=>void;initialChapterId?:string|null}) {
   const [index,setIndex]=useState<LogicIndex|null>(null);
   const [chapterId,setChapterId]=useState<string|null>(null);
   const [chapter,setChapter]=useState<LogicChapter|null>(null);
@@ -146,10 +147,16 @@ export default function LogicFoundation({bridge,onBack,onOpenAssessment}:{bridge
     };
     window.addEventListener('message',onMessage);
     bridge?.postMessage({type:'getLogicIndex'});
+    if(initialChapterId && /^logic-(0[1-9]|1[0-2])$/.test(initialChapterId)) {
+      chapterRef.current=initialChapterId;setChapterId(initialChapterId);
+      bridge?.postMessage({type:'getLogicChapter',logicChapterId:initialChapterId});
+      bridge?.postMessage({type:'recordLearningVisit',courseId:'logic',itemId:initialChapterId,visitKind:'chapter'});
+    }
     return ()=>window.removeEventListener('message',onMessage);
   },[bridge]);
 
   function openChapter(id:string) {
+    bridge?.postMessage({type:'recordLearningVisit',courseId:'logic',itemId:id,visitKind:'chapter'});
     chapterRef.current=id;setChapterId(id);setChapter(null);setConcept(null);setConceptNotice('');setSelectedText('');setError('');setLoading('Loading reviewed chapter…');
     bridge?.postMessage({type:'getLogicChapter',logicChapterId:id});
   }
@@ -158,6 +165,7 @@ export default function LogicFoundation({bridge,onBack,onOpenAssessment}:{bridge
     setConcept(null);setConceptNotice('');setLoading('Finding reviewed definition…');
     bridge?.postMessage({type:'getLogicConcept',logicChapterId:chapterId,term:term.trim()});
   }
+  React.useLayoutEffect(() => { resetLearningScroll(); }, [chapterId]);
   return <section className="academy logic-foundation" aria-label="Programming Logic Foundation">
     <button className="academy-back" type="button" onClick={onBack}>← Course Academy</button>
     <div className="academy-eyebrow">// PHASE 03 · MILESTONE 3.3</div>

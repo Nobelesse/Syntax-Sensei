@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from . import ollama_client
 from .content import LESSONS, LESSON_IDS
 from .database import completed_lesson_ids, initialize, set_completed
-from . import course_engine, course_progress, logic_foundation, logic_progress, assessment_bank, assessment_storage, python_curriculum
+from . import course_engine, course_progress, logic_foundation, logic_progress, assessment_bank, assessment_storage, python_curriculum, learning_tracker
 
 
 @asynccontextmanager
@@ -19,6 +19,7 @@ async def lifespan(_app: FastAPI):
     initialize()
     course_progress.ensure_schema()
     assessment_storage.ensure_schema()
+    learning_tracker.ensure_schema()
     yield
 
 
@@ -321,3 +322,23 @@ def python_concept(chapter_id: str, term: str = Query(min_length=1, max_length=8
     if concept is None:
         raise HTTPException(status_code=404, detail="No reviewed explanation for this selection")
     return {"concept": concept, "source": "reviewed_offline_python_chapter"}
+
+
+# Phase 3.4 follow-up: live, course-wide progress. No Ollama required.
+class LearningVisit(BaseModel):
+    course_id: str = Field(min_length=1, max_length=30)
+    item_id: str = Field(min_length=1, max_length=80)
+    kind: Literal['chapter', 'lesson', 'course', 'assessment', 'legacy']
+
+
+@app.get('/api/learning/summary')
+def get_learning_summary() -> dict:
+    return learning_tracker.summary()
+
+
+@app.post('/api/learning/visits')
+def mark_learning_visit(data: LearningVisit) -> dict:
+    try:
+        return {'visit': learning_tracker.record_visit(data.course_id, data.item_id, data.kind)}
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error

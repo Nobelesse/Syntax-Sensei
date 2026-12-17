@@ -14,6 +14,9 @@ interface WebviewRequest {
   courseId?: string;
   courseLessonId?: string;
   logicChapterId?: string;
+  pythonChapterId?: string;
+  itemId?: string;
+  visitKind?: string;
   term?: string;
   assessmentId?: string;
   attemptId?: string;
@@ -78,6 +81,14 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
     }
   }
 
+  private async broadcastLearningSummary(): Promise<void> {
+    const data = await this.backend.getLearningSummary();
+    const views = [this.panel?.webview, this.sidebarView?.webview].filter(
+      (view): view is vscode.Webview => view !== undefined
+    );
+    await Promise.all(views.map(view => view.postMessage({ type: 'learningSummary', data })));
+  }
+
   private configure(webview: vscode.Webview): void {
     webview.options = {
       enableScripts: true,
@@ -122,6 +133,15 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
         }
         const data = await this.backend.updateProgress(message.lessonId, message.completed);
         await webview.postMessage({ type: 'progress', data });
+        await this.broadcastLearningSummary();
+      } else if (message.type === 'getLearningSummary') {
+        const data = await this.backend.getLearningSummary();
+        await webview.postMessage({ type: 'learningSummary', data });
+      } else if (message.type === 'recordLearningVisit') {
+        if (typeof message.courseId !== 'string' || typeof message.itemId !== 'string' ||
+            typeof message.visitKind !== 'string') throw new Error('Invalid learning activity message.');
+        await this.backend.recordLearningVisit(message.courseId, message.itemId, message.visitKind);
+        await this.broadcastLearningSummary();
       } else if (message.type === 'getCourses') {
         const data = await this.backend.getCourses();
         await webview.postMessage({ type: 'courseCatalog', data });
@@ -139,6 +159,7 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
         }
         const data = await this.backend.setCourseLessonProgress(message.courseLessonId, message.completed);
         await webview.postMessage({ type: 'courseProgress', data });
+        await this.broadcastLearningSummary();
       } else if (message.type === 'getReviewedConcept') {
         if (typeof message.courseId !== 'string' || typeof message.term !== 'string') {
           throw new Error('Missing concept lookup values.');
@@ -158,6 +179,7 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
         }
         const data = await this.backend.setLogicProgress(message.logicChapterId, message.completed);
         await webview.postMessage({ type: 'logicProgress', data });
+        await this.broadcastLearningSummary();
       } else if (message.type === 'getLogicConcept') {
         if (typeof message.logicChapterId !== 'string' || typeof message.term !== 'string') {
           throw new Error('Invalid logic concept request.');
@@ -175,6 +197,7 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
         if (typeof message.pythonChapterId!=='string'||typeof message.completed!=='boolean') throw new Error('Invalid Python study progress.');
         const data = await this.backend.setPythonProgress(message.pythonChapterId,message.completed);
         await webview.postMessage({type:'pythonProgress',data});
+        await this.broadcastLearningSummary();
       } else if (message.type === 'getPythonConcept') {
         if (typeof message.pythonChapterId!=='string'||typeof message.term!=='string') throw new Error('Invalid Python symbol lookup.');
         const data = await this.backend.getPythonConcept(message.pythonChapterId,message.term);
@@ -191,7 +214,13 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
       } else if (message.type === 'startAssessment') {
         if (typeof message.assessmentId !== 'string') throw new Error('Missing assessment ID.');
         const data = await this.backend.createAssessmentAttempt(message.assessmentId);
+        // Use trusted assessment metadata, never arbitrary names from the webview.
+        const attemptData = data as { attempt?: {course_id?: string} };
+        if (typeof attemptData.attempt?.course_id === 'string') {
+          await this.backend.recordLearningVisit(attemptData.attempt.course_id, message.assessmentId, 'assessment');
+        }
         await webview.postMessage({ type: 'assessmentStarted', data });
+        await this.broadcastLearningSummary();
       } else if (message.type === 'getAssessmentAttempt') {
         if (typeof message.attemptId !== 'string') throw new Error('Missing attempt ID.');
         const data = await this.backend.getAssessmentAttempt(message.attemptId);
@@ -203,6 +232,7 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
         }
         const data = await this.backend.submitAssessmentAttempt(message.attemptId, message.answers);
         await webview.postMessage({ type: 'assessmentResult', data });
+        await this.broadcastLearningSummary();
       } else if (message.type === 'aiStatus') {
         const data = await this.backend.ollamaStatus();
         await webview.postMessage({ type: 'aiStatus', data });
@@ -263,7 +293,7 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
       }
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
-      const type = ['getAssessments','getAssessmentOverview','getAssessmentHistory','startAssessment','submitAssessment','getAssessmentAttempt'].includes(message.type ?? '') ? 'assessmentError' : ['getPythonIndex','getPythonChapter','setPythonProgress','getPythonConcept'].includes(message.type ?? '') ? 'pythonError' : ['getLogicIndex','getLogicChapter','setLogicProgress','getLogicConcept'].includes(message.type ?? '') ? 'logicError' : ['getCourses', 'getCourse', 'getCourseLesson', 'setCourseLessonProgress', 'getReviewedConcept'].includes(message.type ?? '')
+      const type = ['getLearningSummary','recordLearningVisit'].includes(message.type ?? '') ? 'learningError' : ['getAssessments','getAssessmentOverview','getAssessmentHistory','startAssessment','submitAssessment','getAssessmentAttempt'].includes(message.type ?? '') ? 'assessmentError' : ['getPythonIndex','getPythonChapter','setPythonProgress','getPythonConcept'].includes(message.type ?? '') ? 'pythonError' : ['getLogicIndex','getLogicChapter','setLogicProgress','getLogicConcept'].includes(message.type ?? '') ? 'logicError' : ['getCourses', 'getCourse', 'getCourseLesson', 'setCourseLessonProgress', 'getReviewedConcept'].includes(message.type ?? '')
         ? 'courseError' : ['aiChat', 'aiChatStream', 'aiStatus', 'aiWarmup'].includes(message.type ?? '')
         ? (message.type === 'aiWarmup' ? 'aiWarmupError' : 'aiError') : 'error';
       await webview.postMessage({ type, message: reason, requestId, operation: message.type });
