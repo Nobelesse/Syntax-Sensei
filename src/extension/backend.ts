@@ -284,6 +284,27 @@ export class BackendManager implements vscode.Disposable {
     return this.requestRaw(`/api/attempts/${attemptId}/submit`, 'POST', { answers });
   }
 
+  // Phase 3.5 complete offline C course.
+  async getCIndex(): Promise<unknown> {
+    await this.ensureRunning(); return this.requestRaw('/api/c', 'GET');
+  }
+  async getCChapter(id: string): Promise<unknown> {
+    await this.ensureRunning();
+    if (!/^c-(0[1-9]|1[0-7])$/.test(id)) throw new Error('Invalid C chapter ID.');
+    return this.requestRaw(`/api/c/${id}`, 'GET');
+  }
+  async setCProgress(id: string, completed: boolean): Promise<unknown> {
+    await this.ensureRunning();
+    if (!/^c-(0[1-9]|1[0-7])$/.test(id)) throw new Error('Invalid C chapter ID.');
+    return this.requestRaw(`/api/c/${id}/progress`, 'POST', {completed});
+  }
+  async getCConcept(id: string, term: string): Promise<unknown> {
+    await this.ensureRunning();
+    if (!/^c-(0[1-9]|1[0-7])$/.test(id) || !term.trim() || term.length>80)
+      throw new Error('Invalid C glossary lookup.');
+    return this.requestRaw(`/api/c-concept?chapter_id=${encodeURIComponent(id)}&term=${encodeURIComponent(term)}`, 'GET');
+  }
+
   // Phase 3.4 Python curriculum. Do not accept arbitrary paths or URL segments.
   async getPythonIndex(): Promise<unknown> {
     await this.ensureRunning();

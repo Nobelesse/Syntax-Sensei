@@ -18,18 +18,18 @@ def isolated_db(tmp_path, monkeypatch):
         yield client, target
 
 
-def test_initial_summary_uses_30_published_full_chapters_not_3_preview_lessons(isolated_db):
+def test_initial_summary_uses_47_published_full_chapters_not_3_preview_lessons(isolated_db):
     client, _ = isolated_db
     r = client.get('/api/learning/summary')
     assert r.status_code == 200
     data = r.json()
-    assert data['chapters_available'] == 30
+    assert data['chapters_available'] == 47
     assert data['chapters_studied'] == 0
     assert data['legacy_python_total'] == 3
-    assert data['progress_basis'] == 'published_python_and_logic_chapters_only'
+    assert data['progress_basis'] == 'published_python_c_and_logic_chapters_only'
     assert len(data['tracks']) == 13
-    assert len([t for t in data['tracks'] if t['status'] == 'full_course']) == 2
-    assert len([t for t in data['tracks'] if t['status'] == 'introductory_preview']) == 11
+    assert len([t for t in data['tracks'] if t['status'] == 'full_course']) == 3
+    assert len([t for t in data['tracks'] if t['status'] == 'introductory_preview']) == 10
     assert data['course_completion_awarded'] is False
 
 
@@ -39,9 +39,9 @@ def test_real_studied_markers_update_course_wide_summary(isolated_db):
     assert client.post('/api/logic/logic-01/progress', json={'completed': True}).status_code == 200
     result = client.get('/api/learning/summary').json()
     assert result['chapters_studied'] == 2
-    assert result['study_percent'] == round(200 / 30)
+    assert result['study_percent'] == round(200 / 47)
     assert result['tracks'][0]['studied'] == 1
-    assert result['tracks'][1]['studied'] == 1
+    assert result['tracks'][2]['studied'] == 1
     assert result['chapters_mastered'] == 0  # studied != mastered
     assert client.post('/api/python/python-01/progress', json={'completed': False}).status_code == 200
     assert client.get('/api/learning/summary').json()['chapters_studied'] == 1
@@ -86,7 +86,7 @@ def test_course_previews_can_be_recorded_without_faking_full_course_completion(i
     assert client.post('/api/learning/visits', json={'course_id':'r','item_id':'r','kind':'course'}).status_code == 200
     s = client.get('/api/learning/summary').json()
     assert s['last_visited']['course_id'] == 'r'
-    assert s['chapters_available'] == 30
+    assert s['chapters_available'] == 47
     assert s['course_completion_awarded'] is False
 
 

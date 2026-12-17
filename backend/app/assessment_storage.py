@@ -216,11 +216,17 @@ def overview() -> dict:
     python_mastered = [f'python-{i:02d}' for i in range(1, 19)
                       if f'python-{i:02d}' in python_studied
                       and best.get(f'python-{i:02d}-test', {}).get('passed', False)]
+    c_studied = set(course_progress.completed_ids('c'))
+    c_mastered = [f'c-{i:02d}' for i in range(1, 18)
+                 if f'c-{i:02d}' in c_studied and best.get(f'c-{i:02d}-test', {}).get('passed', False)]
     final_passed = bool(best.get('logic-final', {}).get('passed'))
     return {'best_scores': best, 'mastered_logic_chapters': mastered,
             'studied_logic_chapters': sorted(studied), 'weak_topics': weak[:30],
             'submitted_attempt_count': len(rows), 'logic_final_passed': final_passed,
             'mastered_python_chapters': python_mastered, 'studied_python_chapters': sorted(python_studied),
             'python_final_passed': bool(best.get('python-final', {}).get('passed')),
+            'mastered_c_chapters': c_mastered, 'studied_c_chapters': sorted(c_studied),
+            'c_final_passed': bool(best.get('c-final', {}).get('passed')),
+            'c_capstone_status': 'review_required_not_automatically_graded',
             'python_capstone_status': 'review_required_not_automatically_graded',
             'course_completion': 'not_awarded_until_capstone_is_assessed'}

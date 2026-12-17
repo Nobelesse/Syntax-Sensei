@@ -5,7 +5,7 @@ previews have graded items. Planned chapters and capstones remain unavailable.
 No LLM output is used to select correct answers or calculate scores.
 """
 from functools import lru_cache
-from . import course_engine, logic_foundation, python_assessments
+from . import course_engine, logic_foundation, python_assessments, c_assessments
 
 VERSION = 1
 PASS_PERCENT = 70
@@ -150,9 +150,13 @@ def catalog() -> dict[str, dict]:
             'title': f'{cid.upper()} — Introductory Lesson Quiz', 'kind': 'lesson_quiz',
             'version': VERSION, 'passing_percent': PASS_PERCENT, 'status': 'preview_only',
             'questions': _preview_questions(lesson, previews['concepts'][cid])}
-    bank.update(python_assessments.assessments())
-    if len(bank) != 74:
-        raise ValueError('Expected existing 37 assessments and 37 complete Python assessments')
+    # New approved courses extend the catalog. Validate identifiers and each
+    # published bank independently instead of freezing the global count.
+    for course_bank in (python_assessments.assessments(), c_assessments.assessments()):
+        overlapping = set(bank).intersection(course_bank)
+        if overlapping:
+            raise ValueError(f'Duplicate assessment IDs across courses: {sorted(overlapping)}')
+        bank.update(course_bank)
     for a in bank.values():
         ids = [q['id'] for q in a['questions']]
         if len(ids) != len(set(ids)):

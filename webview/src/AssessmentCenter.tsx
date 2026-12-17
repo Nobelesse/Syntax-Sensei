@@ -128,7 +128,7 @@ export default function AssessmentCenter({bridge,onBack,initialAssessmentId}:{br
     <div className="academy-eyebrow">// PHASE 03 · UNIVERSAL ASSESSMENTS · OFFLINE</div>
     <h1>Assessment <span>Center.</span></h1>
     <p className="academy-lead">Test what you know with deterministic grading, detailed explanations, saved results and retakes. No Ollama or internet required.</p>
-    <div className="academy-notice" role="note"><b>Course coverage:</b> Full question banks are available for the 12 Programming Logic chapters and their final examination. Python now offers <b>18 chapter quizzes, 18 chapter tests and a 36-question final</b>. The other eleven tracks offer introductory quizzes only; their full exams will arrive with their complete courses. A final exam pass is not a capstone or course-completion certificate.</div>
+    <div className="academy-notice" role="note"><b>Course coverage:</b> Full question banks are available for the 12 Programming Logic chapters and their final examination. Python now offers <b>18 chapter quizzes, 18 chapter tests and a 36-question final</b>. C now offers 17 chapter quizzes, 17 chapter tests and a 34-question final. The other ten technology tracks offer introductory quizzes only; their full exams will arrive with their complete courses. A final exam pass is not a capstone or course-completion certificate.</div>
     {!bridge&&<p role="alert">Open this from the VS Code extension to connect to the local assessment backend.</p>}
     {error&&<div className="academy-error" role="alert">{error}<button type="button" onClick={()=>setError('')}>Dismiss</button></div>}
     {busy&&<p className="academy-loading" role="status">{busy}</p>}
