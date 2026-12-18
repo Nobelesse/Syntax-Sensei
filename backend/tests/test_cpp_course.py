@@ -39,9 +39,9 @@ def test_study_progress_separate_and_live(client):
     client.post('/api/logic/logic-01/progress',json={'completed':True}).raise_for_status()
     client.post('/api/cpp/cpp-07/progress',json={'completed':True}).raise_for_status()
     data=client.get('/api/learning/summary').json()
-    assert data['chapters_available']==65 and data['chapters_studied']==4
+    assert data['chapters_available']==83 and data['chapters_studied']==4
     assert data['chapters_mastered']==0
-    assert len([t for t in data['tracks'] if t['status']=='full_course'])==4
+    assert len([t for t in data['tracks'] if t['status']=='full_course'])==5
     assert next(t for t in data['tracks'] if t['id']=='cpp')['studied']==1
     assert client.get('/api/c').json()['course']['studied_ids']==['c-04']
     assert client.get('/api/python').json()['course']['studied_ids']==['python-02']
@@ -53,7 +53,7 @@ def test_study_progress_separate_and_live(client):
 
 def test_37_new_cpp_assessments_do_not_expose_answers(client):
     catalog=client.get('/api/assessments').json()['assessments']
-    assert len(catalog)==146
+    assert len(catalog)==183
     assert sum(a['course_id']=='cpp' for a in catalog)==38  # 37 new full-course assessments plus existing introductory preview
     for aid,n in [('cpp-01-quiz',5),('cpp-18-test',15),('cpp-final',36)]:
         meta=client.get(f'/api/assessments/{aid}').json()['assessment']

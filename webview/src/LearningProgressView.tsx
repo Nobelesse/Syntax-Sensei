@@ -10,7 +10,7 @@ export function LearningOverview({ summary, onOpenLearning, onOpenProgress }: {
 }) {
   return <>
     <div className="stat-grid learning-overview-stats" aria-label="All-course learning overview">
-      <div className="stat"><span>CHAPTERS STUDIED</span><strong>{summary ? summary.chapters_studied : '—'}<em> / {summary?.chapters_available ?? 65}</em></strong><small>Python + C + C++ + Programming Logic · published full chapters</small></div>
+      <div className="stat"><span>CHAPTERS STUDIED</span><strong>{summary ? summary.chapters_studied : '—'}<em> / {summary?.chapters_available ?? 83}</em></strong><small>Python + C + C++ + Java + Programming Logic · published full chapters</small></div>
       <div className="stat"><span>CHAPTERS MASTERED</span><strong>{summary?.chapters_mastered ?? '—'}</strong><small>Studied and chapter test passed</small></div>
       <div className="stat"><span>ASSESSMENT ATTEMPTS</span><strong>{summary?.submitted_attempts ?? '—'}</strong><small>{summary?.assessments_passed ?? '—'} distinct assessments passed</small></div>
     </div>
@@ -43,7 +43,7 @@ export default function LearningProgress({ summary, onRefresh, onOpenLearning, o
         <div><span>ASSESSMENTS PASSED</span><strong>{summary.assessments_passed}</strong></div>
       </div>
       <div className="progress-card" aria-label="Published chapter learning progress">
-        <div className="progress-top"><div><span>PUBLISHED FULL CHAPTERS · PYTHON + C + C++ + LOGIC</span><h2>{safePercent(summary.chapters_studied,summary.chapters_available)}% studied</h2></div><strong>{summary.chapters_studied}/{summary.chapters_available}</strong></div>
+        <div className="progress-top"><div><span>PUBLISHED FULL CHAPTERS · PYTHON + C + C++ + JAVA + LOGIC</span><h2>{safePercent(summary.chapters_studied,summary.chapters_available)}% studied</h2></div><strong>{summary.chapters_studied}/{summary.chapters_available}</strong></div>
         <div className="meter large"><div style={{width:`${safePercent(summary.chapters_studied,summary.chapters_available)}%`}} /></div>
         <p className="learning-note">This measures studied markers for currently published full chapters. It is <b>not</b> a completion certificate, quiz score, or a percent of all 220 planned track chapters.</p>
       </div>

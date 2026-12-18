@@ -17,6 +17,7 @@ interface WebviewRequest {
   pythonChapterId?: string;
   cChapterId?: string;
   cppChapterId?: string;
+  javaChapterId?: string;
   itemId?: string;
   visitKind?: string;
   term?: string;
@@ -204,6 +205,22 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
         if(typeof message.cppChapterId!=='string'||typeof message.term!=='string') throw new Error('Invalid C++ glossary request.');
         const data=await this.backend.getCppConcept(message.cppChapterId,message.term);
         await webview.postMessage({type:'cppConcept',data});
+      } else if (message.type === 'getJavaIndex') {
+        const data=await this.backend.getJavaIndex();
+        await webview.postMessage({type:'javaIndex',data});
+      } else if (message.type === 'getJavaChapter') {
+        if(typeof message.javaChapterId!=='string') throw new Error('Invalid Java chapter request.');
+        const data=await this.backend.getJavaChapter(message.javaChapterId);
+        await webview.postMessage({type:'javaChapter',data});
+      } else if (message.type === 'setJavaProgress') {
+        if(typeof message.javaChapterId!=='string'||typeof message.completed!=='boolean') throw new Error('Invalid Java progress.');
+        const data=await this.backend.setJavaProgress(message.javaChapterId,message.completed);
+        await webview.postMessage({type:'javaProgress',data});
+        await this.broadcastLearningSummary();
+      } else if (message.type === 'getJavaConcept') {
+        if(typeof message.javaChapterId!=='string'||typeof message.term!=='string') throw new Error('Invalid Java glossary request.');
+        const data=await this.backend.getJavaConcept(message.javaChapterId,message.term);
+        await webview.postMessage({type:'javaConcept',data});
       } else if (message.type === 'getCIndex') {
         const data = await this.backend.getCIndex();
         await webview.postMessage({type:'cIndex',data});
@@ -327,7 +344,7 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
       }
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
-      const type = ['getLearningSummary','recordLearningVisit'].includes(message.type ?? '') ? 'learningError' : ['getAssessments','getAssessmentOverview','getAssessmentHistory','startAssessment','submitAssessment','getAssessmentAttempt'].includes(message.type ?? '') ? 'assessmentError' : ['getPythonIndex','getPythonChapter','setPythonProgress','getPythonConcept'].includes(message.type ?? '') ? 'pythonError' : ['getCppIndex','getCppChapter','setCppProgress','getCppConcept'].includes(message.type ?? '') ? 'cppError' : ['getCIndex','getCChapter','setCProgress','getCConcept'].includes(message.type ?? '') ? 'cError' : ['getLogicIndex','getLogicChapter','setLogicProgress','getLogicConcept'].includes(message.type ?? '') ? 'logicError' : ['getCourses', 'getCourse', 'getCourseLesson', 'setCourseLessonProgress', 'getReviewedConcept'].includes(message.type ?? '')
+      const type = ['getLearningSummary','recordLearningVisit'].includes(message.type ?? '') ? 'learningError' : ['getAssessments','getAssessmentOverview','getAssessmentHistory','startAssessment','submitAssessment','getAssessmentAttempt'].includes(message.type ?? '') ? 'assessmentError' : ['getPythonIndex','getPythonChapter','setPythonProgress','getPythonConcept'].includes(message.type ?? '') ? 'pythonError' : ['getCppIndex','getCppChapter','setCppProgress','getCppConcept'].includes(message.type ?? '') ? 'cppError' : ['getJavaIndex','getJavaChapter','setJavaProgress','getJavaConcept'].includes(message.type ?? '') ? 'javaError' : ['getCIndex','getCChapter','setCProgress','getCConcept'].includes(message.type ?? '') ? 'cError' : ['getLogicIndex','getLogicChapter','setLogicProgress','getLogicConcept'].includes(message.type ?? '') ? 'logicError' : ['getCourses', 'getCourse', 'getCourseLesson', 'setCourseLessonProgress', 'getReviewedConcept'].includes(message.type ?? '')
         ? 'courseError' : ['aiChat', 'aiChatStream', 'aiStatus', 'aiWarmup'].includes(message.type ?? '')
         ? (message.type === 'aiWarmup' ? 'aiWarmupError' : 'aiError') : 'error';
       await webview.postMessage({ type, message: reason, requestId, operation: message.type });

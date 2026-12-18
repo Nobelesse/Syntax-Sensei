@@ -6,7 +6,7 @@ independently reviewed capstones remain unavailable.
 No LLM output is used to select correct answers or calculate scores.
 """
 from functools import lru_cache
-from . import course_engine, logic_foundation, python_assessments, c_assessments, cpp_assessments
+from . import course_engine, logic_foundation, python_assessments, c_assessments, cpp_assessments, java_assessments
 
 VERSION = 1
 PASS_PERCENT = 70
@@ -153,7 +153,7 @@ def catalog() -> dict[str, dict]:
             'questions': _preview_questions(lesson, previews['concepts'][cid])}
     # New approved courses extend the catalog. Validate identifiers and each
     # published bank independently instead of freezing the global count.
-    for course_bank in (python_assessments.assessments(), c_assessments.assessments(), cpp_assessments.assessments()):
+    for course_bank in (python_assessments.assessments(), c_assessments.assessments(), cpp_assessments.assessments(), java_assessments.assessments()):
         overlapping = set(bank).intersection(course_bank)
         if overlapping:
             raise ValueError(f'Duplicate assessment IDs across courses: {sorted(overlapping)}')

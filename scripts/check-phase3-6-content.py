@@ -38,8 +38,8 @@ def inventory():
         assert len(assessment_bank.for_id(cid+'-quiz')['questions'])==5
         assert len(assessment_bank.for_id(cid+'-test')['questions'])==15
     assert len(assessment_bank.for_id('cpp-final')['questions'])==36
-    assert len(assessment_bank.catalog())==146
-    assert len(set(assessment_bank.catalog()))==146
+    assert len(assessment_bank.catalog())==183
+    assert len(set(assessment_bank.catalog()))==183
     print('PASS: 18 C++ chapters; 90 theory sections; 54 examples; 54 exercises; 243 glossary entries; 37 assessments.')
     return data
 

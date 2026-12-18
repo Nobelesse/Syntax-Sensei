@@ -23,10 +23,10 @@ export function safePercent(done: number, total: number): number {
   return Math.max(0, Math.min(100, Math.round(100 * done / total)));
 }
 export function validLearningSummary(data: LearningSummary | null | undefined): boolean {
-  if (!data || data.progress_basis !== 'published_python_c_cpp_and_logic_chapters_only') return false;
+  if (!data || data.progress_basis !== 'published_python_c_cpp_java_and_logic_chapters_only') return false;
   return Array.isArray(data.tracks) && data.tracks.length === 13 &&
-    data.chapters_available === 65 && data.chapters_studied >= 0 &&
-    data.chapters_studied <= 65;
+    data.chapters_available === 83 && data.chapters_studied >= 0 &&
+    data.chapters_studied <= 83;
 }
 export function relativeTime(value: string): string {
   const d = new Date(value);
