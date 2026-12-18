@@ -468,4 +468,20 @@ export class BackendManager implements vscode.Disposable {
     this.startPromise = undefined;
     this.port = undefined;
   }
+
+  // Phase 3.8 reviewed R course. All learner code remains unexecuted.
+  async getRIndex(): Promise<unknown> { return this.requestRaw('/api/r','GET'); }
+  async getRChapter(id:string): Promise<unknown> {
+    if (!/^r-(0[1-9]|1[0-7])$/.test(id)) throw new Error('Invalid R chapter ID');
+    return this.requestRaw(`/api/r/${encodeURIComponent(id)}`,'GET');
+  }
+  async setRProgress(id:string,completed:boolean): Promise<unknown> {
+    if (!/^r-(0[1-9]|1[0-7])$/.test(id)) throw new Error('Invalid R chapter ID');
+    return this.requestRaw(`/api/r/${encodeURIComponent(id)}/progress`,'POST',{completed});
+  }
+  async getRConcept(id:string,term:string): Promise<unknown> {
+    if (!/^r-(0[1-9]|1[0-7])$/.test(id)||!term||term.length>80) throw new Error('Invalid R definition request');
+    return this.requestRaw(`/api/r-concept?chapter_id=${encodeURIComponent(id)}&term=${encodeURIComponent(term)}`,'GET');
+  }
+
 }

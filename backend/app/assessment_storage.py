@@ -226,6 +226,9 @@ def overview() -> dict:
     java_mastered = [f'java-{i:02d}' for i in range(1, 19)
                      if f'java-{i:02d}' in java_studied
                      and best.get(f'java-{i:02d}-test', {}).get('passed', False)]
+    r_studied = set(course_progress.completed_ids('r'))
+    r_mastered = [f'r-{i:02d}' for i in range(1, 18)
+                 if f'r-{i:02d}' in r_studied and best.get(f'r-{i:02d}-test', {}).get('passed', False)]
     final_passed = bool(best.get('logic-final', {}).get('passed'))
     return {'best_scores': best, 'mastered_logic_chapters': mastered,
             'studied_logic_chapters': sorted(studied), 'weak_topics': weak[:30],
@@ -241,5 +244,8 @@ def overview() -> dict:
             'mastered_java_chapters': java_mastered, 'studied_java_chapters': sorted(java_studied),
             'java_final_passed': bool(best.get('java-final', {}).get('passed')),
             'java_capstone_status': 'review_required_not_automatically_graded',
+            'mastered_r_chapters': r_mastered, 'studied_r_chapters': sorted(r_studied),
+            'r_final_passed': bool(best.get('r-final', {}).get('passed')),
+            'r_capstone_status': 'review_required_not_automatically_graded',
             'python_capstone_status': 'review_required_not_automatically_graded',
             'course_completion': 'not_awarded_until_capstone_is_assessed'}

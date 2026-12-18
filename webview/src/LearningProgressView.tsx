@@ -10,7 +10,7 @@ export function LearningOverview({ summary, onOpenLearning, onOpenProgress }: {
 }) {
   return <>
     <div className="stat-grid learning-overview-stats" aria-label="All-course learning overview">
-      <div className="stat"><span>CHAPTERS STUDIED</span><strong>{summary ? summary.chapters_studied : '—'}<em> / {summary?.chapters_available ?? 83}</em></strong><small>Python + C + C++ + Java + Programming Logic · published full chapters</small></div>
+      <div className="stat"><span>CHAPTERS STUDIED</span><strong>{summary ? summary.chapters_studied : '—'}<em> / {summary?.chapters_available ?? 100}</em></strong><small>Python + C + C++ + Java + R + Programming Logic · published full chapters</small></div>
       <div className="stat"><span>CHAPTERS MASTERED</span><strong>{summary?.chapters_mastered ?? '—'}</strong><small>Studied and chapter test passed</small></div>
       <div className="stat"><span>ASSESSMENT ATTEMPTS</span><strong>{summary?.submitted_attempts ?? '—'}</strong><small>{summary?.assessments_passed ?? '—'} distinct assessments passed</small></div>
     </div>

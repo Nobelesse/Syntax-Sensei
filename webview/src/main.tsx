@@ -314,8 +314,8 @@ function App() {
             <LearningOverview summary={learningSummary} onOpenLearning={showLearning} onOpenProgress={()=>setPage('progress')} />
             <div className="section-heading"><h2>Build your momentum</h2><span>Choose what to explore next</span></div>
             <div className="quick-actions"><button onClick={() => setPage('ai')}><span>⌘</span><strong>Ask the mentor</strong><small>Explain, debug or get a hint</small><b>↗</b></button><button onClick={() => setPage('courses')}><span>&lt;/&gt;</span><strong>Explore Course Academy</strong><small>12 tracks and the logic foundation</small><b>↗</b></button></div>
-            <div className="section-heading"><h2>Learning Academy</h2><span>Python + C + C++ + Java + Logic · offline learning</span></div>
-            <div className="quick-actions"><button onClick={() => setPage('courses')}><span>⌘</span><strong>Browse all 12 tracks</strong><small>Complete Python, C, C++ and Java courses, logic and other previews</small><b>↗</b></button></div>
+            <div className="section-heading"><h2>Learning Academy</h2><span>Python + C + C++ + Java + R + Logic · offline learning</span></div>
+            <div className="quick-actions"><button onClick={() => setPage('courses')}><span>⌘</span><strong>Browse all 12 tracks</strong><small>Complete Python, C, C++, Java and R courses, logic and other previews</small><b>↗</b></button></div>
             <div className="section-heading upcoming-heading"><h2>On the roadmap</h2><span>Planned features — not available yet</span></div>
             <div className="features">{planned.slice(0,4).map(f => <div className="feature" key={f.title}><div className="feature-icon">{f.icon}</div><strong>{f.title}</strong><p>{f.desc}</p><small>{f.phase} · Planned</small></div>)}</div>
           </>}

@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from . import ollama_client
 from .content import LESSONS, LESSON_IDS
 from .database import completed_lesson_ids, initialize, set_completed
-from . import course_engine, course_progress, logic_foundation, logic_progress, assessment_bank, assessment_storage, python_curriculum, c_curriculum, cpp_curriculum, java_curriculum, learning_tracker
+from . import course_engine, course_progress, logic_foundation, logic_progress, assessment_bank, assessment_storage, python_curriculum, c_curriculum, cpp_curriculum, java_curriculum, r_curriculum, learning_tracker
 
 
 @asynccontextmanager
@@ -432,3 +432,34 @@ def java_concept(chapter_id: str, term: str = Query(min_length=1, max_length=80)
     if concept is None:
         raise HTTPException(status_code=404, detail='No reviewed explanation for this Java selection')
     return {'concept': concept, 'source': 'reviewed_offline_java_chapter'}
+
+
+# Phase 3.8 — offline R programming. Base-R examples execute only on the learner's
+# explicit request outside the extension, never in a lesson/assessment endpoint.
+@app.get('/api/r')
+def r_course_index() -> dict:
+    return {'course':r_curriculum.index(),'release':'phase3.8'}
+
+@app.get('/api/r/{chapter_id}')
+def r_course_chapter(chapter_id: str) -> dict:
+    chapter=r_curriculum.chapter_by_id(chapter_id)
+    if chapter is None:
+        raise HTTPException(status_code=404, detail='Unknown R chapter')
+    return {'chapter':chapter,'studied':chapter_id in course_progress.completed_ids('r')}
+
+@app.post('/api/r/{chapter_id}/progress')
+def r_course_progress(chapter_id: str,data: ProgressUpdate) -> dict:
+    if r_curriculum.chapter_by_id(chapter_id) is None:
+        raise HTTPException(status_code=404,detail='Unknown R chapter')
+    course_progress.mark_lesson(chapter_id,'r',data.completed)
+    return {'studied_ids':[x for x in course_progress.completed_ids('r') if r_curriculum.chapter_by_id(x)],
+            'course_id':'r','status':'studied_only_until_chapter_test_passed'}
+
+@app.get('/api/r-concept')
+def r_course_concept(chapter_id: str,term: str=Query(min_length=1,max_length=80)) -> dict:
+    if r_curriculum.chapter_by_id(chapter_id) is None:
+        raise HTTPException(status_code=404,detail='Unknown R chapter')
+    concept=r_curriculum.concept_for(chapter_id,term)
+    if concept is None:
+        raise HTTPException(status_code=404,detail='No reviewed definition for this exact R selection')
+    return {'concept':concept,'source':'reviewed_offline_r_chapter'}

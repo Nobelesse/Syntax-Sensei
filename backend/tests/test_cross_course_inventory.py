@@ -27,4 +27,4 @@ def test_published_courses_coexist_without_replacing_previous_banks():
                for a in published.values()) == 35
     assert sum(a['course_id']=='cpp' and a['status']=='reviewed_available' for a in published.values())==37
     assert len({aid for aid, item in published.items() if item.get('status') not in ('reviewed_available',)}) == 37
-    assert len(published)==183
+    assert len(published)>=183

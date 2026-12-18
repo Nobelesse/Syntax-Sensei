@@ -18,18 +18,18 @@ def isolated_db(tmp_path, monkeypatch):
         yield client, target
 
 
-def test_initial_summary_uses_83_published_full_chapters_not_3_preview_lessons(isolated_db):
+def test_initial_summary_uses_100_published_full_chapters_not_3_preview_lessons(isolated_db):
     client, _ = isolated_db
     r = client.get('/api/learning/summary')
     assert r.status_code == 200
     data = r.json()
-    assert data['chapters_available'] == 83
+    assert data['chapters_available'] == 100
     assert data['chapters_studied'] == 0
     assert data['legacy_python_total'] == 3
-    assert data['progress_basis'] == 'published_python_c_cpp_java_and_logic_chapters_only'
+    assert data['progress_basis'] == 'published_python_c_cpp_java_r_and_logic_chapters_only'
     assert len(data['tracks']) == 13
-    assert len([t for t in data['tracks'] if t['status'] == 'full_course']) == 5
-    assert len([t for t in data['tracks'] if t['status'] == 'introductory_preview']) == 8
+    assert len([t for t in data['tracks'] if t['status'] == 'full_course']) == 6
+    assert len([t for t in data['tracks'] if t['status'] == 'introductory_preview']) == 7
     assert data['course_completion_awarded'] is False
 
 
@@ -39,7 +39,7 @@ def test_real_studied_markers_update_course_wide_summary(isolated_db):
     assert client.post('/api/logic/logic-01/progress', json={'completed': True}).status_code == 200
     result = client.get('/api/learning/summary').json()
     assert result['chapters_studied'] == 2
-    assert result['study_percent'] == round(200 / 83)
+    assert result['study_percent'] == round(200 / 100)
     assert result['tracks'][0]['studied'] == 1
     assert next(t for t in result['tracks'] if t['id']=='logic')['studied'] == 1
     assert result['chapters_mastered'] == 0  # studied != mastered
@@ -86,7 +86,7 @@ def test_course_previews_can_be_recorded_without_faking_full_course_completion(i
     assert client.post('/api/learning/visits', json={'course_id':'r','item_id':'r','kind':'course'}).status_code == 200
     s = client.get('/api/learning/summary').json()
     assert s['last_visited']['course_id'] == 'r'
-    assert s['chapters_available'] == 83
+    assert s['chapters_available'] == 100
     assert s['course_completion_awarded'] is False
 
 

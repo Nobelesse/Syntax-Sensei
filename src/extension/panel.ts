@@ -18,6 +18,7 @@ interface WebviewRequest {
   cChapterId?: string;
   cppChapterId?: string;
   javaChapterId?: string;
+  rChapterId?: string;
   itemId?: string;
   visitKind?: string;
   term?: string;
@@ -205,6 +206,22 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
         if(typeof message.cppChapterId!=='string'||typeof message.term!=='string') throw new Error('Invalid C++ glossary request.');
         const data=await this.backend.getCppConcept(message.cppChapterId,message.term);
         await webview.postMessage({type:'cppConcept',data});
+      } else if (message.type === 'getRIndex') {
+        const data=await this.backend.getRIndex();
+        await webview.postMessage({type:'rIndex',data});
+      } else if (message.type === 'getRChapter') {
+        if(typeof message.rChapterId!=='string') throw new Error('Invalid R chapter request.');
+        const data=await this.backend.getRChapter(message.rChapterId);
+        await webview.postMessage({type:'rChapter',data});
+      } else if (message.type === 'setRProgress') {
+        if(typeof message.rChapterId!=='string'||typeof message.completed!=='boolean') throw new Error('Invalid R study progress.');
+        const data=await this.backend.setRProgress(message.rChapterId,message.completed);
+        await webview.postMessage({type:'rProgress',data});
+        await this.broadcastLearningSummary();
+      } else if (message.type === 'getRConcept') {
+        if(typeof message.rChapterId!=='string'||typeof message.term!=='string') throw new Error('Invalid R glossary request.');
+        const data=await this.backend.getRConcept(message.rChapterId,message.term);
+        await webview.postMessage({type:'rConcept',data});
       } else if (message.type === 'getJavaIndex') {
         const data=await this.backend.getJavaIndex();
         await webview.postMessage({type:'javaIndex',data});
@@ -344,7 +361,7 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
       }
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
-      const type = ['getLearningSummary','recordLearningVisit'].includes(message.type ?? '') ? 'learningError' : ['getAssessments','getAssessmentOverview','getAssessmentHistory','startAssessment','submitAssessment','getAssessmentAttempt'].includes(message.type ?? '') ? 'assessmentError' : ['getPythonIndex','getPythonChapter','setPythonProgress','getPythonConcept'].includes(message.type ?? '') ? 'pythonError' : ['getCppIndex','getCppChapter','setCppProgress','getCppConcept'].includes(message.type ?? '') ? 'cppError' : ['getJavaIndex','getJavaChapter','setJavaProgress','getJavaConcept'].includes(message.type ?? '') ? 'javaError' : ['getCIndex','getCChapter','setCProgress','getCConcept'].includes(message.type ?? '') ? 'cError' : ['getLogicIndex','getLogicChapter','setLogicProgress','getLogicConcept'].includes(message.type ?? '') ? 'logicError' : ['getCourses', 'getCourse', 'getCourseLesson', 'setCourseLessonProgress', 'getReviewedConcept'].includes(message.type ?? '')
+      const type = ['getLearningSummary','recordLearningVisit'].includes(message.type ?? '') ? 'learningError' : ['getAssessments','getAssessmentOverview','getAssessmentHistory','startAssessment','submitAssessment','getAssessmentAttempt'].includes(message.type ?? '') ? 'assessmentError' : ['getPythonIndex','getPythonChapter','setPythonProgress','getPythonConcept'].includes(message.type ?? '') ? 'pythonError' : ['getCppIndex','getCppChapter','setCppProgress','getCppConcept'].includes(message.type ?? '') ? 'cppError' : ['getRIndex','getRChapter','setRProgress','getRConcept'].includes(message.type ?? '') ? 'rError' : ['getJavaIndex','getJavaChapter','setJavaProgress','getJavaConcept'].includes(message.type ?? '') ? 'javaError' : ['getCIndex','getCChapter','setCProgress','getCConcept'].includes(message.type ?? '') ? 'cError' : ['getLogicIndex','getLogicChapter','setLogicProgress','getLogicConcept'].includes(message.type ?? '') ? 'logicError' : ['getCourses', 'getCourse', 'getCourseLesson', 'setCourseLessonProgress', 'getReviewedConcept'].includes(message.type ?? '')
         ? 'courseError' : ['aiChat', 'aiChatStream', 'aiStatus', 'aiWarmup'].includes(message.type ?? '')
         ? (message.type === 'aiWarmup' ? 'aiWarmupError' : 'aiError') : 'error';
       await webview.postMessage({ type, message: reason, requestId, operation: message.type });

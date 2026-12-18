@@ -33,6 +33,7 @@ interface Overview { mastered_logic_chapters:string[]; weak_topics:{topic:string
   mastered_c_chapters?:string[];c_final_passed?:boolean;
   mastered_cpp_chapters?:string[];cpp_final_passed?:boolean;
   mastered_java_chapters?:string[];java_final_passed?:boolean;
+  mastered_r_chapters?:string[];r_final_passed?:boolean;
   mastered_python_chapters?:string[];python_final_passed?:boolean;python_capstone_status?:string }
 
 export function answeredCount(questions: AssessmentQuestion[], answers: Record<string,AnswerValue>): number {
@@ -132,6 +133,9 @@ export default function AssessmentCenter({bridge,onBack,initialAssessmentId}:{br
   const javaQuizzes=items.filter(a=>a.course_id==='java'&&a.kind==='lesson_quiz'&&a.status==='reviewed_available');
   const javaTests=items.filter(a=>a.course_id==='java'&&a.kind==='chapter_test');
   const javaFinal=items.filter(a=>a.course_id==='java'&&a.kind==='course_final');
+  const rQuizzes=items.filter(a=>a.course_id==='r'&&a.kind==='lesson_quiz'&&a.status==='reviewed_available');
+  const rTests=items.filter(a=>a.course_id==='r'&&a.kind==='chapter_test');
+  const rFinal=items.filter(a=>a.course_id==='r'&&a.kind==='course_final');
   const previews=items.filter(a=>a.status==='preview_only');
   const selected=items.find(a=>a.id===attempt?.assessment_id);
   const submitted=attempt?.status==='submitted';
@@ -140,7 +144,7 @@ export default function AssessmentCenter({bridge,onBack,initialAssessmentId}:{br
     <div className="academy-eyebrow">// PHASE 03 · UNIVERSAL ASSESSMENTS · OFFLINE</div>
     <h1>Assessment <span>Center.</span></h1>
     <p className="academy-lead">Test what you know with deterministic grading, detailed explanations, saved results and retakes. No Ollama or internet required.</p>
-    <div className="academy-notice" role="note"><b>Course coverage:</b> Full question banks are available for the 12 Programming Logic chapters and their final examination. Python now offers <b>18 chapter quizzes, 18 chapter tests and a 36-question final</b>. C offers 17 chapter quizzes, 17 chapter tests and a 34-question final. C++ offers 18 chapter quizzes, 18 chapter tests and a 36-question final. The other nine technology tracks offer introductory quizzes only; their full exams will arrive with their complete courses. A final exam pass is not a capstone or course-completion certificate.</div>
+    <div className="academy-notice" role="note"><b>Course coverage:</b> Full question banks are available for the 12 Programming Logic chapters and their final examination. Python now offers <b>18 chapter quizzes, 18 chapter tests and a 36-question final</b>. C offers 17 chapter quizzes, 17 chapter tests and a 34-question final. C++ and Java each offer 18 chapter quizzes, 18 chapter tests and a 36-question final. R adds 17 chapter quizzes, 17 chapter tests and a 34-question final. The other seven technology tracks offer introductory quizzes only; their full exams will arrive with their complete courses. A final exam pass is not a capstone or course-completion certificate.</div>
     {!bridge&&<p role="alert">Open this from the VS Code extension to connect to the local assessment backend.</p>}
     {error&&<div className="academy-error" role="alert">{error}<button type="button" onClick={()=>setError('')}>Dismiss</button></div>}
     {busy&&<p className="academy-loading" role="status">{busy}</p>}
@@ -191,11 +195,12 @@ export default function AssessmentCenter({bridge,onBack,initialAssessmentId}:{br
         <p>{overview?.mastered_c_chapters?.length??0} of 17 C chapters mastered · C final: {overview?.c_final_passed?'Passed':'Not passed'} · Capstone requires review</p>
         <p>{overview?.mastered_cpp_chapters?.length??0} of 18 C++ chapters mastered · C++ final: {overview?.cpp_final_passed?'Passed':'Not passed'} · Capstone requires independent review</p>
         <p>{overview?.mastered_java_chapters?.length??0} of 18 Java chapters mastered · Java final: {overview?.java_final_passed?'Passed':'Not passed'} · Capstone requires independent review</p>
+        <p>{overview?.mastered_r_chapters?.length??0} of 17 R chapters mastered · R final: {overview?.r_final_passed?'Passed':'Not passed'} · Capstone requires independent review</p>
         <p className="academy-help">Mastery requires both a studied chapter marker and a passing chapter test. A passed final never awards course completion without the capstone.</p>
         {overview?.weak_topics?.length?<details><summary>Topics to revise ({overview.weak_topics.length})</summary><ul>{overview.weak_topics.slice(0,12).map(t=><li key={t.topic}>{t.topic} — {t.accuracy_percent}% ({t.correct}/{t.attempted})</li>)}</ul></details>:<p className="academy-help">No weak topics recorded yet. Take an assessment to begin tracking them.</p>}
         {history.length>0&&<details><summary>Previous attempts ({history.length} most recent)</summary><ul>{history.slice(0,30).map(h=><li key={h.attempt_id}>{h.assessment_id} — {h.earned_points}/{h.total_points} — {h.passed?'Passed':'Needs revision'} · {new Date(h.submitted_at).toLocaleString()} <button type="button" disabled={Boolean(busy)} onClick={()=>reviewSaved(h.attempt_id)}>Review explanations</button></li>)}</ul></details>}
       </section>
-      {([["Logic lesson quizzes",logicQuiz],["Logic chapter tests",chapterTests],["Programming Logic final",final],["Python · lesson quizzes",pythonQuizzes],["Python · chapter tests",pythonTests],["Python · final examination",pythonFinal],["C · lesson quizzes",cQuizzes],["C · chapter tests",cTests],["C · final examination",cFinal],["C++ · lesson quizzes",cppQuizzes],["C++ · chapter tests",cppTests],["C++ · final examination",cppFinal],["Java · lesson quizzes",javaQuizzes],["Java · chapter tests",javaTests],["Java · final examination",javaFinal],["12 original introductory previews",previews]] as [string,AssessmentMeta[]][]).map(([heading,group])=><details className="assessment-group" key={heading} open={heading==='Logic lesson quizzes'}>
+      {([["Logic lesson quizzes",logicQuiz],["Logic chapter tests",chapterTests],["Programming Logic final",final],["Python · lesson quizzes",pythonQuizzes],["Python · chapter tests",pythonTests],["Python · final examination",pythonFinal],["C · lesson quizzes",cQuizzes],["C · chapter tests",cTests],["C · final examination",cFinal],["C++ · lesson quizzes",cppQuizzes],["C++ · chapter tests",cppTests],["C++ · final examination",cppFinal],["Java · lesson quizzes",javaQuizzes],["Java · chapter tests",javaTests],["Java · final examination",javaFinal],["R · lesson quizzes",rQuizzes],["R · chapter tests",rTests],["R · final examination",rFinal],["12 original introductory previews",previews]] as [string,AssessmentMeta[]][]).map(([heading,group])=><details className="assessment-group" key={heading} open={heading==='Logic lesson quizzes'}>
         <summary>{heading} ({group.length})</summary>
         <div className="assessment-list">{group.map(a=><div className="assessment-list-entry" key={a.id}><div><strong>{a.title}</strong><small>{a.question_count} questions · pass {a.passing_percent}% · {a.status==='preview_only'?'Introduction only':'Reviewed course material'}</small></div><button type="button" disabled={Boolean(busy)} onClick={()=>start(a.id)}>Start / Retake</button></div>)}</div>
       </details>)}

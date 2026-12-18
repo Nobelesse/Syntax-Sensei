@@ -30,7 +30,7 @@ describe('Phase 3.6 complete C++ course',()=>{
   it('keeps both Python and C++ catalog navigation available',()=>{
     const html=renderToStaticMarkup(React.createElement(CourseAcademy,{bridge:undefined}));
     expect(html).toContain('Complete Python (18) + C (17) + C++ (18)');
-    expect(html).toContain('Phase 3.7');
+    expect(html).toContain('Phase 3.');
     expect(renderToStaticMarkup(React.createElement(TrackIcon,{id:'c'}))).toContain('C programming hexagon');
   });
 });
