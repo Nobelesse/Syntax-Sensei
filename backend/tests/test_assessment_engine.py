@@ -33,10 +33,10 @@ def test_inventory_all_12_tracks_with_scoped_assessments(client):
     d=client.get('/api/assessments').json()
     assessments=d['assessments']
     assert d['offline'] is True
-    assert len(assessments)==109
-    assert sum(a['kind']=='lesson_quiz' for a in assessments)==59
-    assert sum(a['kind']=='chapter_test' for a in assessments)==47
-    assert sum(a['kind']=='course_final' for a in assessments)==3
+    assert len(assessments)==146
+    assert sum(a['kind']=='lesson_quiz' for a in assessments)==77
+    assert sum(a['kind']=='chapter_test' for a in assessments)==65
+    assert sum(a['kind']=='course_final' for a in assessments)==4
     assert {a['course_id'] for a in assessments}=={'logic','python','java','c','cpp','r','javascript','html','css','sql','excel','powerbi','statistics'}
     assert all(a['passing_percent']==70 for a in assessments)
     assert all(a['question_count']==(15 if a['kind']=='chapter_test' else (34 if a['id']=='c-final' else 36) if a['kind']=='course_final' else 5) for a in assessments)

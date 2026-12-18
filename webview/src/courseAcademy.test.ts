@@ -25,7 +25,8 @@ describe('Phase 3.1 course academy', () => {
   });
   it('shows honest preview scope when rendered outside VS Code', () => {
     const html=renderToStaticMarkup(React.createElement(CourseAcademy, {bridge:undefined}));
-    expect(html).toContain('Phase 3.5');
+    expect(html).toContain('Phase 3.6');
+    expect(html).toContain('C++ (18)');
     expect(html).toContain('Complete Python');
     expect(html).toContain('C (17)');
     expect(html).toContain('later approved milestones');

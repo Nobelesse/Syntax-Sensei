@@ -284,6 +284,21 @@ export class BackendManager implements vscode.Disposable {
     return this.requestRaw(`/api/attempts/${attemptId}/submit`, 'POST', { answers });
   }
 
+  // Phase 3.6 complete offline C++20 course.
+  async getCppIndex(): Promise<unknown> { return this.requestRaw('/api/cpp','GET'); }
+  async getCppChapter(id:string): Promise<unknown> {
+    if (!/^cpp-(0[1-9]|1[0-8])$/.test(id)) throw new Error('Invalid C++ chapter ID');
+    return this.requestRaw(`/api/cpp/${encodeURIComponent(id)}`,'GET');
+  }
+  async setCppProgress(id:string,completed:boolean): Promise<unknown> {
+    if (!/^cpp-(0[1-9]|1[0-8])$/.test(id)) throw new Error('Invalid C++ chapter ID');
+    return this.requestRaw(`/api/cpp/${encodeURIComponent(id)}/progress`,'POST',{completed});
+  }
+  async getCppConcept(id:string,term:string): Promise<unknown> {
+    if (!/^cpp-(0[1-9]|1[0-8])$/.test(id)||!term||term.length>80) throw new Error('Invalid C++ concept request');
+    return this.requestRaw(`/api/cpp-concept?chapter_id=${encodeURIComponent(id)}&term=${encodeURIComponent(term)}`,'GET');
+  }
+
   // Phase 3.5 complete offline C course.
   async getCIndex(): Promise<unknown> {
     await this.ensureRunning(); return this.requestRaw('/api/c', 'GET');

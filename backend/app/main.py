@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from . import ollama_client
 from .content import LESSONS, LESSON_IDS
 from .database import completed_lesson_ids, initialize, set_completed
-from . import course_engine, course_progress, logic_foundation, logic_progress, assessment_bank, assessment_storage, python_curriculum, c_curriculum, learning_tracker
+from . import course_engine, course_progress, logic_foundation, logic_progress, assessment_bank, assessment_storage, python_curriculum, c_curriculum, cpp_curriculum, learning_tracker
 
 
 @asynccontextmanager
@@ -74,7 +74,7 @@ def bootstrap() -> dict:
             "code_explanation": "available_local_ai_preview",
             "bug_assistance": "available_local_ai_preview",
             "guided_hints": "available_local_ai_preview",
-            "full_courses": "python_and_c_published_other_tracks_preview",
+            "full_courses": "python_c_cpp_published_other_tracks_preview",
             "course_catalog": "available_phase_3_1_preview",
             "quizzes": "available_offline_phase_3_3",
         },
@@ -238,8 +238,8 @@ class AssessmentSubmission(BaseModel):
 @app.get("/api/assessments")
 def assessment_catalog() -> dict:
     return {"assessments": assessment_bank.available_assessments(),
-            "release": "phase3.5", "offline": True,
-            "scope_note": "Logic Foundation, Python, and C tests/finals published. Other tracks remain introductory previews; capstone review is separate.",
+            "release": "phase3.6", "offline": True,
+            "scope_note": "Logic Foundation, Python, C, and C++ tests/finals published. Remaining tracks retain introductory previews; capstone review is separate.",
             "passing_percent": assessment_bank.PASS_PERCENT}
 
 
@@ -371,3 +371,33 @@ def c_concept(chapter_id: str, term: str = Query(min_length=1,max_length=80)) ->
     if concept is None:
         raise HTTPException(status_code=404, detail='No reviewed explanation for this C selection')
     return {'concept': concept, 'source': 'reviewed_offline_c_chapter'}
+
+# Phase 3.6 — approved complete C++20 course. Existing data and assessment
+# identifiers remain unchanged; C++ progress uses the existing SQLite table.
+@app.get('/api/cpp')
+def cpp_course_index() -> dict:
+    return {'course': cpp_curriculum.index(), 'release': 'phase3.6'}
+
+@app.get('/api/cpp/{chapter_id}')
+def cpp_course_chapter(chapter_id: str) -> dict:
+    chapter=cpp_curriculum.chapter_by_id(chapter_id)
+    if chapter is None:
+        raise HTTPException(status_code=404,detail='Unknown C++ chapter')
+    return {'chapter':chapter,'studied':chapter_id in course_progress.completed_ids('cpp')}
+
+@app.post('/api/cpp/{chapter_id}/progress')
+def cpp_course_progress(chapter_id: str, data: ProgressUpdate) -> dict:
+    if cpp_curriculum.chapter_by_id(chapter_id) is None:
+        raise HTTPException(status_code=404,detail='Unknown C++ chapter')
+    course_progress.mark_lesson(chapter_id,'cpp',data.completed)
+    return {'studied_ids':[x for x in course_progress.completed_ids('cpp') if cpp_curriculum.chapter_by_id(x)],
+            'course_id':'cpp','status':'studied_only_until_chapter_test_passed'}
+
+@app.get('/api/cpp-concept')
+def cpp_concept(chapter_id: str,term: str=Query(min_length=1,max_length=80)) -> dict:
+    if cpp_curriculum.chapter_by_id(chapter_id) is None:
+        raise HTTPException(status_code=404,detail='Unknown C++ chapter')
+    concept=cpp_curriculum.concept_for(chapter_id,term)
+    if concept is None:
+        raise HTTPException(status_code=404,detail='No reviewed C++ explanation for this selection')
+    return {'concept':concept,'source':'reviewed_offline_cpp_chapter'}

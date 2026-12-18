@@ -41,10 +41,10 @@ def test_previous_study_data_separate_and_live_progress(client):
     client.post('/api/logic/logic-01/progress',json={'completed':True}).raise_for_status()
     client.post('/api/c/c-04/progress',json={'completed':True}).raise_for_status()
     s=client.get('/api/learning/summary').json()
-    assert s['chapters_available']==47 and s['chapters_studied']==3
-    assert s['progress_basis']=='published_python_c_and_logic_chapters_only'
+    assert s['chapters_available']==65 and s['chapters_studied']==3
+    assert s['progress_basis']=='published_python_c_cpp_and_logic_chapters_only'
     assert s['chapters_mastered']==0
-    assert [t for t in s['tracks'] if t['status']=='full_course'].__len__()==3
+    assert [t for t in s['tracks'] if t['status']=='full_course'].__len__()==4
     assert [t for t in s['tracks'] if t['id']=='c'][0]['studied']==1
     assert client.get('/api/python').json()['course']['studied_ids']==['python-02']
     client.post('/api/c/c-04/progress',json={'completed':False}).raise_for_status()
@@ -53,7 +53,7 @@ def test_previous_study_data_separate_and_live_progress(client):
 
 def test_assessments_complete_and_no_answer_exposure(client):
     full=client.get('/api/assessments').json()['assessments']
-    assert len(full)==109
+    assert len(full)==146
     c_assess=[a for a in full if a['course_id']=='c' and a['status']=='reviewed_available']
     assert len(c_assess)==35
     for aid,count in [('c-01-quiz',5),('c-01-test',15),('c-final',34)]:

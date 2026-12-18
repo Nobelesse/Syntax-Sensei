@@ -16,6 +16,7 @@ interface WebviewRequest {
   logicChapterId?: string;
   pythonChapterId?: string;
   cChapterId?: string;
+  cppChapterId?: string;
   itemId?: string;
   visitKind?: string;
   term?: string;
@@ -187,6 +188,22 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
         }
         const data = await this.backend.getLogicConcept(message.logicChapterId, message.term);
         await webview.postMessage({ type: 'logicConcept', data });
+      } else if (message.type === 'getCppIndex') {
+        const data=await this.backend.getCppIndex();
+        await webview.postMessage({type:'cppIndex',data});
+      } else if (message.type === 'getCppChapter') {
+        if(typeof message.cppChapterId!=='string') throw new Error('Invalid C++ chapter request.');
+        const data=await this.backend.getCppChapter(message.cppChapterId);
+        await webview.postMessage({type:'cppChapter',data});
+      } else if (message.type === 'setCppProgress') {
+        if(typeof message.cppChapterId!=='string'||typeof message.completed!=='boolean') throw new Error('Invalid C++ progress.');
+        const data=await this.backend.setCppProgress(message.cppChapterId,message.completed);
+        await webview.postMessage({type:'cppProgress',data});
+        await this.broadcastLearningSummary();
+      } else if (message.type === 'getCppConcept') {
+        if(typeof message.cppChapterId!=='string'||typeof message.term!=='string') throw new Error('Invalid C++ glossary request.');
+        const data=await this.backend.getCppConcept(message.cppChapterId,message.term);
+        await webview.postMessage({type:'cppConcept',data});
       } else if (message.type === 'getCIndex') {
         const data = await this.backend.getCIndex();
         await webview.postMessage({type:'cIndex',data});
@@ -310,7 +327,7 @@ export class SenseiPanel implements vscode.WebviewViewProvider {
       }
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
-      const type = ['getLearningSummary','recordLearningVisit'].includes(message.type ?? '') ? 'learningError' : ['getAssessments','getAssessmentOverview','getAssessmentHistory','startAssessment','submitAssessment','getAssessmentAttempt'].includes(message.type ?? '') ? 'assessmentError' : ['getPythonIndex','getPythonChapter','setPythonProgress','getPythonConcept'].includes(message.type ?? '') ? 'pythonError' : ['getCIndex','getCChapter','setCProgress','getCConcept'].includes(message.type ?? '') ? 'cError' : ['getLogicIndex','getLogicChapter','setLogicProgress','getLogicConcept'].includes(message.type ?? '') ? 'logicError' : ['getCourses', 'getCourse', 'getCourseLesson', 'setCourseLessonProgress', 'getReviewedConcept'].includes(message.type ?? '')
+      const type = ['getLearningSummary','recordLearningVisit'].includes(message.type ?? '') ? 'learningError' : ['getAssessments','getAssessmentOverview','getAssessmentHistory','startAssessment','submitAssessment','getAssessmentAttempt'].includes(message.type ?? '') ? 'assessmentError' : ['getPythonIndex','getPythonChapter','setPythonProgress','getPythonConcept'].includes(message.type ?? '') ? 'pythonError' : ['getCppIndex','getCppChapter','setCppProgress','getCppConcept'].includes(message.type ?? '') ? 'cppError' : ['getCIndex','getCChapter','setCProgress','getCConcept'].includes(message.type ?? '') ? 'cError' : ['getLogicIndex','getLogicChapter','setLogicProgress','getLogicConcept'].includes(message.type ?? '') ? 'logicError' : ['getCourses', 'getCourse', 'getCourseLesson', 'setCourseLessonProgress', 'getReviewedConcept'].includes(message.type ?? '')
         ? 'courseError' : ['aiChat', 'aiChatStream', 'aiStatus', 'aiWarmup'].includes(message.type ?? '')
         ? (message.type === 'aiWarmup' ? 'aiWarmupError' : 'aiError') : 'error';
       await webview.postMessage({ type, message: reason, requestId, operation: message.type });

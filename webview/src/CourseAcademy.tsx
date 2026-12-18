@@ -5,6 +5,7 @@ import LogicFoundation from './LogicFoundation';
 import AssessmentCenter from './AssessmentCenter';
 import PythonCourse from './PythonCourse';
 import CCourse from './CCourse';
+import CppCourse from './CppCourse';
 import { resetLearningScroll } from './learningScroll';
 import type { LearningVisit } from './learningProgress';
 
@@ -51,6 +52,8 @@ export default function CourseAcademy({ bridge, onOpenLegacyPython, initialResum
   const [showLogic, setShowLogic] = useState(false);
   const [showPython, setShowPython] = useState(false);
   const [showC,setShowC]=useState(false);
+  const [showCpp,setShowCpp]=useState(false);
+  const [cppChapterId,setCppChapterId]=useState(initialResume?.kind==='chapter'&&initialResume.course_id==='cpp'?initialResume.item_id:'cpp-01');
   const [cChapterId,setCChapterId]=useState(initialResume?.kind==='chapter'&&initialResume.course_id==='c'?initialResume.item_id:'c-01');
   const [pythonChapterId,setPythonChapterId]=useState(initialResume?.kind==='chapter'&&initialResume.course_id==='python'?initialResume.item_id:'python-01');
   const [logicChapterId,setLogicChapterId]=useState<string|null>(initialResume?.kind==='chapter'&&initialResume.course_id==='logic'?initialResume.item_id:null);
@@ -117,6 +120,8 @@ export default function CourseAcademy({ bridge, onOpenLegacyPython, initialResum
       setShowPython(true);
     } else if(initialResume.course_id==='c') {
       setShowC(true);
+    } else if(initialResume.course_id==='cpp') {
+      setShowCpp(true);
     } else if(initialResume.course_id==='logic') {
       setShowLogic(true);
     } else {
@@ -130,9 +135,10 @@ export default function CourseAcademy({ bridge, onOpenLegacyPython, initialResum
 
   React.useLayoutEffect(() => {
     resetLearningScroll();
-  }, [showAssessments,showPython,showC,showLogic,selectedCourse,lesson?.id]);
+  }, [showAssessments,showPython,showC,showCpp,showLogic,selectedCourse,lesson?.id]);
 
   function chooseCourse(id: string) {
+    if(id==='cpp'){bridge?.postMessage({type:'recordLearningVisit',courseId:'cpp',itemId:'cpp',visitKind:'course'});setShowCpp(true);return;}
     if(id==='c'){bridge?.postMessage({type:'recordLearningVisit',courseId:'c',itemId:'c',visitKind:'course'});setShowC(true);return;}
     if(id==='python'){bridge?.postMessage({type:'recordLearningVisit',courseId:'python',itemId:'python',visitKind:'course'});setShowPython(true);return;}
     bridge?.postMessage({type:'recordLearningVisit',courseId:id,itemId:id,visitKind:'course'});
@@ -162,15 +168,16 @@ export default function CourseAcademy({ bridge, onOpenLegacyPython, initialResum
   const thisCourse = courses.find(c=>c.id===selectedCourse);
 
   if (showAssessments) return <AssessmentCenter bridge={bridge} initialAssessmentId={initialAssessmentId} onBack={()=>{setShowAssessments(false);setInitialAssessmentId(null);}}/>;
+  if (showCpp) return <CppCourse bridge={bridge} onBack={()=>setShowCpp(false)} onOpenAssessment={id=>{setInitialAssessmentId(id);setShowAssessments(true);}} initialChapterId={cppChapterId} onChapterChange={setCppChapterId}/>;
   if (showC) return <CCourse bridge={bridge} onBack={()=>setShowC(false)} onOpenAssessment={id=>{setInitialAssessmentId(id);setShowAssessments(true);}} initialChapterId={cChapterId} onChapterChange={setCChapterId}/>;
   if (showPython) return <PythonCourse bridge={bridge} onBack={()=>setShowPython(false)} onOpenAssessment={id=>{setInitialAssessmentId(id);setShowAssessments(true);}} onOpenLegacyPython={onOpenLegacyPython} initialChapterId={pythonChapterId} onChapterChange={setPythonChapterId}/>;
   if (showLogic) return <LogicFoundation bridge={bridge} onBack={()=>setShowLogic(false)} initialChapterId={logicChapterId} onOpenAssessment={id=>{setInitialAssessmentId(id);setShowAssessments(true);}}/>;
   return <section className="academy" aria-label="Phase 3 course academy">
     <div className="academy-eyebrow">// PHASE 03 · UNIVERSAL LEARNING ENGINE</div>
     <h1>Explore your <span>learning universe.</span></h1>
-    <p className="academy-lead">Twelve approved learning tracks. Python and C are complete offline courses (18 and 17 chapters), and Programming Logic includes reviewed chapters and assessments. The other ten tracks have introductory previews only; complete courses arrive in later approved milestones.</p>
-    <div className="academy-notice" role="note"><strong>Phase 3.5</strong> · Complete Python (18) + C (17) · Programming Logic Foundation · 10 introductory previews.</div>
-    <button className="academy-logic-entry" type="button" onClick={()=>{setInitialAssessmentId(null);setShowAssessments(true);}}><span className="academy-logic-sigma" aria-hidden="true">✓</span><span><strong>Assessment Center</strong><small>Offline quizzes and chapter tests for Logic, Python and C · three final exams · saved results</small></span><span aria-hidden="true">↗</span></button>
+    <p className="academy-lead">Twelve approved learning tracks. Python, C and C++ are complete offline courses (18, 17 and 18 chapters), and Programming Logic includes reviewed chapters and assessments. The other nine tracks have introductory previews only; complete courses arrive in later approved milestones.</p>
+    <div className="academy-notice" role="note"><strong>Phase 3.6</strong> · Complete Python (18) + C (17) + C++ (18) · Programming Logic Foundation · 9 introductory previews.</div>
+    <button className="academy-logic-entry" type="button" onClick={()=>{setInitialAssessmentId(null);setShowAssessments(true);}}><span className="academy-logic-sigma" aria-hidden="true">✓</span><span><strong>Assessment Center</strong><small>Offline quizzes and chapter tests for Logic, Python, C and C++ · four final exams · saved results</small></span><span aria-hidden="true">↗</span></button>
     {!selectedCourse && <button className="academy-logic-entry" type="button" onClick={()=>{bridge?.postMessage({type:'recordLearningVisit',courseId:'logic',itemId:'logic',visitKind:'course'});setShowLogic(true);}}><span className="academy-logic-sigma" aria-hidden="true">Σ</span><span><strong>Programming Logic Foundation</strong><small>12 reviewed chapters · pseudocode · flowcharts · practice · Explain This</small></span><span aria-hidden="true">↗</span></button>}
     {error && <div className="academy-error" role="alert">{error} <button onClick={()=>{setError('');bridge?.postMessage({type:'getCourses'});}}>Retry catalog</button></div>}
     {loading && <div className="academy-loading" role="status">{loading}</div>}
@@ -178,8 +185,8 @@ export default function CourseAcademy({ bridge, onOpenLegacyPython, initialResum
     {!selectedCourse && <div className="academy-grid" aria-label="Available course previews">
       {courses.map(c=><button key={c.id} className="academy-card" onClick={()=>chooseCourse(c.id)}>
         <TrackIcon id={c.id}/><span className="academy-card-category">{c.category}</span>
-        <strong>{c.name}</strong><span>{(c.id==='python'||c.id==='c')?`${c.total_chapters} reviewed chapters · complete learning track`:`${c.total_chapters} planned chapters · ${c.lesson_count_available} reviewed introduction`}</span>
-        <span className="academy-card-link">{(c.id==='python'||c.id==='c')?`Open complete ${c.name} course ↗`:'View chapter roadmap ↗'}</span>
+        <strong>{c.name}</strong><span>{(c.id==='python'||c.id==='c'||c.id==='cpp')?`${c.total_chapters} reviewed chapters · complete learning track`:`${c.total_chapters} planned chapters · ${c.lesson_count_available} reviewed introduction`}</span>
+        <span className="academy-card-link">{(c.id==='python'||c.id==='c'||c.id==='cpp')?`Open complete ${c.name} course ↗`:'View chapter roadmap ↗'}</span>
       </button>)}
     </div>}
     {selectedCourse && <>

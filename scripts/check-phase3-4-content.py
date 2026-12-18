@@ -47,7 +47,13 @@ def main():
         list(pool.map(check_example,runnable))
     python_banks=python_assessments.assessments()
     assert len(python_banks)==37
-    assert len(assessment_bank.catalog())==74
+    # Validate Python's published bank within the shared catalog. The catalog grows
+    # as other approved language tracks are released; it must not stay fixed at 74.
+    shared_catalog = assessment_bank.catalog()
+    assert len(shared_catalog) >= len(python_banks)
+    assert all(shared_catalog.get(aid) == assessment for aid, assessment in python_banks.items()), (
+        'Published Python assessments are missing or changed in the shared catalog'
+    )
     assert sum(len(a['questions']) for a in python_banks.values())==18*5+18*15+36
     assert set(q['type'] for a in python_banks.values() for q in a['questions'])=={
         'single_choice','multiple_choice','true_false','fill_blank','predict_output','find_bug'}

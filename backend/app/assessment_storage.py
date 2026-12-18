@@ -219,6 +219,9 @@ def overview() -> dict:
     c_studied = set(course_progress.completed_ids('c'))
     c_mastered = [f'c-{i:02d}' for i in range(1, 18)
                  if f'c-{i:02d}' in c_studied and best.get(f'c-{i:02d}-test', {}).get('passed', False)]
+    cpp_studied = set(course_progress.completed_ids('cpp'))
+    cpp_mastered = [f'cpp-{i:02d}' for i in range(1,19)
+                    if f'cpp-{i:02d}' in cpp_studied and best.get(f'cpp-{i:02d}-test',{}).get('passed',False)]
     final_passed = bool(best.get('logic-final', {}).get('passed'))
     return {'best_scores': best, 'mastered_logic_chapters': mastered,
             'studied_logic_chapters': sorted(studied), 'weak_topics': weak[:30],
@@ -228,5 +231,8 @@ def overview() -> dict:
             'mastered_c_chapters': c_mastered, 'studied_c_chapters': sorted(c_studied),
             'c_final_passed': bool(best.get('c-final', {}).get('passed')),
             'c_capstone_status': 'review_required_not_automatically_graded',
+            'mastered_cpp_chapters': cpp_mastered, 'studied_cpp_chapters': sorted(cpp_studied),
+            'cpp_final_passed': bool(best.get('cpp-final',{}).get('passed')),
+            'cpp_capstone_status': 'review_required_not_automatically_graded',
             'python_capstone_status': 'review_required_not_automatically_graded',
             'course_completion': 'not_awarded_until_capstone_is_assessed'}
